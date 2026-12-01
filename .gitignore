@@ -1,0 +1,31 @@
+node_modules/
+dist/
+
+# Локальные настройки и секреты
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+.aws/
+.agents/
+.codex/
+
+# Временные файлы и отчёты
+*.log
+*.tmp
+*.temp
+*.swp
+*.bak
+*~
+tmp/
+temp/
+.cache/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

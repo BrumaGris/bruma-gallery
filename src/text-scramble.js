@@ -1,0 +1,50 @@
+const DEFAULT_CHARACTERS = '!+:;?=/';
+const SYMBOL_INTERVAL = 45;
+
+export function createTextScramble(element, { duration, characters = DEFAULT_CHARACTERS }) {
+  const text = element.firstElementChild.textContent;
+  const overlay = element.querySelector('.scramble__overlay');
+  const letters = Array.from(text);
+  const symbols = Array.from(characters);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame;
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    overlay.textContent = '';
+    delete element.dataset.scrambling;
+  }
+
+  return function play() {
+    reset();
+    if (reducedMotion.matches || !symbols.length) return;
+
+    const started = performance.now();
+    const lockTimes = letters.map((_, index) =>
+      duration * ((index + 1 + Math.random() * 0.5) / (letters.length + 0.5))
+    );
+    let updated = -SYMBOL_INTERVAL;
+    let random = [];
+
+    function render(now) {
+      const elapsed = now - started;
+      if (elapsed >= duration || reducedMotion.matches) {
+        reset();
+        return;
+      }
+
+      if (elapsed - updated >= SYMBOL_INTERVAL) {
+        random = letters.map(() => symbols[Math.floor(Math.random() * symbols.length)]);
+        updated = elapsed;
+      }
+
+      overlay.textContent = letters.map((letter, index) =>
+        /\s/.test(letter) || elapsed >= lockTimes[index] ? letter : random[index]
+      ).join('');
+      frame = requestAnimationFrame(render);
+    }
+
+    element.dataset.scrambling = '';
+    render(started);
+  };
+}
