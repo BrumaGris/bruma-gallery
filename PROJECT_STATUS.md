@@ -29,3 +29,10 @@
 ## Следующий этап
 
 Scene 02 / Exhibition Title. Сверить актуальные фреймы, сверстать и согласовать сцену на трёх адаптивах. Затем реализовать переход от Hero к названию выставки.
+
+## Публикация
+
+- Публичный адрес: https://brumagris.github.io/bruma-gallery/.
+- Vite: локальный dev — `/`, production build и preview — `/bruma-gallery/`.
+- `.github/workflows/deploy.yml` запускает `npm ci`, `npm run build`, проверку путей к медиаресурсам, публикацию `dist/` в GitHub Pages и проверку доступности опубликованных ресурсов при каждом push в main. Источник публикации в Settings → Pages должен быть GitHub Actions.
+- Статус первого деплоя проверяется во вкладке Actions. Изменения Scene 01 ограничены путями к ресурсам, дизайн и анимации не изменены.
