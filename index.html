@@ -4,8 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bruma Gallery — How Machines Learned to Make Art</title>
+    <meta name="description" content="An interactive digital exhibition exploring the evolution of AI-generated images from 2014 to 2026.">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-light.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-light.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" sizes="256x256" href="/images/webclip.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bruma Gallery">
+    <meta property="og:title" content="How Machines Learned to Make Art">
+    <meta property="og:description" content="An interactive digital exhibition exploring the evolution of AI-generated images from 2014 to 2026.">
+    <meta property="og:url" content="https://brumagris.github.io/bruma-gallery/">
+    <meta property="og:image" content="https://brumagris.github.io/bruma-gallery/images/open-graph.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Machines Learned to Make Art">
+    <meta name="twitter:description" content="An interactive digital exhibition exploring the evolution of AI-generated images from 2014 to 2026.">
+    <meta name="twitter:image" content="https://brumagris.github.io/bruma-gallery/images/open-graph.png">
     <link rel="stylesheet" href="/src/styles/base.css">
     <link rel="stylesheet" href="/src/styles/hero.css">
+    <link rel="stylesheet" href="/src/styles/exhibition-title.css">
     <noscript>
       <style>
         .hero[data-hero-intro="loading"] :is(.hero__logo, .hero__menu) { opacity: 1; }
@@ -39,6 +57,23 @@
 
           <p class="hero__scroll type-text-2" aria-hidden="true"><span class="scramble" data-scramble="scroll"><span>Scroll</span><span class="scramble__overlay"></span></span> ↴</p>
         </div>
+      </section>
+
+      <section class="exhibition-title" aria-labelledby="scene-02-title">
+        <h2 class="exhibition-title__heading type-h1" id="scene-02-title">
+          <span class="exhibition-title__line">How</span>
+          <span class="exhibition-title__line">Machines</span>
+          <span class="exhibition-title__line">Learned</span>
+          <span class="exhibition-title__ending">
+            <span class="exhibition-title__line">To<span class="exhibition-title__space" aria-hidden="true"> </span> make<span class="exhibition-title__space" aria-hidden="true">  </span></span>
+            <span class="exhibition-title__line">Art</span>
+          </span>
+        </h2>
+
+        <video class="exhibition-title__cube" preload="auto" autoplay muted loop playsinline aria-hidden="true">
+          <source src="/videos/cube-webm.webm" type='video/webm; codecs="vp9"'>
+          <source src="/videos/cube-hevc.mp4" type='video/mp4; codecs="hev1"'>
+        </video>
       </section>
     </main>
     <script type="module" src="/src/main.js"></script>

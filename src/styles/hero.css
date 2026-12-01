@@ -6,8 +6,10 @@
   --progress-fade: 300ms;
   --reveal-duration: 500ms;
   --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-slide: 320ms;
 
   position: relative;
+  z-index: 1;
   isolation: isolate;
   overflow: clip;
   min-block-size: 100svh;
@@ -34,10 +36,19 @@
 }
 
 .hero__header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: var(--gutter);
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   padding-block: 15px;
+  transition: transform var(--header-slide) var(--reveal-ease);
+}
+
+.hero[data-header-hidden] .hero__header:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
 }
 
 .hero__home {
@@ -61,6 +72,7 @@
 }
 
 .hero__progress {
+  grid-row: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -68,6 +80,7 @@
 }
 
 .hero__scroll {
+  grid-row: 3;
   justify-self: center;
 }
 
@@ -106,6 +119,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero__header {
+    transition: none;
+  }
+
   .hero[data-hero-intro] :is(.hero__logo, .hero__menu) {
     opacity: 1;
     transition: none;
@@ -119,6 +136,10 @@
   .hero:not([data-scroll-visible]) .hero__scroll {
     visibility: visible;
   }
+}
+
+.hero[data-scroll-dismissed] .hero__scroll {
+  visibility: hidden;
 }
 
 .hero__menu .scramble {
@@ -162,9 +183,6 @@
     block-size: var(--progress-height);
   }
 
-  .hero__scroll {
-    grid-row: 3;
-  }
 }
 
 @media (600px <= width <= 1023px) {

@@ -46,9 +46,15 @@ jobs:
             .join('\n');
           const assets = [
             'videos/Eye_big.mp4',
+            'videos/cube-webm.webm',
+            'videos/cube-hevc.mp4',
             'images/logo-desktop.svg',
             'images/logo-tablet.svg',
             'images/logo-mobile.svg',
+            'images/favicon-dark.png',
+            'images/favicon-light.png',
+            'images/webclip.png',
+            'images/open-graph.png',
             'fonts/GeneralSans-Medium.woff2',
             'fonts/GeneralSans-Semibold.woff2',
           ];
@@ -74,6 +80,6 @@ jobs:
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
-          for asset in "" videos/Eye_big.mp4 images/logo-desktop.svg images/logo-tablet.svg images/logo-mobile.svg fonts/GeneralSans-Medium.woff2 fonts/GeneralSans-Semibold.woff2; do
+          for asset in "" videos/Eye_big.mp4 videos/cube-webm.webm videos/cube-hevc.mp4 images/logo-desktop.svg images/logo-tablet.svg images/logo-mobile.svg images/favicon-dark.png images/favicon-light.png images/webclip.png images/open-graph.png fonts/GeneralSans-Medium.woff2 fonts/GeneralSans-Semibold.woff2; do
             curl --fail --silent --show-error --head --retry 5 --retry-all-errors --retry-delay 3 "${SITE_URL%/}/$asset"
           done

@@ -1,4 +1,5 @@
 import { createTextScramble } from './text-scramble.js';
+import { watchOpeningScroll } from './opening-scroll.js';
 
 const LOADING_LIMIT = 90;
 const COUNT_DURATION = 1800;
@@ -36,6 +37,18 @@ async function waitForCriticalResources(video, logo) {
 
 export function playHeroIntro(hero) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const playScroll = createTextScramble(hero.querySelector('[data-scramble="scroll"]'), {
+    duration: SCROLL_SCRAMBLE_DURATION,
+  });
+  const hideScroll = () => { hero.dataset.scrollDismissed = ''; };
+  watchOpeningScroll(hero, () => {
+    if ('scrollVisible' in hero.dataset) {
+      playScroll({ direction: 'out', onFinish: hideScroll });
+    } else {
+      hideScroll();
+    }
+  });
+
   if (reducedMotion.matches) {
     hero.dataset.heroIntro = 'revealed';
     hero.dataset.scrollVisible = '';
@@ -45,9 +58,6 @@ export function playHeroIntro(hero) {
   const menu = hero.querySelector('.hero__menu');
   const playMenu = createTextScramble(menu.querySelector('[data-scramble="menu"]'), {
     duration: MENU_SCRAMBLE_DURATION,
-  });
-  const playScroll = createTextScramble(hero.querySelector('[data-scramble="scroll"]'), {
-    duration: SCROLL_SCRAMBLE_DURATION,
   });
   const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   menu.addEventListener('pointerenter', (event) => {
@@ -94,7 +104,7 @@ export function playHeroIntro(hero) {
         animation.transitionProperty === 'opacity'
       );
       await menuFade?.finished.catch(() => {});
-      playScroll();
+      if (!('scrollDismissed' in hero.dataset)) playScroll();
       hero.dataset.scrollVisible = '';
     }, COMPLETED_VALUE_HOLD);
   }
