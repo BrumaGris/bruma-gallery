@@ -2,6 +2,7 @@ import { playHeroIntro } from './hero-intro.js';
 import { enableSceneTransition } from './scene-transition.js';
 import { enableMenuPopup } from './menu-popup.js';
 import { createExhibitStack } from './exhibit-stack.js';
+import { createInterEraTransition } from './inter-era-transition.js';
 import './styles/scene-transition.css';
 import './styles/menu-popup.css';
 
@@ -32,7 +33,24 @@ function prepareCube() {
 }
 
 const era = document.querySelector('#era-01');
-const exhibits = createExhibitStack(era);
+const prompt = document.querySelector('#era-02');
+const root = document.documentElement;
+const isPromptInView = () => root.hasAttribute('data-prompt-arrived');
+const promptExhibits = createExhibitStack(prompt, { isInView: isPromptInView });
+const exhibits = createExhibitStack(era, {
+  isInView: () => !isPromptInView() && (root.hasAttribute('data-era-arrived') || root.hasAttribute('data-era-in-view')),
+  onSettled: (index) => { if (index >= 1) preparePrompt(); },
+});
+const promptObserver = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) preparePrompt();
+}, { rootMargin: '160px' });
+promptObserver.observe(prompt.querySelector('.era-slide__media'));
+
+function preparePrompt() {
+  promptObserver.disconnect();
+  promptExhibits.prepareCurrent();
+}
+
 const exhibitMedia = era.querySelector('.era-slide__media');
 const exhibitObserver = new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting) prepareExhibit();
@@ -48,6 +66,7 @@ const hero = document.querySelector('.hero');
 const exhibition = document.querySelector('.exhibition-title');
 document.documentElement.dataset.sceneTransition = 'loading';
 playHeroIntro(hero, (setScrollPrompt, playMenuLabel) => {
-  enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, exhibits);
+  const interEra = createInterEraTransition(era, prompt, exhibits, promptExhibits);
+  enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, { exhibits, interEra, promptExhibits });
   enableMenuPopup(hero.querySelector('.hero__menu'), document.querySelector('#menu-popup'), playMenuLabel);
 }).then(prepareCube);

@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "General Sans UI Variable";
-  src: url("/fonts/GeneralSans-Variable.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500 600;
-  font-display: swap;
-}
-
 html[data-menu-open], html[data-menu-open] body {
   overflow: hidden;
   overscroll-behavior: none;

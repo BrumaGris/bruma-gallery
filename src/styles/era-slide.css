@@ -1,4 +1,5 @@
 .era-slide {
+  --exhibit-entry-axis: y;
   --era-gap: var(--space-40);
   --era-text-gap: var(--space-20);
   --era-exhibit-width: 520px;
@@ -10,7 +11,8 @@
   );
 
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--era-media-size);
+  grid-template-columns: var(--era-horizontal-columns, minmax(0, 1fr) var(--era-media-size));
+  grid-template-areas: var(--era-horizontal-areas, "information media");
   align-content: start;
   gap: var(--era-gap);
   min-block-size: 100svh;
@@ -18,7 +20,16 @@
   background: var(--color-paper);
 }
 
+.era-slide--media-first {
+  --era-horizontal-columns: var(--era-media-size) minmax(0, 1fr);
+  --era-horizontal-areas: "media information";
+  --era-vertical-areas: "media" "information";
+  --era-vertical-rows: auto minmax(min-content, 1fr);
+  --era-title-fit: 24cqi;
+}
+
 .era-slide__information {
+  grid-area: information;
   display: grid;
   grid-template-areas: "era" "exhibit" "counter";
   align-content: space-between;
@@ -40,7 +51,7 @@
 }
 
 .era-slide__title {
-  --type-size: min(var(--type-h2-size), 28cqi);
+  --type-size: min(var(--type-h2-size), var(--era-title-fit, 28cqi));
 }
 
 .era-slide__exhibit {
@@ -56,6 +67,16 @@
 
 .era-slide__exhibit-copy:not([data-exhibit-visible]) {
   visibility: hidden;
+}
+
+.era-slide--media-first .era-slide__exhibit {
+  position: relative;
+}
+
+.era-slide--media-first .era-slide__exhibit-copy:not([data-exhibit-visible]) {
+  /* The next copy can be measured by the scramble without sizing the active layout. */
+  position: absolute;
+  inset: 0 0 auto;
 }
 
 .era-slide__exhibit p {
@@ -77,6 +98,7 @@
 }
 
 .era-slide__media {
+  grid-area: media;
   position: relative;
   inline-size: 100%;
   block-size: auto;
@@ -93,13 +115,26 @@
   object-fit: contain;
 }
 
-:root:is([data-era-transition], [data-exhibit-transition]) {
+:root:is([data-era-transition], [data-exhibit-transition], [data-inter-era-transition]) {
   overflow: hidden;
   overscroll-behavior: none;
 }
 
-:root:is([data-era-transition], [data-exhibit-transition]) main {
+:root:is([data-era-transition], [data-exhibit-transition], [data-inter-era-transition]) main {
   overflow-x: clip;
+}
+
+:root[data-prompt-arrived] #era-01,
+:root:not([data-prompt-arrived], [data-inter-era-transition]) #era-02 {
+  visibility: hidden;
+}
+
+:root[data-inter-era-transition] {
+  overflow-anchor: none;
+}
+
+:root[data-inter-era-transition] .era-slide__media {
+  z-index: 2;
 }
 
 :root[data-era-arrived] {
@@ -143,13 +178,15 @@
 
 @media (max-width: 1023px) {
   .era-slide {
-    --era-gap: var(--space-20);
+    --exhibit-entry-axis: x;
+    --era-gap: var(--ui-gutter);
     --era-text-gap: var(--space-12);
     --era-exhibit-width: 330px;
     --era-bottom: var(--ui-gutter);
 
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(min-content, 1fr) auto;
+    grid-template-areas: var(--era-vertical-areas, "information" "media");
+    grid-template-rows: var(--era-vertical-rows, minmax(min-content, 1fr) auto);
   }
 
   .era-slide__information {
@@ -167,7 +204,6 @@
 
 @media (max-width: 599px) {
   .era-slide {
-    --era-gap: var(--space-10);
     --era-text-gap: var(--space-10);
     --era-exhibit-width: 300px;
   }
@@ -190,6 +226,7 @@
 @media (min-width: 600px) and (max-width: 1023px) and (orientation: landscape),
        (min-width: 1024px) and (max-width: 1366px) and (orientation: landscape) and (any-pointer: coarse) {
   .era-slide {
+    --exhibit-entry-axis: y;
     --era-gap: clamp(20px, 3vi, 40px);
     --era-text-gap: clamp(10px, 1.4vi, 16px);
     --era-exhibit-width: 420px;
@@ -198,7 +235,8 @@
     --type-h3-size: clamp(18px, 2vi, 24px);
     --type-text-1-size: clamp(12px, 1.3vi, 16px);
 
-    grid-template-columns: minmax(0, 1fr) var(--era-media-size);
+    grid-template-columns: var(--era-horizontal-columns, minmax(0, 1fr) var(--era-media-size));
+    grid-template-areas: var(--era-horizontal-areas, "information media");
     grid-template-rows: auto;
   }
 

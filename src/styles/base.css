@@ -14,6 +14,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "General Sans UI Variable";
+  src: url("/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+}
+
 :root {
   --color-paper: #f5f5f5;
   --color-ink: #000;

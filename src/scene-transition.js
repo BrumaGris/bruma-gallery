@@ -4,7 +4,7 @@ import { createEraTransition } from './era-transition.js';
 
 const BOUNDARY_TOLERANCE = 2;
 
-export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, exhibits) {
+export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, { exhibits, interEra, promptExhibits }) {
   const root = document.documentElement;
   const media = hero.querySelector('.hero__media');
   const eye = hero.querySelector('.hero__eye');
@@ -165,8 +165,11 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, pr
   const horizontal = createEraTransition(hero, exhibition, era, getTitleArrival, prepareExhibit);
   setState(window.scrollY <= BOUNDARY_TOLERANCE ? 'opening-ready' : 'exhibition-title-ready');
   function transitionFor(next) {
+    if (interEra.active) return interEra;
     if (horizontal.active) return horizontal;
+    if (promptExhibits.ownsDirection(next)) return promptExhibits;
     if (exhibits.ownsDirection(next)) return exhibits;
+    if (interEra.ownsDirection(next)) return interEra;
     if (horizontal.ownsDirection(next)) return horizontal;
     return { navigate, ownsDirection };
   }
@@ -176,7 +179,7 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, pr
   );
 
   window.addEventListener('scroll', () => {
-    if (direction || horizontal.active) return;
+    if (direction || horizontal.active || interEra.active) return;
     if (window.scrollY <= BOUNDARY_TOLERANCE) {
       setState('opening-ready');
       setScrollPrompt(true);
@@ -188,7 +191,7 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, pr
 
   hero.querySelector('a[href="#top"]').addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (horizontal.active) {
+    if (horizontal.active || interEra.active) {
       event.preventDefault();
       return;
     }
@@ -200,7 +203,7 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, pr
     if (direction) clearRows();
     layout = measure();
     if (direction) render();
-    else if (wasAtTitle && !horizontal.active && !root.hasAttribute('data-menu-open') && root.dataset.sceneTransition === 'exhibition-title-ready') {
+    else if (wasAtTitle && !horizontal.active && !interEra.active && !root.hasAttribute('data-menu-open') && root.dataset.sceneTransition === 'exhibition-title-ready') {
       window.scrollTo({ top: layout.arrival, behavior: 'instant' });
     }
   });

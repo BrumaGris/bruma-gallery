@@ -1,14 +1,15 @@
 import { createEraTextTrack } from './era-transition.js';
 import { exhibitMotion } from './exhibit-motion-config.js';
 import { phaseAt } from './scene-motion-config.js';
+import { clearExhibitMedia, measureExhibitEntry, renderExhibitMedia } from './exhibit-media-motion.js';
 
-export function createExhibitStack(era) {
+export function createExhibitStack(era, { isInView, onSettled } = {}) {
   const root = document.documentElement;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const media = era.querySelector('.era-slide__media');
   const number = era.querySelector('[data-exhibit-number]');
   const announcement = era.querySelector('[data-exhibit-announcement]');
-  const { duration, playbackRate, clearance, incoming, outgoing, text } = exhibitMotion;
+  const { duration, playbackRate, clearance, text } = exhibitMotion;
   const copies = [...era.querySelectorAll('.era-slide__exhibit-copy')];
   const slides = [...media.querySelectorAll('video')].map((video, index) => ({
     video,
@@ -19,6 +20,7 @@ export function createExhibitStack(era) {
   let current = 0;
   let displayed = 0;
   let transition;
+  let prefetchNext = true;
 
   function prepare(index, play = false) {
     const slide = slides[index];
@@ -34,7 +36,7 @@ export function createExhibitStack(era) {
 
   slides.forEach(({ video }, index) => {
     video.addEventListener('loadeddata', () => {
-      if (current === index && !transition) prepare(index + 1);
+      if (current === index && !transition && prefetchNext) prepare(index + 1);
     }, { once: true });
   });
 
@@ -47,19 +49,9 @@ export function createExhibitStack(era) {
     announcement.textContent = 'Slide ' + (index + 1) + ' of ' + slides.length;
   }
 
-  function measureEntry() {
-    const viewport = window.visualViewport;
-    const bottom = viewport ? viewport.offsetTop + viewport.height : innerHeight;
-    return Math.max(clearance, bottom - media.getBoundingClientRect().top + clearance);
-  }
-
   function render() {
-    const { lower, upper, time, travel } = transition;
-    const fade = phaseAt(time, outgoing);
-    const enter = phaseAt(time, incoming);
-    slides[lower].video.style.transform = 'scale(' + (1 + (outgoing.scale - 1) * fade) + ')';
-    slides[lower].video.style.opacity = 1 + (outgoing.opacity - 1) * fade;
-    slides[upper].video.style.transform = 'translateY(' + (travel * (1 - enter)) + 'px)';
+    const { lower, upper, time, entry } = transition;
+    renderExhibitMedia(slides[lower].video, slides[upper].video, time, entry, exhibitMotion);
 
     const phase = phaseAt(time, text);
     const beforeSwap = phase < text.swapAt;
@@ -76,14 +68,13 @@ export function createExhibitStack(era) {
     slides.forEach(({ video, track }, i) => {
       track.render(1);
       video.hidden = i !== index;
-      video.style.removeProperty('opacity');
-      video.style.removeProperty('transform');
-      video.style.removeProperty('z-index');
+      clearExhibitMedia(video);
       if (i !== index && !video.paused) video.pause();
     });
     showCopy(index);
     prepare(index, true);
     if (slides[index].video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) prepare(index + 1);
+    onSettled?.(index);
   }
 
   function advance(now) {
@@ -115,7 +106,9 @@ export function createExhibitStack(era) {
 
   function ownsDirection(next) {
     if (transition) return true;
-    if (!(root.hasAttribute('data-era-arrived') || root.hasAttribute('data-era-in-view'))) return false;
+    const visible = isInView ? isInView()
+      : root.hasAttribute('data-era-arrived') || root.hasAttribute('data-era-in-view');
+    if (!visible) return false;
     return current + next >= 0 && current + next < slides.length;
   }
 
@@ -126,7 +119,7 @@ export function createExhibitStack(era) {
       const upper = lower + 1;
       transition = {
         lower, upper, direction: next, time: next > 0 ? 0 : duration,
-        previous: performance.now(), travel: measureEntry(),
+        previous: performance.now(), entry: measureExhibitEntry(media, clearance),
       };
       for (const index of [lower, upper]) {
         slides[index].track.measure();
@@ -150,7 +143,7 @@ export function createExhibitStack(era) {
 
   function resize() {
     if (!transition) return;
-    transition.travel = measureEntry();
+    transition.entry = measureExhibitEntry(media, clearance);
     slides[transition.lower].track.measure();
     slides[transition.upper].track.measure();
     render();
@@ -160,6 +153,14 @@ export function createExhibitStack(era) {
 
   return {
     prepareFirst: () => { if (current === 0) prepare(0, true); },
+    prepareCurrent({ play = false, prepareNext = false } = {}) {
+      prefetchNext = prepareNext;
+      prepare(current, play);
+      if (prepareNext && slides[current].video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) prepare(current + 1);
+    },
+    get currentVideo() { return slides[current].video; },
+    get atStart() { return current === 0; },
+    get atEnd() { return current === slides.length - 1; },
     ownsDirection,
     navigate,
     get active() { return Boolean(transition); },

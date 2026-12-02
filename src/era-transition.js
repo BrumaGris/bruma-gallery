@@ -102,8 +102,10 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
   let layout;
 
   function eraArrival() {
-    const top = era.getBoundingClientRect().top + scrollY;
-    return Math.min(top, root.scrollHeight - root.clientHeight);
+    const bounds = era.getBoundingClientRect();
+    const top = bounds.top + scrollY;
+    // Keep the V4 landing point when more eras extend the document below DREAM.
+    return Math.min(top, Math.round(top + bounds.height) - root.clientHeight);
   }
 
   function clearOffsets() {
