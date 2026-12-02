@@ -1,6 +1,7 @@
 import { playHeroIntro } from './hero-intro.js';
 import { enableSceneTransition } from './scene-transition.js';
 import { enableMenuPopup } from './menu-popup.js';
+import { createExhibitStack } from './exhibit-stack.js';
 import './styles/scene-transition.css';
 import './styles/menu-popup.css';
 
@@ -30,10 +31,23 @@ function prepareCube() {
   sourceTemplate.replaceWith(sources);
 }
 
+const era = document.querySelector('#era-01');
+const exhibits = createExhibitStack(era);
+const exhibitMedia = era.querySelector('.era-slide__media');
+const exhibitObserver = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) prepareExhibit();
+}, { rootMargin: '160px' });
+exhibitObserver.observe(exhibitMedia);
+
+function prepareExhibit() {
+  exhibitObserver.disconnect();
+  exhibits.prepareFirst();
+}
+
 const hero = document.querySelector('.hero');
 const exhibition = document.querySelector('.exhibition-title');
 document.documentElement.dataset.sceneTransition = 'loading';
 playHeroIntro(hero, (setScrollPrompt, playMenuLabel) => {
-  enableSceneTransition(hero, exhibition, setScrollPrompt);
+  enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, exhibits);
   enableMenuPopup(hero.querySelector('.hero__menu'), document.querySelector('#menu-popup'), playMenuLabel);
 }).then(prepareCube);

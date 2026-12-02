@@ -1,6 +1,7 @@
 const WHEEL_QUIET = 155;
 const WHEEL_STEP = 30;
 const TOUCH_STEP = 24;
+const TOUCH_VERTICAL_RATIO = 0.5;
 const DOWN_KEYS = new Set(['ArrowDown', 'PageDown', 'End']);
 const UP_KEYS = new Set(['ArrowUp', 'PageUp', 'Home']);
 
@@ -9,6 +10,7 @@ export function watchSceneGestures(navigate, ownsDirection) {
   let wheelDirection = 0;
   let wheelDistance = 0;
   let wheelConsumed = false;
+  let wheelHandledDirection = 0;
   let touch;
   const menuIsOpen = () => document.documentElement.hasAttribute('data-menu-open');
 
@@ -22,7 +24,10 @@ export function watchSceneGestures(navigate, ownsDirection) {
     const now = performance.now();
     const direction = Math.sign(event.deltaY);
     const continuing = now - wheelAt < WHEEL_QUIET;
-    if (!continuing) wheelConsumed = false;
+    if (!continuing) {
+      wheelConsumed = false;
+      wheelHandledDirection = 0;
+    }
     if (!continuing || direction !== wheelDirection) wheelDistance = 0;
     wheelAt = now;
     wheelDirection = direction;
@@ -32,7 +37,10 @@ export function watchSceneGestures(navigate, ownsDirection) {
     wheelDistance += Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
     if (wheelDistance >= WHEEL_STEP) {
       wheelDistance = 0;
-      wheelConsumed = navigate(direction) || wheelConsumed;
+      if (direction !== wheelHandledDirection && navigate(direction)) {
+        wheelHandledDirection = direction;
+        wheelConsumed = true;
+      }
     }
   }, { passive: false });
 
@@ -42,29 +50,41 @@ export function watchSceneGestures(navigate, ownsDirection) {
       return;
     }
     const { identifier, clientX, clientY } = event.touches[0];
-    touch = { identifier, x: clientX, y: clientY, distance: 0, direction: 0, consumed: false };
+    touch = { identifier, x: clientX, y: clientY, handledDirection: 0, reserved: false };
   }, { passive: true });
 
   window.addEventListener('touchmove', (event) => {
-    if (menuIsOpen() || !touch || event.defaultPrevented || event.touches.length !== 1 || !event.cancelable) return;
+    if (menuIsOpen() || !touch || event.defaultPrevented || event.touches.length !== 1) return;
+    if (!event.cancelable) {
+      touch = undefined;
+      return;
+    }
     const { identifier, clientX, clientY } = event.touches[0];
     if (identifier !== touch.identifier) return;
     const dy = touch.y - clientY;
     const dx = touch.x - clientX;
-    touch.x = clientX;
-    touch.y = clientY;
-    if (!dy || (!touch.consumed && Math.abs(dx) >= Math.abs(dy))) return;
     const direction = Math.sign(dy);
-    if (!touch.consumed && !ownsDirection(direction)) return;
+    const verticalIntent = direction !== 0 && Math.abs(dy) >= Math.abs(dx) * TOUCH_VERTICAL_RATIO;
+    if (!touch.reserved) {
+      const owned = verticalIntent ? ownsDirection(direction) : ownsDirection(1) || ownsDirection(-1);
+      if (!owned) {
+        touch = undefined;
+        return;
+      }
+      touch.reserved = true;
+    }
 
-    // Cancel the first owned movement, before WebKit commits the swipe to native scrolling.
+    // Reserve the first ambiguous movement before WebKit locks the gesture to native panning.
     event.preventDefault();
-    if (direction !== touch.direction) touch.distance = 0;
-    touch.direction = direction;
-    touch.distance += Math.abs(dy);
-    if (touch.distance >= TOUCH_STEP) {
-      touch.distance = 0;
-      touch.consumed = navigate(direction) || touch.consumed;
+    if (touch.handledDirection && dy * touch.handledDirection >= 0) {
+      touch.x = clientX;
+      touch.y = clientY;
+      return;
+    }
+    if (verticalIntent && Math.abs(dy) >= TOUCH_STEP && navigate(direction)) {
+      touch.handledDirection = direction;
+      touch.x = clientX;
+      touch.y = clientY;
     }
   }, { passive: false });
 

@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="/src/styles/base.css">
     <link rel="stylesheet" href="/src/styles/hero.css">
     <link rel="stylesheet" href="/src/styles/exhibition-title.css">
+    <link rel="stylesheet" href="/src/styles/era-slide.css">
     <noscript>
       <style>
         .hero[data-hero-intro="loading"] :is(.hero__logo, .hero__menu) { opacity: 1; }
@@ -104,6 +105,48 @@
             <source src="/videos/cube-hevc.mp4" type='video/mp4; codecs="hvc1"'>
           </template>
         </video>
+      </section>
+      <section class="era-slide" id="era-01" aria-labelledby="era-01-title">
+        <div class="era-slide__information">
+          <header class="era-slide__era">
+            <p class="type-text-1">Era 01</p>
+            <h2 class="era-slide__title type-h2" id="era-01-title">Dream</h2>
+            <p class="type-text-1">Images emerge without an artist.</p>
+            <p class="type-text-1">2014 — 2019</p>
+          </header>
+
+          <div class="era-slide__exhibit">
+            <div class="era-slide__exhibit-copy" data-exhibit-visible>
+              <h3 class="type-h3">GAN on MNIST</h3>
+              <p class="type-text-1">From noise to digits. A generator turns random noise into handwritten digits. The results are rough and tiny, but already recognizable.</p>
+            </div>
+            <div class="era-slide__exhibit-copy">
+              <h3 class="type-h3">DeepDream</h3>
+              <p class="type-text-1">From image to hallucination. A neural network amplifies patterns it detects in a picture, filling it with endless eyes, animals, and strange shapes.</p>
+            </div>
+            <div class="era-slide__exhibit-copy">
+              <h3 class="type-h3">pix2pix</h3>
+              <p class="type-text-1">From sketch to image. Give it a sketch, outline, or map, and you get a corresponding image. The results can look surprisingly real, though often imperfect.</p>
+            </div>
+          </div>
+
+          <p class="era-slide__counter type-text-1">
+            <span class="visually-hidden" data-exhibit-announcement>Slide 1 of 3</span>
+            <span aria-hidden="true"><span data-exhibit-number>1</span><span class="era-slide__total"> — 3</span></span>
+          </p>
+        </div>
+
+        <div class="era-slide__media">
+          <video width="1000" height="1000" preload="none" autoplay muted loop playsinline aria-label="GAN on MNIST">
+            <template><source src="/videos/Era_01_Slide_01.mp4" type="video/mp4"></template>
+          </video>
+          <video width="1000" height="1000" preload="none" muted loop playsinline aria-label="DeepDream" hidden>
+            <template><source src="/videos/Era_01_Slide_02.mp4" type="video/mp4"></template>
+          </video>
+          <video width="1000" height="1000" preload="none" muted loop playsinline aria-label="pix2pix" hidden>
+            <template><source src="/videos/Era_01_Slide_03.mp4" type="video/mp4"></template>
+          </video>
+        </div>
       </section>
     </main>
     <dialog class="menu-popup" id="menu-popup" aria-label="Exhibition menu">

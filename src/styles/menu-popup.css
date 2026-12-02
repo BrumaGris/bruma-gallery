@@ -12,6 +12,7 @@ html[data-menu-open], html[data-menu-open] body {
 }
 
 .menu-popup {
+  --color-menu-background: #f6f6f6;
   --menu-header-height: var(--space-80);
   --menu-content-top: var(--space-90);
   --menu-video-size: 500px;
@@ -44,7 +45,7 @@ html[data-menu-open], html[data-menu-open] body {
 .menu-popup__overlay, .menu-popup__panel {
   position: absolute;
   inset: 0;
-  background: var(--color-paper);
+  background: var(--color-menu-background);
 }
 
 .menu-popup__overlay {
@@ -172,7 +173,7 @@ html[data-menu-open], html[data-menu-open] body {
   display: block;
   inline-size: var(--menu-video-size);
   block-size: var(--menu-video-size);
-  background: var(--color-paper);
+  background: var(--color-menu-background);
   pointer-events: none;
 }
 

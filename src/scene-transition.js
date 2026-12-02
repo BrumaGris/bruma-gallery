@@ -1,9 +1,10 @@
 import { phaseAt, sceneDuration, sceneMotion } from './scene-motion-config.js';
 import { watchSceneGestures } from './scene-gestures.js';
+import { createEraTransition } from './era-transition.js';
 
 const BOUNDARY_TOLERANCE = 2;
 
-export function enableSceneTransition(hero, exhibition, setScrollPrompt) {
+export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, exhibits) {
   const root = document.documentElement;
   const media = hero.querySelector('.hero__media');
   const eye = hero.querySelector('.hero__eye');
@@ -29,12 +30,19 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt) {
     if (import.meta.env.DEV) performance.mark('scenes:' + state);
   }
 
+  function getTitleArrival(bounds = exhibition.getBoundingClientRect(), viewport = root.clientHeight) {
+    const top = bounds.top + window.scrollY;
+    // Preserve the two-scene landing point when the exhibition continues below it.
+    const exhibitionEnd = Math.max(0, Math.round(top + bounds.height) - viewport);
+    return Math.min(top, exhibitionEnd);
+  }
+
   function measure() {
     const viewport = root.clientHeight;
-    const top = exhibition.getBoundingClientRect().top + window.scrollY;
-    // The responsive viewport can be taller than 100svh after browser chrome collapses.
+    const exhibitionBounds = exhibition.getBoundingClientRect();
+    const top = exhibitionBounds.top + window.scrollY;
     const documentEnd = Math.max(0, document.body.offsetHeight - viewport);
-    const arrival = Math.min(top, documentEnd);
+    const arrival = getTitleArrival(exhibitionBounds, viewport);
     const rows = getComputedStyle(ending).flexDirection === 'row'
       ? rowsWithSharedEnding : rowsWithSplitEnding;
     const firstRowAtArrival = rows[0].getBoundingClientRect().top + window.scrollY - arrival;
@@ -140,6 +148,7 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt) {
       if (import.meta.env.DEV && next > 0) {
         performance.mark('scenes:cube-at-start', { detail: { readyState: cube.readyState } });
       }
+      if (next > 0) prepareExhibit();
     }
     direction = next;
     hero.toggleAttribute('data-header-hidden', next > 0);
@@ -153,11 +162,21 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt) {
   }
 
   layout = measure();
+  const horizontal = createEraTransition(hero, exhibition, era, getTitleArrival, prepareExhibit);
   setState(window.scrollY <= BOUNDARY_TOLERANCE ? 'opening-ready' : 'exhibition-title-ready');
-  watchSceneGestures(navigate, ownsDirection);
+  function transitionFor(next) {
+    if (horizontal.active) return horizontal;
+    if (exhibits.ownsDirection(next)) return exhibits;
+    if (horizontal.ownsDirection(next)) return horizontal;
+    return { navigate, ownsDirection };
+  }
+  watchSceneGestures(
+    (next) => transitionFor(next).navigate(next),
+    (next) => transitionFor(next).ownsDirection(next),
+  );
 
   window.addEventListener('scroll', () => {
-    if (direction) return;
+    if (direction || horizontal.active) return;
     if (window.scrollY <= BOUNDARY_TOLERANCE) {
       setState('opening-ready');
       setScrollPrompt(true);
@@ -169,6 +188,10 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt) {
 
   hero.querySelector('a[href="#top"]').addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (horizontal.active) {
+      event.preventDefault();
+      return;
+    }
     if (navigate(-1)) event.preventDefault();
   });
 
@@ -177,7 +200,7 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt) {
     if (direction) clearRows();
     layout = measure();
     if (direction) render();
-    else if (wasAtTitle && !root.hasAttribute('data-menu-open') && root.dataset.sceneTransition === 'exhibition-title-ready') {
+    else if (wasAtTitle && !horizontal.active && !root.hasAttribute('data-menu-open') && root.dataset.sceneTransition === 'exhibition-title-ready') {
       window.scrollTo({ top: layout.arrival, behavior: 'instant' });
     }
   });
