@@ -1,10 +1,15 @@
 const DEFAULT_CHARACTERS = '!+:;?=/';
 const SYMBOL_INTERVAL = 45;
+const hoverPointer = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+
+export function bindScrambleHover(target, play, canStart) {
+  target.addEventListener('pointerenter', (event) => {
+    if (hoverPointer.matches && event.pointerType !== 'touch' && canStart()) play();
+  });
+}
 
 export function createTextScramble(element, { duration, characters = DEFAULT_CHARACTERS }) {
-  const text = element.firstElementChild.textContent;
   const overlay = element.querySelector('.scramble__overlay');
-  const letters = Array.from(text);
   const symbols = Array.from(characters);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame;
@@ -15,26 +20,33 @@ export function createTextScramble(element, { duration, characters = DEFAULT_CHA
     delete element.dataset.scrambling;
   }
 
-  return function play({ direction = 'in', onFinish } = {}) {
+  function play({ direction = 'in', delay = 0, duration: playDuration = duration, onFinish } = {}) {
     reset();
     if (reducedMotion.matches || !symbols.length) {
       onFinish?.();
       return;
     }
 
-    const started = performance.now();
+    const now = performance.now();
+    const started = now + delay;
+    const letters = Array.from(element.firstElementChild.textContent);
     const disappearing = direction === 'out';
     const lockTimes = letters.map((_, index) =>
-      duration * ((index + 1 + Math.random() * 0.5) / (letters.length + 0.5))
+      playDuration * ((index + 1 + Math.random() * 0.5) / (letters.length + 0.5))
     );
     let updated = -SYMBOL_INTERVAL;
     let random = [];
 
     function render(now) {
       const elapsed = now - started;
-      if (elapsed >= duration || reducedMotion.matches) {
+      if (elapsed >= playDuration || reducedMotion.matches) {
         reset();
         onFinish?.();
+        return;
+      }
+
+      if (elapsed < 0) {
+        frame = requestAnimationFrame(render);
         return;
       }
 
@@ -48,12 +60,15 @@ export function createTextScramble(element, { duration, characters = DEFAULT_CHA
         if (/\s/.test(letter)) return letter;
         if (!disappearing) return elapsed >= lockTime ? letter : random[index];
         if (elapsed >= lockTime) return ' ';
-        return elapsed >= lockTime - duration * 0.4 ? random[index] : letter;
+        return elapsed >= lockTime - playDuration * 0.4 ? random[index] : letter;
       }).join('');
       frame = requestAnimationFrame(render);
     }
 
     element.dataset.scrambling = '';
-    render(started);
-  };
+    render(now);
+  }
+
+  play.cancel = reset;
+  return play;
 }

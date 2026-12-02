@@ -1,6 +1,8 @@
 import { playHeroIntro } from './hero-intro.js';
 import { enableSceneTransition } from './scene-transition.js';
+import { enableMenuPopup } from './menu-popup.js';
 import './styles/scene-transition.css';
+import './styles/menu-popup.css';
 
 const cube = document.querySelector('.exhibition-title__cube');
 const sourceTemplate = cube.querySelector('template');
@@ -31,6 +33,7 @@ function prepareCube() {
 const hero = document.querySelector('.hero');
 const exhibition = document.querySelector('.exhibition-title');
 document.documentElement.dataset.sceneTransition = 'loading';
-playHeroIntro(hero, (setScrollPrompt) => {
+playHeroIntro(hero, (setScrollPrompt, playMenuLabel) => {
   enableSceneTransition(hero, exhibition, setScrollPrompt);
+  enableMenuPopup(hero.querySelector('.hero__menu'), document.querySelector('#menu-popup'), playMenuLabel);
 }).then(prepareCube);

@@ -100,6 +100,15 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt) {
   }
 
   function advance(now) {
+    if (root.hasAttribute('data-menu-open')) {
+      before = undefined;
+      frame = requestAnimationFrame(advance);
+      return;
+    }
+    if (preference.matches) {
+      settle(direction > 0);
+      return;
+    }
     const elapsed = Math.min(now - (before ?? now), 50) * playbackRate;
     before = now;
     const approach = Math.exp(-elapsed / directionResponse);
@@ -168,11 +177,11 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt) {
     if (direction) clearRows();
     layout = measure();
     if (direction) render();
-    else if (wasAtTitle && root.dataset.sceneTransition === 'exhibition-title-ready') {
+    else if (wasAtTitle && !root.hasAttribute('data-menu-open') && root.dataset.sceneTransition === 'exhibition-title-ready') {
       window.scrollTo({ top: layout.arrival, behavior: 'instant' });
     }
   });
   preference.addEventListener('change', () => {
-    if (preference.matches && direction) settle(direction > 0);
+    if (preference.matches && direction && !root.hasAttribute('data-menu-open')) settle(direction > 0);
   });
 }

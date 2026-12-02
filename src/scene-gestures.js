@@ -10,8 +10,13 @@ export function watchSceneGestures(navigate, ownsDirection) {
   let wheelDistance = 0;
   let wheelConsumed = false;
   let touch;
+  const menuIsOpen = () => document.documentElement.hasAttribute('data-menu-open');
 
   window.addEventListener('wheel', (event) => {
+    if (menuIsOpen()) {
+      wheelAt = -Infinity;
+      return;
+    }
     if (event.defaultPrevented || event.ctrlKey || event.metaKey
       || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
     const now = performance.now();
@@ -32,7 +37,7 @@ export function watchSceneGestures(navigate, ownsDirection) {
   }, { passive: false });
 
   window.addEventListener('touchstart', (event) => {
-    if (event.touches.length !== 1) {
+    if (menuIsOpen() || event.touches.length !== 1) {
       touch = undefined;
       return;
     }
@@ -41,7 +46,7 @@ export function watchSceneGestures(navigate, ownsDirection) {
   }, { passive: true });
 
   window.addEventListener('touchmove', (event) => {
-    if (!touch || event.defaultPrevented || event.touches.length !== 1 || !event.cancelable) return;
+    if (menuIsOpen() || !touch || event.defaultPrevented || event.touches.length !== 1 || !event.cancelable) return;
     const { identifier, clientX, clientY } = event.touches[0];
     if (identifier !== touch.identifier) return;
     const dy = touch.y - clientY;
@@ -68,7 +73,7 @@ export function watchSceneGestures(navigate, ownsDirection) {
   window.addEventListener('touchcancel', endTouch, { passive: true });
 
   window.addEventListener('keydown', (event) => {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (menuIsOpen() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target.closest?.('input, textarea, select, [contenteditable], [role="textbox"]')) return;
     if (event.key === ' ' && event.target.closest?.('button, summary, [role="button"]')) return;
     const direction = DOWN_KEYS.has(event.key) ? 1 : UP_KEYS.has(event.key) ? -1

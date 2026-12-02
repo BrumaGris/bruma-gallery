@@ -8,7 +8,8 @@ const MAX_FRAME_STEP = 40;
 const CRITICAL_RESOURCE_TIMEOUT = 7000;
 const COMPLETED_VALUE_HOLD = 120;
 const MENU_SCRAMBLE_DURATION = 450;
-const SCROLL_SCRAMBLE_DURATION = 650;
+const SCROLL_SCRAMBLE_IN_DURATION = 650;
+const SCROLL_SCRAMBLE_OUT_DURATION = 100;
 
 function markOpening(name, detail) {
   if (import.meta.env.DEV) performance.mark('opening:' + name, { detail });
@@ -20,7 +21,7 @@ export function playHeroIntro(hero, onInteractive) {
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const reducedMotion = motionPreference.matches;
   const playScroll = createTextScramble(hero.querySelector('[data-scramble="scroll"]'), {
-    duration: SCROLL_SCRAMBLE_DURATION,
+    duration: SCROLL_SCRAMBLE_IN_DURATION,
   });
   let interactive = false;
   let promptVisible = false;
@@ -33,7 +34,11 @@ export function playHeroIntro(hero, onInteractive) {
       hero.dataset.scrollVisible = '';
       playScroll();
     } else {
-      playScroll({ direction: 'out', onFinish: () => { hero.dataset.scrollDismissed = ''; } });
+      playScroll({
+        direction: 'out',
+        duration: SCROLL_SCRAMBLE_OUT_DURATION,
+        onFinish: () => { hero.dataset.scrollDismissed = ''; },
+      });
     }
   }
 
@@ -45,14 +50,6 @@ export function playHeroIntro(hero, onInteractive) {
   const playMenu = createTextScramble(menu.querySelector('[data-scramble="menu"]'), {
     duration: MENU_SCRAMBLE_DURATION,
   });
-  const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
-  if (!reducedMotion) {
-    menu.addEventListener('pointerenter', (event) => {
-      if (hover.matches && event.pointerType !== 'touch' && 'scrollVisible' in hero.dataset) {
-        playMenu();
-      }
-    });
-  }
 
   const indicators = hero.querySelectorAll('.hero__progress span');
   const video = hero.querySelector('.hero__eye');
@@ -92,18 +89,23 @@ export function playHeroIntro(hero, onInteractive) {
       unlockScroll();
       markOpening('scroll-unlocked');
       interactive = true;
-      onInteractive(setScrollPrompt);
+      onInteractive(setScrollPrompt, playMenu);
     }
     if (animated) playScroll({ onFinish: complete });
     else complete();
   }
 
   async function reveal() {
+    const scrambleOnReveal = (event) => {
+      if (event.target === menu && event.propertyName === 'opacity') playMenu();
+    };
+    menu.addEventListener('transitionstart', scrambleOnReveal);
     hero.dataset.heroIntro = 'revealed';
     markOpening('interface-revealed');
     const reveals = [...logo.getAnimations(), ...menu.getAnimations()]
       .filter((animation) => animation.transitionProperty === 'opacity');
     await Promise.allSettled(reveals.map((animation) => animation.finished));
+    menu.removeEventListener('transitionstart', scrambleOnReveal);
     showScroll(true);
   }
 

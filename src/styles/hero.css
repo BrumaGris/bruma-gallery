@@ -7,6 +7,10 @@
   unicode-range: U+0025, U+0030-0039;
 }
 
+:is(.hero, .menu-popup) {
+  --hero-header-padding: 15px;
+}
+
 .hero {
   --gutter: var(--space-40);
   --header-height: var(--space-80);
@@ -68,17 +72,22 @@
 .hero__header {
   position: fixed;
   inset-block-start: 0;
-  inset-inline: var(--gutter);
+  inset-inline: var(--ui-gutter);
   z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding-block: 15px;
+  padding-block: var(--hero-header-padding);
   transition: transform var(--header-slide) var(--reveal-ease);
 }
 
 .hero[data-header-hidden] .hero__header:not(:has(:focus-visible)) {
   transform: translateY(-100%);
+}
+
+:root[data-menu-open] :is(.hero, .menu-popup) .hero__header {
+  transform: var(--menu-header-transform, translateY(var(--menu-header-offset)));
+  transition: none;
 }
 
 .hero__home {
@@ -95,10 +104,17 @@
   --reveal-delay: calc(var(--progress-fade) + var(--reveal-duration));
 
   appearance: none;
+  display: grid;
+  justify-items: end;
+  margin-inline-start: auto;
   padding: var(--space-10) 0;
   border: 0;
   background: transparent;
   color: inherit;
+}
+
+.hero__menu:enabled {
+  cursor: pointer;
 }
 
 .hero__progress {
@@ -177,6 +193,14 @@
   display: block;
 }
 
+.hero__menu > span {
+  grid-area: 1 / 1;
+}
+
+.hero__menu-measure {
+  visibility: hidden;
+}
+
 /* Keep the original label and the overlay on the same baseline. */
 .hero__menu .scramble > span {
   display: block;
@@ -185,12 +209,20 @@
   white-space: nowrap;
 }
 
-.hero__menu .scramble > span, .hero__progress span, .hero__scroll {
+.hero__menu .scramble > .scramble__overlay {
+  text-align: end;
+}
+
+.hero__menu-measure, .hero__menu .scramble > span, .hero__progress span, .hero__scroll {
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
 
 @media (max-width: 1023px) {
+  :is(.hero, .menu-popup) {
+    --hero-header-padding: var(--space-10);
+  }
+
   .hero {
     --gutter: var(--space-20);
     --header-height: calc(var(--space-50) + var(--space-10));
@@ -200,7 +232,6 @@
 
   .hero__header {
     align-items: center;
-    padding-block: var(--space-10);
   }
 
 }

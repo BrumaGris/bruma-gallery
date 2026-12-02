@@ -75,7 +75,7 @@
                 <img class="hero__logo" src="/images/logo-desktop.svg" width="132" height="50" alt="Bruma">
               </picture>
             </a>
-            <button class="hero__menu type-link" type="button" aria-label="MENU" aria-disabled="true" tabindex="-1"><span class="scramble" data-scramble="menu" aria-hidden="true"><span>menu</span><span class="scramble__overlay"></span></span></button>
+            <button class="hero__menu type-link" type="button" aria-label="MENU" aria-haspopup="dialog" aria-controls="menu-popup" aria-expanded="false" disabled><span class="hero__menu-measure" aria-hidden="true">close</span><span class="scramble" data-scramble="menu" aria-hidden="true"><span>menu</span><span class="scramble__overlay"></span></span></button>
           </header>
 
           <div class="hero__progress type-text-2" aria-hidden="true">
@@ -106,6 +106,69 @@
         </video>
       </section>
     </main>
+    <dialog class="menu-popup" id="menu-popup" aria-label="Exhibition menu">
+      <div class="menu-popup__overlay" aria-hidden="true"></div>
+      <div class="menu-popup__identity"></div>
+      <div class="menu-popup__panel">
+        <div class="menu-popup__layout">
+          <div class="menu-popup__content">
+            <nav class="menu-popup__navigation" aria-label="Exhibition eras">
+              <ul class="menu-popup__eras">
+                <li class="menu-popup__era">
+                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                    <span class="type-text-2"><span class="scramble"><span>Era 01</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-h4"><span class="scramble"><span>Dream</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-text-2"><span class="scramble"><span>2014 — 2019</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                  </button>
+                </li>
+                <li class="menu-popup__era">
+                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                    <span class="type-text-2"><span class="scramble"><span>Era 02</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-h4"><span class="scramble"><span>Prompt</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-text-2"><span class="scramble"><span>2020 — 2022</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                  </button>
+                </li>
+                <li class="menu-popup__era">
+                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                    <span class="type-text-2"><span class="scramble"><span>Era 03</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-h4"><span class="scramble"><span>Control</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-text-2"><span class="scramble"><span>2022 — 2023</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                  </button>
+                </li>
+                <li class="menu-popup__era">
+                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                    <span class="type-text-2"><span class="scramble"><span>Era 04</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-h4"><span class="scramble"><span>Precision</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-text-2"><span class="scramble"><span>2024 — 2025</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                  </button>
+                </li>
+                <li class="menu-popup__era">
+                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                    <span class="type-text-2"><span class="scramble"><span>Era 05</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-h4"><span class="scramble"><span>Product</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                    <span class="type-text-2"><span class="scramble"><span>2026 — PRESENT</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
+                  </button>
+                </li>
+              </ul>
+            </nav>
+
+            <video class="menu-popup__video" preload="none" autoplay muted loop playsinline aria-hidden="true">
+              <template><source src="/videos/Cube_menu.mp4" type="video/mp4"></template>
+            </video>
+
+            <footer class="menu-popup__about">
+              <p class="menu-popup__description type-text-1">Bruma’s Digital Art Gallery presents a digital exhibition exploring the development of AI-generated images from 2014 to 2026.</p>
+              <h2 class="menu-popup__title type-title"><span>About    the    Exhibition</span></h2>
+              <ul class="menu-popup__social">
+                <li><a class="type-link" href="https://www.instagram.com/brumagris.exe/" target="_blank" rel="noopener noreferrer"><span class="scramble"><span>Instagram</span><span class="scramble__overlay" aria-hidden="true"></span></span></a></li>
+                <li><a class="type-link" href="https://t.me/bruma_gris" target="_blank" rel="noopener noreferrer"><span class="scramble"><span>Telegram</span><span class="scramble__overlay" aria-hidden="true"></span></span></a></li>
+                <li><a class="type-link" href="https://www.behance.net/brumaastronaut" target="_blank" rel="noopener noreferrer"><span class="scramble"><span>Behance</span><span class="scramble__overlay" aria-hidden="true"></span></span></a></li>
+              </ul>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
