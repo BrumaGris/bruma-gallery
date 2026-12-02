@@ -5,12 +5,11 @@
   --cube-size: min(800px, 41.6667vi);
 
   position: relative;
-  isolation: isolate;
+  z-index: 1;
   display: grid;
   place-items: center;
   min-block-size: 100svh;
   padding: var(--scene-gutter);
-  background: var(--color-paper);
   color: var(--color-ink);
 }
 

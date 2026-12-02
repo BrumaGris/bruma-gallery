@@ -1,3 +1,12 @@
+@font-face {
+  font-family: "General Sans Variable";
+  src: url("/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0025, U+0030-0039;
+}
+
 .hero {
   --gutter: var(--space-40);
   --header-height: var(--space-80);
@@ -9,18 +18,22 @@
   --header-slide: 320ms;
 
   position: relative;
-  z-index: 1;
-  isolation: isolate;
-  overflow: clip;
   min-block-size: 100svh;
   display: grid;
   padding-inline: var(--gutter);
   padding-block-end: var(--gutter);
 }
 
-.hero__eye {
+.hero__media {
   position: absolute;
-  z-index: -1;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__eye, .hero__eye-poster {
+  position: absolute;
   inset-block-start: var(--eye-top);
   inset-inline-start: 50%;
   translate: -50% -50%;
@@ -29,7 +42,24 @@
   object-fit: cover;
 }
 
+.hero__eye-poster {
+  block-size: auto;
+  opacity: 1;
+  transition: opacity 240ms ease-in-out;
+}
+
+.hero[data-eye-playing] .hero__eye-poster {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__eye-poster {
+    transition: none;
+  }
+}
+
 .hero__content {
+  z-index: 2;
   display: grid;
   grid-template-rows: var(--header-height) 1fr auto;
   min-inline-size: 0;
@@ -72,7 +102,12 @@
 }
 
 .hero__progress {
-  grid-row: 2;
+  --type-size: 14px;
+
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: var(--space-40);
+  translate: 0 -50%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -132,10 +167,6 @@
     opacity: 0;
     transition: none;
   }
-
-  .hero:not([data-scroll-visible]) .hero__scroll {
-    visibility: visible;
-  }
 }
 
 .hero[data-scroll-dismissed] .hero__scroll {
@@ -165,8 +196,6 @@
     --header-height: calc(var(--space-50) + var(--space-10));
     --eye-size: 75svh;
     --eye-top: 50%;
-    --progress-offset: 0px;
-    --progress-height: 48.2421875svh;
   }
 
   .hero__header {
@@ -174,15 +203,33 @@
     padding-block: var(--space-10);
   }
 
+}
+
+@media (width <= 1023px) and (orientation: portrait), (width <= 599px), (any-pointer: coarse) and (orientation: landscape) and (height <= 599px) and (width <= 1023px) {
   .hero__progress {
-    position: absolute;
+    --progress-offset: 0px;
+    --progress-center: 0.5px;
+    --progress-gap: 480px;
+    --type-size: 10px;
+
     inset-block-start: calc(50% + var(--progress-offset));
-    inset-inline-start: 50%;
+    inset-inline: calc(50% + var(--progress-center)) auto;
     translate: -50% -50%;
     flex-direction: column;
-    block-size: var(--progress-height);
+    justify-content: flex-start;
+    gap: clamp(0px, calc(100svh - 2 * var(--progress-offset) - 4em), var(--progress-gap));
   }
+}
 
+@media (width <= 599px), (any-pointer: coarse) and (orientation: landscape) and (height <= 599px) and (width <= 1023px) {
+  .hero__progress {
+    --progress-offset: var(--space-20);
+    --progress-center: 0px;
+    --progress-gap: 270px;
+    --type-size: 9px;
+
+    font-family: "General Sans Variable", var(--font-sans);
+  }
 }
 
 @media (600px <= width <= 1023px) {
@@ -197,7 +244,5 @@
     --header-height: var(--space-50);
     --eye-size: 56.27962svh;
     --eye-top: calc(50% + 0.5px);
-    --progress-offset: var(--space-20);
-    --progress-height: 33.412322svh;
   }
 }

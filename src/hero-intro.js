@@ -1,113 +1,228 @@
+import { watchEyePlayback } from './hero-media.js';
 import { createTextScramble } from './text-scramble.js';
 import { watchOpeningScroll } from './opening-scroll.js';
+import { lockOpeningScroll } from './opening-scroll-lock.js';
 
-const LOADING_LIMIT = 90;
-const COUNT_DURATION = 1800;
+const COUNT_SMOOTHING_DURATION = 600;
 const MAX_FRAME_STEP = 40;
 const CRITICAL_RESOURCE_TIMEOUT = 7000;
 const COMPLETED_VALUE_HOLD = 120;
 const MENU_SCRAMBLE_DURATION = 450;
 const SCROLL_SCRAMBLE_DURATION = 650;
 
-async function waitForCriticalResources(video, logo) {
-  const deadline = AbortSignal.timeout(CRITICAL_RESOURCE_TIMEOUT);
-  const timedOut = new Promise((resolve) => {
-    deadline.addEventListener('abort', resolve, { once: true });
-  });
-  const firstFrame = new Promise((resolve) => {
-    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || video.error) {
-      resolve();
-      return;
-    }
-
-    video.addEventListener('loadeddata', resolve, { once: true, signal: deadline });
-    video.addEventListener('error', resolve, { once: true, signal: deadline });
-  });
-
-  await Promise.race([
-    Promise.allSettled([
-      firstFrame,
-      logo.decode(),
-      document.fonts.load('500 14px "General Sans"', '0123456789%Scroll ↴'),
-      document.fonts.load('600 14px "General Sans"', 'MENU'),
-    ]),
-    timedOut,
-  ]);
+function markOpening(name, detail) {
+  if (import.meta.env.DEV) performance.mark('opening:' + name, { detail });
 }
 
-export function playHeroIntro(hero) {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+export function playHeroIntro(hero, onInteractive) {
+  const unlockScroll = lockOpeningScroll();
+  markOpening('start');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = motionPreference.matches;
   const playScroll = createTextScramble(hero.querySelector('[data-scramble="scroll"]'), {
     duration: SCROLL_SCRAMBLE_DURATION,
   });
-  const hideScroll = () => { hero.dataset.scrollDismissed = ''; };
-  watchOpeningScroll(hero, () => {
-    if ('scrollVisible' in hero.dataset) {
-      playScroll({ direction: 'out', onFinish: hideScroll });
-    } else {
-      hideScroll();
-    }
-  });
+  let interactive = false;
+  let promptVisible = false;
 
-  if (reducedMotion.matches) {
-    hero.dataset.heroIntro = 'revealed';
-    hero.dataset.scrollVisible = '';
-    return;
+  function setScrollPrompt(visible) {
+    if (promptVisible === visible) return;
+    promptVisible = visible;
+    if (visible) {
+      delete hero.dataset.scrollDismissed;
+      hero.dataset.scrollVisible = '';
+      playScroll();
+    } else {
+      playScroll({ direction: 'out', onFinish: () => { hero.dataset.scrollDismissed = ''; } });
+    }
   }
+
+  watchOpeningScroll(hero, (position) => {
+    if (interactive && motionPreference.matches) setScrollPrompt(position === 0);
+  });
 
   const menu = hero.querySelector('.hero__menu');
   const playMenu = createTextScramble(menu.querySelector('[data-scramble="menu"]'), {
     duration: MENU_SCRAMBLE_DURATION,
   });
   const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
-  menu.addEventListener('pointerenter', (event) => {
-    if (hover.matches && event.pointerType !== 'touch' && 'scrollVisible' in hero.dataset) {
-      playMenu();
-    }
-  });
+  if (!reducedMotion) {
+    menu.addEventListener('pointerenter', (event) => {
+      if (hover.matches && event.pointerType !== 'touch' && 'scrollVisible' in hero.dataset) {
+        playMenu();
+      }
+    });
+  }
 
   const indicators = hero.querySelectorAll('.hero__progress span');
   const video = hero.querySelector('.hero__eye');
+  const poster = hero.querySelector('.hero__eye-poster');
   const logo = hero.querySelector('.hero__logo');
-  let canComplete = false;
+  const deadlineAt = Date.now() + CRITICAL_RESOURCE_TIMEOUT;
+  let settleOpening;
+  const openingReady = new Promise((resolve) => { settleOpening = resolve; });
+  // Register only resources explicitly required by Opening. The poster is a fallback.
+  const critical = {
+    fonts: { weight: 25 },
+    logo: { weight: 20 },
+    eyeFirstFrame: { weight: 15 },
+    eyePlayback: { weight: 40 },
+  };
+  const criticalResources = Object.values(critical);
+  const totalWeight = criticalResources.reduce((total, resource) => total + resource.weight, 0);
+  let posterSettled = false;
+  let playbackFailure;
+  let outcome;
   let previousTime;
+  let countFrame;
   let progress = 0;
   let displayed = 0;
 
-  waitForCriticalResources(video, logo).then(() => {
-    canComplete = true;
-  });
+  function scheduleCount() {
+    if (countFrame !== undefined || document.hidden || reducedMotion || progress === 100) return;
+    countFrame = requestAnimationFrame(update);
+  }
 
-  // This is a staged intro cue. Resource readiness gates completion, not the count.
+  function showScroll(animated) {
+    promptVisible = true;
+    hero.dataset.scrollVisible = '';
+    markOpening('scroll-visible');
+    function complete() {
+      markOpening('scroll-final');
+      unlockScroll();
+      markOpening('scroll-unlocked');
+      interactive = true;
+      onInteractive(setScrollPrompt);
+    }
+    if (animated) playScroll({ onFinish: complete });
+    else complete();
+  }
+
+  async function reveal() {
+    hero.dataset.heroIntro = 'revealed';
+    markOpening('interface-revealed');
+    const reveals = [...logo.getAnimations(), ...menu.getAnimations()]
+      .filter((animation) => animation.transitionProperty === 'opacity');
+    await Promise.allSettled(reveals.map((animation) => animation.finished));
+    showScroll(true);
+  }
+
+  function finish(mode, reason) {
+    outcome = mode;
+    hero.dataset.openingOutcome = mode;
+    clearTimeout(deadline);
+    if (reducedMotion) document.removeEventListener('visibilitychange', onVisibilityChange);
+    markOpening('ready', { mode, reason });
+    settleOpening();
+    if (reducedMotion) showScroll(false);
+  }
+
+  function checkDeadline() {
+    if (!outcome && Date.now() >= deadlineAt) {
+      finish('fallback', playbackFailure ?? 'timeout');
+      scheduleCount();
+    }
+  }
+
+  function onVisibilityChange() {
+    checkDeadline();
+    if (document.hidden) {
+      cancelAnimationFrame(countFrame);
+      countFrame = previousTime = undefined;
+    } else {
+      scheduleCount();
+    }
+  }
+
+  function checkReadiness() {
+    if (!outcome) {
+      if (criticalResources.every(({ ready }) => ready)) {
+        finish('video');
+      } else if (critical.fonts.ready !== undefined && critical.logo.ready !== undefined
+        && posterSettled && criticalResources.some(({ ready }) => ready === false)) {
+        finish('fallback', playbackFailure ?? 'critical-resource-error');
+      }
+    }
+    scheduleCount();
+  }
+
   function update(time) {
+    countFrame = undefined;
+    if (document.hidden || progress === 100) return;
+    checkDeadline();
     const elapsed = Math.min(time - (previousTime ?? time), MAX_FRAME_STEP);
     previousTime = time;
-    const target = canComplete ? 100 : LOADING_LIMIT;
-    progress = Math.min(target, progress + elapsed * 100 / COUNT_DURATION);
+    // Smooth only the progress unlocked by resources or an explicit fallback.
+    const readyWeight = criticalResources.reduce((total, { ready, weight }) => total + (ready ? weight : 0), 0);
+    const target = outcome ? 100 : readyWeight * 100 / totalWeight;
+    progress = Math.min(target, progress + elapsed * 100 / COUNT_SMOOTHING_DURATION);
 
     const next = Math.floor(progress);
     if (next !== displayed) {
       displayed = next;
-      for (const indicator of indicators) {
-        indicator.textContent = `${displayed}%`;
-      }
+      for (const indicator of indicators) indicator.textContent = next + '%';
     }
 
-    if (progress < 100) {
-      requestAnimationFrame(update);
-      return;
+    if (progress === 100) {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      markOpening('100-percent');
+      setTimeout(reveal, COMPLETED_VALUE_HOLD);
+    } else if (progress < target) {
+      scheduleCount();
+    } else {
+      previousTime = undefined;
     }
-
-    setTimeout(async () => {
-      hero.dataset.heroIntro = 'revealed';
-      const menuFade = menu.getAnimations().find((animation) =>
-        animation.transitionProperty === 'opacity'
-      );
-      await menuFade?.finished.catch(() => {});
-      if (!('scrollDismissed' in hero.dataset)) playScroll();
-      hero.dataset.scrollVisible = '';
-    }, COMPLETED_VALUE_HOLD);
   }
 
-  requestAnimationFrame(update);
+  const deadline = setTimeout(checkDeadline, CRITICAL_RESOURCE_TIMEOUT);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
+  function checkAssets() {
+    if (critical.fonts.ready && critical.logo.ready) markOpening('critical-assets-ready');
+    checkReadiness();
+  }
+
+  Promise.all([
+    document.fonts.load('500 14px "General Sans"', '0123456789%Scroll \u21B4'),
+    document.fonts.load('600 14px "General Sans"', 'MENU'),
+  ]).then(
+    (faces) => { critical.fonts.ready = faces.every((loaded) => loaded.length > 0); },
+    () => { critical.fonts.ready = false; }
+  ).then(checkAssets);
+  logo.decode().then(
+    () => { critical.logo.ready = true; },
+    () => { critical.logo.ready = false; }
+  ).then(checkAssets);
+  poster.decode().catch(() => {}).then(() => {
+    posterSettled = true;
+    checkReadiness();
+  });
+
+  watchEyePlayback(video, {
+    onFirstFrame() {
+      critical.eyeFirstFrame.ready = true;
+      checkReadiness();
+    },
+    onPlaying() {
+      critical.eyeFirstFrame.ready = critical.eyePlayback.ready = true;
+      hero.dataset.eyePlaying = '';
+      markOpening('eye-playing');
+      checkReadiness();
+    },
+    onFailure(reason) {
+      playbackFailure = reason;
+      if (!critical.eyePlayback.ready) critical.eyePlayback.ready = false;
+      markOpening('eye-playback-failed', { reason });
+      checkReadiness();
+    },
+  });
+
+  if (reducedMotion) {
+    hero.dataset.heroIntro = 'revealed';
+    markOpening('interface-revealed', { reducedMotion: true });
+  } else {
+    scheduleCount();
+  }
+
+  return openingReady;
 }

@@ -1,21 +1,17 @@
 const HEADER_SCROLL_THRESHOLD = 8;
 
-export function watchOpeningScroll(hero, onFirstScrollDown) {
-  let previousY = Math.max(0, window.scrollY);
-  let anchorY = previousY;
-  let headerHidden = false;
-  let dismissed = false;
+export function watchOpeningScroll(hero, onScroll) {
+  let anchorY = Math.max(0, window.scrollY);
   let framePending = false;
 
   function update() {
     framePending = false;
     const y = Math.max(0, window.scrollY);
-    if (!dismissed && y > previousY) {
-      dismissed = true;
-      onFirstScrollDown();
-    }
-    previousY = y;
+    const state = document.documentElement.dataset.sceneTransition;
+    if (state === 'forward-transition' || state === 'reverse-transition') return;
+    onScroll(y);
 
+    let headerHidden = hero.hasAttribute('data-header-hidden');
     anchorY = headerHidden ? Math.max(anchorY, y) : Math.min(anchorY, y);
     if (y === 0 || (headerHidden && anchorY - y >= HEADER_SCROLL_THRESHOLD)) {
       headerHidden = false;

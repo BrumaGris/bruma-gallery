@@ -33,8 +33,8 @@ export function createTextScramble(element, { duration, characters = DEFAULT_CHA
     function render(now) {
       const elapsed = now - started;
       if (elapsed >= duration || reducedMotion.matches) {
-        onFinish?.();
         reset();
+        onFinish?.();
         return;
       }
 

@@ -21,6 +21,31 @@
     <meta name="twitter:title" content="How Machines Learned to Make Art">
     <meta name="twitter:description" content="An interactive digital exhibition exploring the evolution of AI-generated images from 2014 to 2026.">
     <meta name="twitter:image" content="https://brumagris.github.io/bruma-gallery/images/open-graph.png">
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const previousRestoration = history.scrollRestoration;
+        root.dataset.openingScrollLock = 'pending';
+        root.dataset.openingScrollRestoration = previousRestoration;
+        history.scrollRestoration = 'manual';
+
+        const keepOpeningAtTop = () => {
+          if (root.dataset.openingScrollLock === 'pending' && (window.scrollX || window.scrollY)) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          }
+        };
+        keepOpeningAtTop();
+        window.addEventListener('scroll', keepOpeningAtTop, { passive: true });
+        window.addEventListener('load', () => {
+          window.removeEventListener('scroll', keepOpeningAtTop);
+          if (root.dataset.openingScrollLock === 'pending') {
+            delete root.dataset.openingScrollLock;
+            delete root.dataset.openingScrollRestoration;
+            history.scrollRestoration = previousRestoration;
+          }
+        }, { once: true });
+      })();
+    </script>
     <link rel="stylesheet" href="/src/styles/base.css">
     <link rel="stylesheet" href="/src/styles/hero.css">
     <link rel="stylesheet" href="/src/styles/exhibition-title.css">
@@ -36,7 +61,10 @@
     <main>
       <section class="hero" id="top" aria-labelledby="exhibition-title" data-hero-intro="loading">
         <h1 class="visually-hidden" id="exhibition-title">How Machines Learned to Make Art</h1>
-        <video class="hero__eye" src="/videos/Eye_big.mp4" preload="auto" autoplay muted loop playsinline aria-hidden="true"></video>
+        <div class="hero__media">
+          <video class="hero__eye" src="/videos/Eye_big.mp4" preload="auto" autoplay muted loop playsinline aria-hidden="true"></video>
+          <img class="hero__eye-poster" src="/images/eye-poster.png" width="1080" height="1080" alt="">
+        </div>
 
         <div class="hero__content">
           <header class="hero__header">
@@ -70,9 +98,11 @@
           </span>
         </h2>
 
-        <video class="exhibition-title__cube" preload="auto" autoplay muted loop playsinline aria-hidden="true">
-          <source src="/videos/cube-webm.webm" type='video/webm; codecs="vp9"'>
-          <source src="/videos/cube-hevc.mp4" type='video/mp4; codecs="hev1"'>
+        <video class="exhibition-title__cube" preload="none" autoplay muted loop playsinline aria-hidden="true">
+          <template>
+            <source src="/videos/cube-webm.webm" type='video/webm; codecs="vp9"'>
+            <source src="/videos/cube-hevc.mp4" type='video/mp4; codecs="hvc1"'>
+          </template>
         </video>
       </section>
     </main>

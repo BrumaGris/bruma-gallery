@@ -1,3 +1,36 @@
 import { playHeroIntro } from './hero-intro.js';
+import { enableSceneTransition } from './scene-transition.js';
+import './styles/scene-transition.css';
 
-playHeroIntro(document.querySelector('.hero'));
+const cube = document.querySelector('.exhibition-title__cube');
+const sourceTemplate = cube.querySelector('template');
+const sources = sourceTemplate.content.cloneNode(true);
+const userAgent = navigator.userAgent;
+const isAppleMobile = /iPhone|iPad|iPod/.test(userAgent)
+  || (/Macintosh/.test(userAgent) && navigator.maxTouchPoints > 1);
+const isMacSafari = /Macintosh/.test(userAgent) && /Version\/.*Safari\//.test(userAgent)
+  && !/Chrome\/|Chromium\/|Edg\/|OPR\//.test(userAgent);
+
+// Prefer the tested alpha path on Apple mobile, including iPad desktop browsing mode.
+if (isAppleMobile || isMacSafari) {
+  sources.prepend(sources.lastElementChild);
+}
+// The inert sources keep the cube off the network while Opening is getting ready.
+const cubeObserver = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) prepareCube();
+});
+cubeObserver.observe(cube);
+
+function prepareCube() {
+  if (!sourceTemplate.parentNode) return;
+  cubeObserver.disconnect();
+  cube.preload = 'auto';
+  sourceTemplate.replaceWith(sources);
+}
+
+const hero = document.querySelector('.hero');
+const exhibition = document.querySelector('.exhibition-title');
+document.documentElement.dataset.sceneTransition = 'loading';
+playHeroIntro(hero, (setScrollPrompt) => {
+  enableSceneTransition(hero, exhibition, setScrollPrompt);
+}).then(prepareCube);

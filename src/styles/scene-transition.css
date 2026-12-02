@@ -1,0 +1,7 @@
+:root:is([data-scene-transition="forward-transition"], [data-scene-transition="reverse-transition"]) {
+  overscroll-behavior-y: none;
+}
+
+.hero__eye, .hero__eye-poster {
+  scale: var(--scene-eye-scale, none);
+}
