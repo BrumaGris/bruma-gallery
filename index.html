@@ -190,6 +190,11 @@
           </video>
         </div>
       </section>
+      <div id="gallery-extension" hidden></div>
+      <div id="gallery-rift" aria-hidden="true" hidden>
+        <video muted loop playsinline preload="none"></video>
+        <canvas hidden></canvas>
+      </div>
     </main>
     <dialog class="menu-popup" id="menu-popup" aria-label="Exhibition menu">
       <div class="menu-popup__overlay" aria-hidden="true"></div>
@@ -214,14 +219,14 @@
                   </button>
                 </li>
                 <li class="menu-popup__era">
-                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                  <button class="menu-popup__era-button" type="button" data-extension-position="1">
                     <span class="type-text-2"><span class="scramble"><span>Era 03</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-h4"><span class="scramble"><span>Control</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-text-2"><span class="scramble"><span>2022 — 2023</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                   </button>
                 </li>
                 <li class="menu-popup__era">
-                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                  <button class="menu-popup__era-button" type="button" data-extension-position="6">
                     <span class="type-text-2"><span class="scramble"><span>Era 04</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-h4"><span class="scramble"><span>Precision</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-text-2"><span class="scramble"><span>2024 — 2025</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>

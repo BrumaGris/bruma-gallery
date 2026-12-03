@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru" data-prompt-arrived>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spatial Rift V2.1</title>
+    <link rel="stylesheet" href="/src/styles/base.css">
+    <link rel="stylesheet" href="/src/styles/hero.css">
+    <link rel="stylesheet" href="/src/styles/era-slide.css">
+    <link rel="stylesheet" href="./playground.css">
+    <link rel="icon" href="/images/favicon-light.png">
+  </head>
+  <body>
+    <main id="gallery"></main>
+    <video id="interlude" preload="auto" autoplay muted loop playsinline aria-hidden="true"></video>
+    <canvas id="rift" hidden aria-hidden="true"></canvas>
+    <div id="header-preview" class="hero" hidden inert></div>
+    <button id="show-controls" type="button" aria-controls="controls" hidden>Показать панель</button>
+    <aside id="controls" aria-label="Панель настройки">
+      <header class="tools">
+        <h1 lang="en">Spatial Rift V2.1</h1>
+        <button data-action="hide">Скрыть панель</button>
+      </header>
+      <p><output id="state"></output> · <output id="media-status">Подготовка видео…</output></p>
+      <fieldset>
+        <legend>Шкала анимации</legend>
+        <div class="tools">
+          <label id="phase-control">Фаза перехода
+            <select id="phase">
+              <option value="opening">Раскрытие</option>
+              <option value="closing">Закрытие</option>
+            </select>
+          </label>
+          <output id="progress-value" for="progress">0%</output>
+        </div>
+        <input id="progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Прогресс анимации">
+        <div class="buttons">
+          <button data-action="open">Раскрыть разрыв</button>
+          <button data-action="reverse">Реверс</button>
+          <button data-action="pause">Пауза / Продолжить</button>
+          <button data-action="replay">Повторить</button>
+          <button data-action="reset-scene">В начало</button>
+          <button data-action="freeze">Остановить видео</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Край разрыва</legend>
+        <div id="parameters"></div>
+      </fieldset>
+      <details>
+        <summary>Дополнительно</summary>
+      <fieldset>
+        <legend>Режим прохождения</legend>
+        <label>Режим
+          <select id="flow">
+            <option value="manual">Ручной</option>
+            <option value="automatic">Автоматический</option>
+          </select>
+        </label>
+        <div class="parameter">
+          <label for="hold-duration">Длительность остановки</label>
+          <input id="hold-duration" type="range" min="0" max="8000" step="10" value="0" disabled>
+          <output id="hold-value" for="hold-duration">0 мс</output>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Основные параметры</legend>
+        <div class="tools">
+          <label><input id="linked" type="checkbox" checked> Связать параметры фаз</label>
+          <label><input id="header-visible" type="checkbox"> Показывать шапку сайта</label>
+        </div>
+        <label>Настройка фазы
+          <select id="edit-phase">
+            <option value="opening">Раскрытие</option>
+            <option value="closing">Закрытие</option>
+          </select>
+        </label>
+        <div id="advanced-parameters"></div>
+      </fieldset>
+      <div class="buttons">
+        <button data-action="reset-parameters">Сбросить настройки</button>
+        <button data-action="copy">Копировать настройки</button>
+      </div>
+      <textarea id="configuration" hidden readonly aria-label="Настройки в формате JSON"></textarea>
+      </details>
+      <p id="feedback" role="status">Прокрутите или сделайте свайп по вертикали. Клавиша H скрывает и возвращает панель.</p>
+    </aside>
+    <script type="module" src="./playground.js"></script>
+  </body>
+</html>

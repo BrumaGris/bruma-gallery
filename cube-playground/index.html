@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru" data-prompt-arrived>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cube Motion Playground V1</title>
+    <link rel="stylesheet" href="/src/styles/base.css">
+    <link rel="stylesheet" href="/src/styles/hero.css">
+    <link rel="stylesheet" href="/src/styles/era-slide.css">
+    <link rel="stylesheet" href="./playground.css">
+    <link rel="icon" href="/images/favicon-light.png">
+  </head>
+  <body>
+    <main id="gallery"></main>
+    <div id="header-preview" class="hero" hidden inert></div>
+    <button id="show-controls" type="button" aria-controls="controls" hidden>Показать панель</button>
+    <aside id="controls" aria-label="Панель настройки">
+      <header>
+        <h1 lang="en">Cube Motion Playground</h1>
+        <button id="hide" type="button">Скрыть панель</button>
+      </header>
+      <label for="exhibit">Экспонат</label>
+      <select id="exhibit"></select>
+      <output id="media-status" role="status"></output>
+      <fieldset>
+        <legend>Шкала анимации</legend>
+        <div class="tools">
+          <label for="edge">Переход</label>
+          <output id="progress-value" for="progress">0%</output>
+        </div>
+        <select id="edge"></select>
+        <input id="progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Прогресс перехода">
+        <div class="buttons">
+          <button type="button" data-action="back">Назад</button>
+          <button type="button" data-action="forward">Вперёд</button>
+          <button type="button" data-action="replay">Повторить</button>
+          <button type="button" data-action="reverse">Реверс</button>
+          <button type="button" data-action="pause">Пауза</button>
+          <button type="button" data-action="reset-scene">В начало</button>
+          <button id="toggle-video" type="button">Остановить видео</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Настройки поворота</legend>
+        <label for="motion-type">Тип перехода</label>
+        <select id="motion-type"></select>
+        <div id="parameters"></div>
+        <div class="buttons">
+          <button type="button" data-action="reset-type">Сбросить этот тип</button>
+          <button type="button" data-action="reset-all">Сбросить все</button>
+          <button type="button" data-action="copy">Копировать JSON</button>
+        </div>
+        <textarea id="configuration" readonly hidden aria-label="Конфигурация JSON"></textarea>
+      </fieldset>
+      <div class="tools">
+        <label><input id="show-header" type="checkbox"> Показать шапку</label>
+        <label><input id="diagnostics-toggle" type="checkbox"> Диагностика</label>
+      </div>
+      <output id="diagnostics" hidden aria-label="Диагностика вращения"></output>
+      <p id="feedback" role="status">Вертикальный скролл или свайп переключает экспонаты. H скрывает и возвращает панель.</p>
+    </aside>
+    <script type="module" src="./playground.js"></script>
+  </body>
+</html>

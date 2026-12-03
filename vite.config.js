@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
 
 function noStoreDevDocuments() {
   return {
@@ -21,7 +22,21 @@ function noStoreDevDocuments() {
   };
 }
 
-export default defineConfig(({ command, isPreview }) => ({
-  base: command === 'build' || isPreview ? '/bruma-gallery/' : '/',
-  plugins: [noStoreDevDocuments()],
-}));
+const demos = {
+  'spatial-rift': { folder: 'interlude-playground', repo: 'bruma-playground' },
+  'cube-motion': { folder: 'cube-playground', repo: 'bruma-cube-playground' },
+};
+
+export default defineConfig(({ command, isPreview, mode }) => {
+  const demo = demos[mode];
+  return {
+    base: command === 'build' || isPreview ? '/' + (demo?.repo ?? 'bruma-gallery') + '/' : '/',
+    plugins: [noStoreDevDocuments()],
+    ...(demo ? {
+      build: {
+        copyPublicDir: false,
+        rollupOptions: { input: fileURLToPath(new URL('./' + demo.folder + '/index.html', import.meta.url)) },
+      },
+    } : {}),
+  };
+});

@@ -1,0 +1,154 @@
+import { createEraTextTrack } from './era-transition.js';
+import { faceTransform, interpolateArea, mix, projectCube } from './cube-geometry.js';
+import { ease } from './rift-timeline.js';
+
+const clamp = (p) => Math.max(0, Math.min(1, p));
+
+function box(element) {
+  const { x, y, width, height } = element.getBoundingClientRect();
+  return { x, y, width, height };
+}
+
+function shade(parent) {
+  const layer = document.createElement('span');
+  layer.className = 'cube-light';
+  layer.setAttribute('aria-hidden', 'true');
+  parent.append(layer);
+  return layer;
+}
+
+export function createCubeStage(stage, slides, { externalFirst = false } = {}) {
+  const faces = slides.map((slide, index) => {
+    const external = externalFirst && index === 0;
+    const video = slide.querySelector('video');
+    const media = slide.querySelector('.era-slide__media');
+    const face = document.createElement('div');
+    face.className = 'cube-face';
+    if (!external) {
+      face.append(video);
+      media.append(face);
+      slide.hidden = true;
+      stage.append(slide);
+    }
+    const counter = slide.querySelector('.era-slide__counter');
+    const number = counter.querySelector('[data-exhibit-number]');
+    return {
+      slide, media, face, video, external, number, originalNumber: number.textContent, counter,
+      header: slide.querySelector('.era-slide__era'),
+      copy: slide.querySelector('.era-slide__exhibit-copy'),
+      eraShade: shade(slide), exhibitShade: shade(face),
+    };
+  });
+  let pair;
+  let layout;
+  let textTracks;
+
+  function resetFace(item) {
+    item.slide.removeAttribute('data-first-face');
+    item.slide.inert = false;
+    for (const element of [item.slide, item.face, item.header, item.copy, item.counter]) {
+      element.style.removeProperty('transform');
+      element.style.removeProperty('visibility');
+    }
+    for (const layer of [item.eraShade, item.exhibitShade]) layer.style.removeProperty('opacity');
+    if (!item.external && item.number.textContent !== item.originalNumber) item.number.textContent = item.originalNumber;
+  }
+
+  function settle(index) {
+    if (textTracks) for (const track of textTracks) track.render(1);
+    pair = undefined;
+    layout = undefined;
+    textTracks = undefined;
+    stage.removeAttribute('data-motion');
+    stage.style.removeProperty('--cube-space');
+    faces.forEach((item, i) => {
+      resetFace(item);
+      item.slide.toggleAttribute('data-current', i === index);
+      if (!item.external) item.slide.hidden = i !== index;
+    });
+  }
+
+  function measure() {
+    if (!pair) return;
+    for (const item of pair.items) resetFace(item);
+    pair.items[0].slide.setAttribute('data-first-face', '');
+    const shapes = pair.items.map((item) => box(pair.scope === 'era' ? item.slide : item.media));
+    layout = { shapes };
+    if (pair.scope === 'era') return;
+    layout.text = pair.items.map((item) => ({
+      header: box(item.header), copy: box(item.copy), counter: box(item.counter),
+    }));
+    for (const track of textTracks) track.measure();
+  }
+
+  function prepareText(duration) {
+    if (pair.scope !== 'exhibit') return;
+    if (textTracks) for (const track of textTracks) track.render(1);
+    textTracks = pair.items.map((item) => createEraTextTrack(item.copy, duration));
+  }
+
+  function start(edge, scope, current, duration) {
+    pair = { scope, items: [faces[edge], faces[edge + 1]] };
+    stage.dataset.motion = scope;
+    const anchor = current === edge + 1 ? current : edge;
+    faces.forEach(({ slide, external }, index) => {
+      slide.toggleAttribute('data-current', index === anchor);
+      if (!external) slide.hidden = index !== edge && index !== edge + 1;
+    });
+    prepareText(duration);
+    measure();
+  }
+
+  function positionText(element, boxes, native, p) {
+    const x = mix(boxes[0].x, boxes[1].x, p) - boxes[native].x;
+    const y = mix(boxes[0].y, boxes[1].y, p) - boxes[native].y;
+    if (x || y) element.style.transform = `translate(${x}px,${y}px)`;
+    else element.style.removeProperty('transform');
+  }
+
+  function renderText(config, progress, p, boxes) {
+    const [a, b] = pair.items;
+    const begin = config.scrambleStart / 100;
+    const length = Math.min(config.scrambleDuration / config.duration, 1 - begin);
+    const text = clamp((progress - begin) / length);
+    const showing = text < 0.5 ? 0 : 1;
+    const shown = pair.items[showing];
+    const hidden = pair.items[1 - showing];
+    b.header.style.visibility = 'hidden';
+    b.counter.style.visibility = 'hidden';
+    hidden.copy.style.visibility = 'hidden';
+    shown.copy.style.visibility = '';
+    textTracks[showing].render(showing === 0 ? 1 - text * 2 : text * 2 - 1);
+    if (a.number.textContent !== (progress >= config.counterAt / 100 ? b.originalNumber : a.originalNumber)) {
+      a.number.textContent = progress >= config.counterAt / 100 ? b.originalNumber : a.originalNumber;
+    }
+    positionText(a.header, [boxes[0].header, boxes[1].header], 0, p);
+    positionText(a.counter, [boxes[0].counter, boxes[1].counter], 0, p);
+    positionText(shown.copy, [boxes[0].copy, boxes[1].copy], showing, p);
+  }
+
+  function render(progress, config) {
+    if (!layout) return;
+    const p = ease(progress, config.easing);
+    const { shapes } = layout;
+    const area = interpolateArea(...shapes, p);
+    const projection = projectCube(area.width, area.height, p, config);
+    stage.style.setProperty('--cube-space', config.space);
+
+    pair.items.forEach((item, index) => {
+      const { slide, face, eraShade, exhibitShade } = item;
+      const target = pair.scope === 'era' ? slide : face;
+      const shadeLayer = pair.scope === 'era' ? eraShade : exhibitShade;
+      const angle = projection.angles[index];
+      target.style.transform = faceTransform(shapes[index], area, config, projection, index);
+      target.style.visibility = projection.visibleFaces[index] ? '' : 'hidden';
+      shadeLayer.style.opacity = String(config.darkness / 100 * (1 - Math.cos(angle * Math.PI / 180)));
+      slide.inert = pair.scope === 'era' ? index !== (p < 0.5 ? 0 : 1) : false;
+    });
+
+    if (layout.text) renderText(config, progress, p, layout.text);
+    return projection;
+  }
+
+  return { videos: faces.map((item) => item.video), settle, start, measure, prepareText, render };
+}

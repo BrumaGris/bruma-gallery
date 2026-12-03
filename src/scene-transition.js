@@ -4,7 +4,7 @@ import { createEraTransition } from './era-transition.js';
 
 const BOUNDARY_TOLERANCE = 2;
 
-export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, { exhibits, interEra, promptExhibits }) {
+export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, { exhibits, interEra, promptExhibits, extension }) {
   const root = document.documentElement;
   const media = hero.querySelector('.hero__media');
   const eye = hero.querySelector('.hero__eye');
@@ -167,6 +167,7 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, pr
   function transitionFor(next) {
     if (interEra.active) return interEra;
     if (horizontal.active) return horizontal;
+    if (extension.ownsDirection(next)) return extension;
     if (promptExhibits.ownsDirection(next)) return promptExhibits;
     if (exhibits.ownsDirection(next)) return exhibits;
     if (interEra.ownsDirection(next)) return interEra;

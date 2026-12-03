@@ -6,7 +6,7 @@ const ERA_LABEL_START_FRACTION = 0.3;
 const NEXT_ERA_START_FRACTION = 0.3;
 const SOCIAL_START_FRACTION = 0.3;
 
-export function enableMenuPopup(trigger, dialog, playMenuLabel) {
+export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
   const root = document.documentElement;
   const header = trigger.closest('.hero__header');
   const hero = header.closest('.hero');
@@ -205,6 +205,10 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel) {
     setPanelTarget(1);
   });
 
+  dialog.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-extension-position]');
+    if (button && navigateToEra?.(Number(button.dataset.extensionPosition))) closeMenu();
+  });
   dialog.addEventListener('cancel', (event) => {
     event.preventDefault();
     closeMenu();

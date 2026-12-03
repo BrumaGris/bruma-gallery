@@ -1,0 +1,48 @@
+#gallery-rift, #gallery-rift > * {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#gallery-rift { z-index: 4; }
+#gallery-rift[hidden], #gallery-rift [hidden] { display: none; }
+#gallery-rift video { object-fit: cover; opacity: 0; }
+#gallery-rift video[data-fullscreen] { opacity: 1; }
+
+:root[data-rift-visible] { overflow: hidden; overscroll-behavior: none; }
+:root[data-rift-visible]:not([data-menu-open]) .hero__header { visibility: hidden; }
+
+
+#gallery-extension {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--color-paper);
+}
+#gallery-extension[hidden], #gallery-extension [hidden] { display: none; }
+#gallery-extension[data-motion] { overflow: clip; isolation: isolate; }
+#gallery-extension[data-motion="era"] { background: var(--cube-space); }
+#gallery-extension > .era-slide:not([data-current]) { position: absolute; inset: 0 0 auto; }
+#gallery-extension[data-motion="exhibit"] .era-slide { background: transparent; }
+#gallery-extension[data-motion="exhibit"] .era-slide[data-first-face] .era-slide__media { background: var(--cube-space); }
+#gallery-extension[data-motion="exhibit"] .era-slide__information { position: relative; z-index: 1; }
+
+:root:is([data-extension], [data-cube-rotation]) { overflow: hidden; overscroll-behavior: none; }
+:root[data-cube-rotation="prompt"] #era-02 { position: relative; top: var(--prompt-offset, 0px); z-index: 4; }
+:root[data-cube-rotation="prompt"] #gallery-extension > .era-slide { position: absolute; inset: 0 0 auto; }
+:root[data-cube-rotation="prompt"] #era-02,
+#gallery-extension[data-motion="era"] > .era-slide,
+#gallery-extension[data-motion="exhibit"] .cube-face { backface-visibility: hidden; }
+
+#era-02 > .cube-light,
+#gallery-extension .cube-light { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+#era-02 { position: relative; }
+#gallery-extension .cube-face { position: absolute; inset: 0; }
+#gallery-extension .cube-slide { --era-bottom: var(--ui-gutter); }
+#gallery-extension .cube-slide[data-era="control"] { --era-title-fit: 21cqi; }
+#gallery-extension .cube-slide[data-era="precision"] { --era-title-fit: 19.8cqi; }
+#gallery-extension .cube-caption-sizer { visibility: hidden; pointer-events: none; }
