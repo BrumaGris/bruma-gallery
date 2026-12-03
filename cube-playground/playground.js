@@ -6,7 +6,9 @@ import { defaults, fields, readConfig, transitionOrder, transitionTypes } from '
 import { watchSceneGestures } from '../src/scene-gestures.js';
 
 const byId = (id) => document.getElementById(id);
-const original = new DOMParser().parseFromString(galleryHtml, 'text/html');
+const template = document.createElement('template');
+template.innerHTML = galleryHtml.replaceAll('/images/', import.meta.env.BASE_URL + 'images/');
+const original = template.content;
 const prompt = original.querySelector('#era-02');
 prompt.lang = 'en';
 const exhibit = prompt.querySelector('.era-slide__exhibit-copy:last-child');
