@@ -186,7 +186,7 @@ UI Kit и сцены находятся в одном [файле Figma](https:/
 Opening → Exhibition Title → DREAM (GAN on MNIST → DeepDream → pix2pix) → Interlude 01 → pix2pix → Motion V5 → PROMPT (Clip → VQGAN + Clip → Text-to-Image) → Cube Motion → CONTROL (ControlNet → Inpainting → Outpainting) → Interlude 02 → Outpainting → Cube Motion → PRECISION (Typography → Style Reference → Character Reference) → Cube Motion → PRODUCT (Workspace). Маршрут обратим.
 
 - `src/extension-route.js` связывает состояния перебивок и поздних эпох с общим маршрутизатором `src/scene-transition.js`. `src/extension-slides.js` и `src/extension-exhibits.js` задают Hero-Slide и контент CONTROL / PRECISION.
-- `src/interludes.js`, `src/rift-renderer.js` и `src/rift-timeline.js` управляют видеослоем, фрагментацией и обратимой шкалой. `src/rift-config.js` хранит один пресет обеих фаз: 80 пкс на Desktop, fragmentation 90, 1120 мс, depth 3, randomness 75, sine, counter motion 50, playbackRate 1,25. Seed 42 / 83, режим Manual, Header скрыт во время перебивки.
+- `src/interludes.js`, `src/rift-renderer.js` и `src/rift-timeline.js` управляют видеослоем, фрагментацией и обратимой шкалой. Параметры обеих фаз: 80 пкс на Desktop, fragmentation 90, 1120 мс, depth 3, randomness 75, sine, playbackRate 1,25. Seed 42 / 83, режим Manual, Header скрыт во время перебивки. В выставке Counter Motion равен 0, кадр сохраняет центральное кадрирование по всей шкале. Общий пресет Playground сохраняет Counter Motion 50.
 - `src/cube-geometry.js` и `src/cube-stage.js` общие для выставки и демонстрации. Параметры в `src/cube-config.js`: PROMPT → CONTROL — Y, 1110 мс, перспектива 1,65×; CONTROL → PRECISION — X, 1110 мс, 1,15×; внутри CONTROL — Y, внутри PRECISION — X, оба 900 мс, 1,65×. Настройка ухода для всех четырёх — «Влево / вверх». Для всех sine, вписывание включено, дополнительное отдаление 0. Затемнение 12% для сцен и 6% для экспонатов. Для смены экспонатов начало Scramble 14%, длительность 570 мс, смена счётчика 50%.
 - Исходный энкод Interlude 01 для отката и Playground: 3 083 331 байт, SHA-256 `08a58fa9cc4d58a3a717b73f411319f6707525964dbfae67656979d53429f475`. Локальная выставка использует новые варианты из раздела ниже.
 
@@ -194,7 +194,7 @@ Opening → Exhibition Title → DREAM (GAN on MNIST → DeepDream → pix2pix) 
 
 - Статичная сцена визуально согласована по [Desktop](https://www.figma.com/design/gejENOUQKzjGF2IRvZMEYg?node-id=2968-3673), [Tablet Portrait](https://www.figma.com/design/gejENOUQKzjGF2IRvZMEYg?node-id=2968-7645) и [Mobile](https://www.figma.com/design/gejENOUQKzjGF2IRvZMEYg?node-id=2968-7660). Tablet Landscape использует согласованные правила горизонтального Hero-Slide. В эпохе один экспонат Workspace.
 - Статичный локальный просмотр — [`?scene=product`](http://127.0.0.1:5189/?scene=product) через Vite. PRODUCT завершает маршрут после Character Reference, пункт Product в общем меню ведёт к Workspace. Видео PRODUCT подготавливается у Character Reference и воспроизводится без звука на 1×. Скриншоты четырёх адаптивов и варианты сжатия лежат вне репозитория в `bruma-assets/Product-Static-V1-2026-12-07/`.
-- Spatial Rift использует `Interlude_01_B2B.mp4` и `Interlude_02_B2W.mp4` в основной выставке. Исходные `Interlude_01.mp4` и `Interlude_02.mp4` сохранены для отката и Playground. Параметры Spatial Rift, включая Manual, seed 42 / 83 и скорость 1,25×, сохранены.
+- Spatial Rift использует `Interlude_01_B2B.mp4` и `Interlude_02_B2W.mp4` в основной выставке. Исходные `Interlude_01.mp4` и `Interlude_02.mp4` сохранены для отката и Playground. Manual, seed 42 / 83 и скорость 1,25× сохранены. Центр кадрирования фиксирован при раскрытии, закрытии и реверсе.
 - Для трёх новых роликов сравнили CRF 18–20 по SSIM и кадрам с минимальным SSIM. Выбран CRF 20, H.264 High, `yuv420p`, `slow`, faststart. FFprobe подтвердил исходные размер, частоту, длительность и временные метки кадров, а также отсутствие аудио. Цветовые теги остаются не заданными, как в оригиналах.
 
 | Файл | Исходник, МиБ | Энкод, МиБ | Размер · FPS · длительность | SSIM |
@@ -203,7 +203,8 @@ Opening → Exhibition Title → DREAM (GAN on MNIST → DeepDream → pix2pix) 
 | `Interlude_01_B2B.mp4` | 5,74 | 3,92 | 1284 × 716 · 24 · 8,042 с | 0,992840 |
 | `Interlude_02_B2W.mp4` | 5,47 | 3,76 | 1284 × 716 · 24 · 7,542 с | 0,990179 |
 
-- Релизная сборка — 103 274 255 байт (98,49 МиБ), включая исходные перебивки для отката. Проверены четыре опорных и промежуточные viewport, autoplay и цикл PRODUCT, раскрытие, закрытие и реверс новых перебивок, пауза при открытом меню и reduced motion в Edge. Физический iPad Safari остаётся открытой проверкой.
+- Релизная сборка — 103 274 271 байт (98,49 МиБ), включая исходные перебивки для отката. Проверены четыре опорных и промежуточные viewport, autoplay и цикл PRODUCT, раскрытие, закрытие и реверс новых перебивок, пауза при открытом меню и reduced motion в Edge. Физический iPad Safari остаётся открытой проверкой.
+- После отключения Counter Motion на четырёх опорных размерах и на 1920 × 820 проверено фиксированное центральное кадрирование обеих перебивок. Проверка Canvas охватывала раскрытие, закрытие и реверс в обеих фазах. Видеовремя продолжало идти после обратного жеста.
 
 ## PRECISION → PRODUCT / Cube Motion & Polish
 

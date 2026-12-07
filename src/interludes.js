@@ -23,7 +23,9 @@ export function createInterludes(overlay) {
   function render() {
     const { config, phase, settings, time, size } = active;
     const linear = time / settings.duration;
-    draw(phase, ease(linear, settings.easing), { ...settings, pixelSize: size * config.pixelScale }, { linear });
+    draw(phase, ease(linear, settings.easing), {
+      ...settings, pixelSize: size * config.pixelScale, counterMotion: 0,
+    }, { linear });
   }
 
   function show(index, position) {
