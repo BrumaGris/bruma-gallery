@@ -1,6 +1,7 @@
 import { phaseAt, sceneDuration, sceneMotion } from './scene-motion-config.js';
 import { watchSceneGestures } from './scene-gestures.js';
 import { createEraTransition } from './era-transition.js';
+import { mediaFailed, mediaPresentable, prepareMedia } from './media-loader.js';
 
 const BOUNDARY_TOLERANCE = 2;
 
@@ -117,6 +118,11 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, pr
       settle(direction > 0);
       return;
     }
+    if (direction > 0 && !mediaPresentable(cube) && !mediaFailed(cube)) {
+      before = undefined;
+      frame = requestAnimationFrame(advance);
+      return;
+    }
     const elapsed = Math.min(now - (before ?? now), 50) * playbackRate;
     before = now;
     const approach = Math.exp(-elapsed / directionResponse);
@@ -148,7 +154,10 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, pr
       if (import.meta.env.DEV && next > 0) {
         performance.mark('scenes:cube-at-start', { detail: { readyState: cube.readyState } });
       }
-      if (next > 0) prepareExhibit();
+      if (next > 0) {
+        prepareMedia(cube, { play: true });
+        prepareExhibit();
+      }
     }
     direction = next;
     hero.toggleAttribute('data-header-hidden', next > 0);

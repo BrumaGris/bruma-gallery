@@ -1,5 +1,6 @@
 import { bindScrambleHover, createTextScramble } from './text-scramble.js';
 import { menuPopupMotion } from './menu-popup-motion-config.js';
+import { pauseMedia, prepareMedia } from './media-loader.js';
 
 const SCRAMBLE_DURATION = 450;
 const ERA_LABEL_START_FRACTION = 0.3;
@@ -29,6 +30,7 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
   let frame;
   let updatedAt;
   let switchingLabel = false;
+  let navigation;
 
   function setButtonLabel(label) {
     trigger.setAttribute('aria-label', label);
@@ -89,15 +91,14 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
 
   function updatePlayback() {
     video.autoplay = !motion.matches;
-    if (dialog.open && video.autoplay) video.play().catch(() => {});
-    else video.pause();
+    if (dialog.open) prepareMedia(video, { immediate: true, play: video.autoplay });
+    else pauseMedia(video);
   }
 
   function prepareVideo() {
     if (!source.isConnected) return;
     video.autoplay = !motion.matches && dialog.open;
-    video.preload = 'auto';
-    source.replaceWith(source.content);
+    prepareMedia(video, { immediate: true });
   }
 
   function warmUpVideo() {
@@ -129,7 +130,7 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
     delete dialog.dataset.pointerOpened;
     delete dialog.dataset.textPending;
     trigger.setAttribute('aria-expanded', 'false');
-    video.pause();
+    pauseMedia(video);
     trigger.focus({ preventScroll: true });
     delete root.dataset.menuOpen;
     root.style.removeProperty('--menu-header-offset');
@@ -172,6 +173,7 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
 
   function closeMenu() {
     if (target === 0) return;
+    navigation?.request.abort();
     clearScrambles(true);
     setButtonLabel('MENU');
     setPanelTarget(0);
@@ -205,9 +207,21 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
     setPanelTarget(1);
   });
 
-  dialog.addEventListener('click', (event) => {
+  dialog.addEventListener('click', async (event) => {
     const button = event.target.closest('[data-extension-position]');
-    if (button && navigateToEra?.(Number(button.dataset.extensionPosition))) closeMenu();
+    if (!button || target === 0 || !navigateToEra) return;
+    navigation?.request.abort();
+    const request = new AbortController();
+    navigation = { request, button };
+    button.setAttribute('aria-busy', 'true');
+    try {
+      if (await navigateToEra(Number(button.dataset.extensionPosition), request.signal) && !request.signal.aborted) {
+        closeMenu();
+      }
+    } finally {
+      if (navigation?.request === request) navigation = undefined;
+      if (!navigation || navigation.button !== button) button.removeAttribute('aria-busy');
+    }
   });
   dialog.addEventListener('cancel', (event) => {
     event.preventDefault();

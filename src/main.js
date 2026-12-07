@@ -9,10 +9,11 @@ import './styles/extension.css';
 import { createExtensionRoute } from './extension-route.js';
 import { createExtensionSlide } from './extension-slides.js';
 import { exhibits as lateExhibits } from './extension-exhibits.js';
+import { pauseMedia, prepareMedia } from './media-loader.js';
 
 const cube = document.querySelector('.exhibition-title__cube');
 const sourceTemplate = cube.querySelector('template');
-const sources = sourceTemplate.content.cloneNode(true);
+const sources = sourceTemplate.content;
 const userAgent = navigator.userAgent;
 const isAppleMobile = /iPhone|iPad|iPod/.test(userAgent)
   || (/Macintosh/.test(userAgent) && navigator.maxTouchPoints > 1);
@@ -25,15 +26,13 @@ if (isAppleMobile || isMacSafari) {
 }
 // The inert sources keep the cube off the network while Opening is getting ready.
 const cubeObserver = new IntersectionObserver(([entry]) => {
-  if (entry.isIntersecting) prepareCube();
+  if (entry.isIntersecting && !root.hasAttribute('data-extension')) prepareCube(true);
+  else pauseMedia(cube);
 });
 cubeObserver.observe(cube);
 
-function prepareCube() {
-  if (!sourceTemplate.parentNode) return;
-  cubeObserver.disconnect();
-  cube.preload = 'auto';
-  sourceTemplate.replaceWith(sources);
+function prepareCube(play = false) {
+  prepareMedia(cube, { play });
 }
 
 const era = document.querySelector('#era-01');
@@ -43,50 +42,30 @@ const isPromptInView = () => root.hasAttribute('data-prompt-arrived');
 let extension;
 const promptExhibits = createExhibitStack(prompt, {
   isInView: isPromptInView,
-  onSettled: (index) => { if (index >= 1) extension?.warmPrompt(); },
+  onSettled: (index) => { if (index === 2) extension?.warmPrompt(); },
 });
 const exhibits = createExhibitStack(era, {
   isInView: () => !isPromptInView() && (root.hasAttribute('data-era-arrived') || root.hasAttribute('data-era-in-view')),
   onSettled(index) {
-    if (index < 1) return;
-    preparePrompt();
-    extension?.warmDream();
+    if (index === 2) extension?.warmDream();
   },
 });
-const promptObserver = new IntersectionObserver(([entry]) => {
-  if (entry.isIntersecting) preparePrompt();
-}, { rootMargin: '160px' });
-promptObserver.observe(prompt.querySelector('.era-slide__media'));
-
-function preparePrompt() {
-  promptObserver.disconnect();
-  promptExhibits.prepareCurrent();
-}
-
 const exhibitMedia = era.querySelector('.era-slide__media');
 const exhibitObserver = new IntersectionObserver(([entry]) => {
-  if (entry.isIntersecting) prepareExhibit();
-}, { rootMargin: '160px' });
+  if (entry.isIntersecting && !isPromptInView()) prepareExhibit(true);
+});
 exhibitObserver.observe(exhibitMedia);
 
-function prepareExhibit() {
-  exhibitObserver.disconnect();
-  exhibits.prepareFirst();
+function prepareExhibit(play = false, prepareNext = false) {
+  if (prepareNext) exhibits.prepareCurrent({ play, prepareNext });
+  else exhibits.prepareFirst(play);
 }
 
 const hero = document.querySelector('.hero');
+const eye = hero.querySelector('.hero__eye');
 const exhibition = document.querySelector('.exhibition-title');
 const product = document.querySelector('#era-05');
 const productVideo = product.querySelector('video');
-const productSource = productVideo.querySelector('template');
-
-function prepareProduct() {
-  if (!productSource.parentNode) return;
-  productVideo.autoplay = false;
-  productVideo.preload = 'auto';
-  productSource.replaceWith(productSource.content);
-  productVideo.load();
-}
 
 function enableExhibition(setScrollPrompt, playMenuLabel) {
   const stage = document.querySelector('#gallery-extension');
@@ -96,7 +75,12 @@ function enableExhibition(setScrollPrompt, playMenuLabel) {
   const interEra = createInterEraTransition(era, prompt, exhibits, promptExhibits);
   enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, { exhibits, interEra, promptExhibits, extension });
   enableMenuPopup(hero.querySelector('.hero__menu'), document.querySelector('#menu-popup'), playMenuLabel,
-    (position) => !interEra.active && !exhibits.active && !promptExhibits.active && extension.jump(position));
+    (position, signal) => !interEra.active && !exhibits.active && !promptExhibits.active &&
+      extension.jumpWhenReady(position, signal));
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) prepareMedia(eye, { play: true });
+    else pauseMedia(eye, { suspend: false });
+  }).observe(eye);
   if (import.meta.env.DEV) {
     const target = new URLSearchParams(location.search).get('scene');
     const destinations = { prompt: 0, control: 1, outpainting: 3, interlude02: 4, precision: 6, character: 8 };
@@ -116,12 +100,10 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).get('scene') ===
   hero.querySelector('video').pause();
   product.hidden = false;
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      prepareProduct();
-      productVideo.play().catch(() => {});
-    } else productVideo.pause();
+    if (entry.isIntersecting) prepareMedia(productVideo, { play: true });
+    else pauseMedia(productVideo);
   }).observe(product);
 } else {
   root.dataset.sceneTransition = 'loading';
-  playHeroIntro(hero, enableExhibition).then(prepareCube);
+  playHeroIntro(hero, enableExhibition).then(() => prepareCube());
 }

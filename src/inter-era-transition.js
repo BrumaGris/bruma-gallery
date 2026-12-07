@@ -1,6 +1,7 @@
 import { clearExhibitMedia, measureExhibitEntry, renderExhibitMedia } from './exhibit-media-motion.js';
 import { interEraMotion as motion } from './inter-era-motion-config.js';
 import { phaseAt } from './scene-motion-config.js';
+import { mediaFailed, mediaPresentable, pauseMedia } from './media-loader.js';
 
 const BOUNDARY_TOLERANCE = 2;
 const root = document.documentElement;
@@ -149,7 +150,7 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
     clearExhibitMedia(pix2pix);
     clearExhibitMedia(clip);
     delete root.dataset.interEraTransition;
-    (forward ? pix2pix : clip).pause();
+    pauseMedia(forward ? pix2pix : clip);
     if (forward) promptStack.prepareCurrent({ play: true, prepareNext: true });
     else dreamStack.prepareCurrent({ play: true, prepareNext: true });
     state = undefined;
@@ -159,12 +160,16 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
     const elapsed = Math.min(50, Math.max(0, now - state.previous));
     state.previous = now;
     if (!root.hasAttribute('data-menu-open')) {
+      if (state.time === (state.direction > 0 ? motion.duration : 0)) {
+        settle(state.direction > 0);
+        return;
+      }
       const entering = state.direction > 0 ? state.clip : state.pix2pix;
-      if (entering.error) {
+      if (mediaFailed(entering) && !mediaPresentable(entering)) {
         settle(state.fromPrompt);
         return;
       }
-      if (entering.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      if (mediaPresentable(entering)) {
         state.time = Math.min(motion.duration, Math.max(0, state.time + elapsed * state.direction));
         if (preference.matches || state.time === (state.direction > 0 ? motion.duration : 0)) {
           settle(state.direction > 0);

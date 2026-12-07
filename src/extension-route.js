@@ -1,6 +1,7 @@
 import { createCubeStage, createPrecisionWidthSync } from './cube-stage.js';
 import { cubeTransitions as cube } from './cube-config.js';
 import { createInterludes } from './interludes.js';
+import { mediaFailed, mediaPresentable, pauseMedia, prepareMedia, waitForMediaPresentation } from './media-loader.js';
 
 // A rift is two edges sharing the same visible exhibit on either side.
 const route = [
@@ -21,6 +22,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
   const isPrompt = () => root.hasAttribute('data-prompt-arrived');
   let position = 0;
   let rotation;
+  let menuRequest;
   const renderer = createCubeStage(stage, slides, {
     externalFirst: true,
     beforeMeasure() {
@@ -39,20 +41,13 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
       promptStack.prepareCurrent({ play });
       return;
     }
-    const source = media.querySelector('template');
-    if (source) {
-      media.preload = 'auto';
-      source.replaceWith(source.content);
-      media.load();
-    }
-    if (play) media.play().catch(() => {});
+    prepareMedia(media, { play });
   }
 
   function prepareNext() {
     const { exhibit } = route[position];
     if (exhibit === 3 && position === 3) rifts.prepare(1);
     else if (position < edges.length) prepare(route[position + 1].exhibit);
-    if (position > 1) prepare(route[position - 1].exhibit);
   }
 
   function settle(next) {
@@ -69,11 +64,10 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     delete root.dataset.cubeRotation;
     prompt.style.removeProperty('--prompt-offset');
     prompt.inert = exhibit !== 0;
-    if (previous !== exhibit) video(previous)?.pause();
+    if (previous === 0 && exhibit) pauseMedia(promptStack.currentVideo);
     renderer.videos.slice(1).forEach((item, index) => {
-      if (index + 1 !== exhibit) item.pause();
+      if (index + 1 !== exhibit) pauseMedia(item);
     });
-    if (exhibit) promptStack.currentVideo.pause();
     prepare(exhibit, true);
     prepareNext();
   }
@@ -84,12 +78,16 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     state.previous = now;
     const { first, last, config, edge } = state;
     if (!root.hasAttribute('data-menu-open')) {
-      const pair = [video(first), video(last)];
-      if (pair.some((item) => item.error)) {
+      if (!state.started && state.progress === Number(state.direction > 0)) {
         settle(position);
         return;
       }
-      if (pair.every((item) => item.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA)) {
+      const pair = [video(first), video(last)];
+      if (pair.some((item) => mediaFailed(item) && !mediaPresentable(item))) {
+        settle(position);
+        return;
+      }
+      if (pair.every(mediaPresentable)) {
         if (preference.matches) {
           settle(edge + Number(state.direction > 0));
           return;
@@ -175,12 +173,27 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     openDream: () => rifts.navigate(0, 1),
     warmDream: () => rifts.prepare(0),
     warmPrompt: () => prepare(1),
+    async jumpWhenReady(next, signal) {
+      if (rotation || !route[next]) return false;
+      const { exhibit } = route[next];
+      const target = exhibit === 0 ? promptStack.lastVideo : video(exhibit);
+      menuRequest = { target, signal };
+      prepareMedia(target, { immediate: true });
+      const ready = await waitForMediaPresentation(target, signal);
+      if (!ready || signal.aborted) {
+        if (target !== video(route[position].exhibit) &&
+          (menuRequest.signal === signal || menuRequest.target !== target)) pauseMedia(target);
+        return false;
+      }
+      return this.jump(next);
+    },
     jump(next) {
       if (rotation) return false;
+      pauseMedia(dreamStack.currentVideo);
       rifts.reset(0, 2);
       rifts.reset(1, next >= 5 ? 2 : 0);
       root.setAttribute('data-prompt-arrived', '');
-      promptStack.showLast();
+      promptStack.showLast({ play: next === 0 });
       window.scrollTo({ top: prompt.offsetTop, behavior: 'instant' });
       settle(next);
       if (next === 4) rifts.navigate(1, 1);

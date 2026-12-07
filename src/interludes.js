@@ -1,6 +1,7 @@
 import { createRiftRenderer } from './rift-renderer.js';
 import { ease } from './rift-timeline.js';
 import { interludes } from './rift-config.js';
+import { mediaFailed, pauseMedia, prepareMedia } from './media-loader.js';
 
 const exhibitionVideos = ['Interlude_01_B2B.mp4', 'Interlude_02_B2W.mp4'];
 
@@ -13,11 +14,13 @@ export function createInterludes(overlay) {
   const positions = [0, 0];
   let prepared, active, shown, frame;
 
-  function prepare(index) {
-    if (prepared === index || shown !== undefined || active) return;
+  function prepare(index, play = false) {
+    if (prepared !== index && (shown !== undefined || active)) return;
     prepared = index;
-    video.src = import.meta.env.BASE_URL + 'videos/' + exhibitionVideos[index];
-    video.preload = 'auto';
+    const file = exhibitionVideos[index];
+    const src = import.meta.env.BASE_URL + 'videos/' + file;
+    video.dataset.poster = file.replace('.mp4', '.webp');
+    prepareMedia(video, { src, play });
   }
 
   function render() {
@@ -37,9 +40,9 @@ export function createInterludes(overlay) {
     root.removeAttribute('data-rift-transition');
     root.toggleAttribute('data-rift-visible', shown !== undefined);
     if (shown === undefined) {
-      video.pause();
+      pauseMedia(video);
       canvas.width = canvas.height = 1;
-    } else video.play().catch(() => {});
+    } else prepare(index, true);
   }
 
   function advance(now) {
@@ -47,7 +50,12 @@ export function createInterludes(overlay) {
     const elapsed = Math.min(50, now - (state.previous ?? now));
     state.previous = now;
     if (!root.hasAttribute('data-menu-open')) {
-      if (video.error) {
+      if (state.time === (state.direction > 0 ? state.settings.duration : 0)) {
+        active = undefined;
+        show(state.index, state.from);
+        return;
+      }
+      if (mediaFailed(video)) {
         active = undefined;
         show(state.index, state.from);
         return;
@@ -72,18 +80,17 @@ export function createInterludes(overlay) {
       active.direction = direction;
       return true;
     }
-    prepare(index);
     const from = positions[index];
     const lower = Math.min(from, from + direction);
     const config = interludes[index];
     const phase = lower === 0 ? 'opening' : 'closing';
     const settings = config[phase];
+    video.playbackRate = settings.playbackRate;
+    prepare(index, true);
     active = { index, config, phase, settings, from, lower, direction,
       time: direction > 0 ? 0 : settings.duration,
       size: settings.pixelSize * Math.min(root.clientWidth, root.clientHeight) / 1080 };
     root.dataset.riftTransition = '';
-    video.playbackRate = settings.playbackRate;
-    video.play().catch(() => {});
     frame = requestAnimationFrame(advance);
     return true;
   }

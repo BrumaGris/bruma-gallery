@@ -1,5 +1,6 @@
 import { eraMotion, eraPhase } from './era-motion-config.js';
 import { createScrubbedScramble } from './text-scramble.js';
+import { mediaFailed, mediaPresentable, pauseMedia } from './media-loader.js';
 
 const BOUNDARY_TOLERANCE = 2;
 
@@ -67,6 +68,7 @@ export function createEraTextTrack(container, duration, selector = 'h2, h3, p') 
 }
 
 export function createEraTransition(hero, exhibition, era, getTitleArrival, prepareExhibit) {
+  const firstVideo = era.querySelector('video');
   const root = document.documentElement;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const globalHeader = hero.querySelector('.hero__header');
@@ -180,7 +182,9 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
     window.scrollTo({ top: forward ? layout.dream : layout.title, behavior: 'instant' });
     clearOffsets();
     delete root.dataset.eraTransition;
+    if (!forward) pauseMedia(firstVideo);
     updateEraVisibility();
+    if (forward) prepareExhibit(true, true);
   }
 
   function advance(now) {
@@ -191,6 +195,14 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
     }
     if (preference.matches) {
       settle(direction > 0);
+      return;
+    }
+    if (direction > 0 && !mediaPresentable(firstVideo)) {
+      if (mediaFailed(firstVideo)) settle(false);
+      else {
+        previous = now;
+        frame = requestAnimationFrame(advance);
+      }
       return;
     }
     const elapsed = Math.max(0, now - previous);
@@ -219,7 +231,7 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
     if (!ownsDirection(next)) return false;
     if (direction === next) return true;
     if (!direction) {
-      prepareExhibit();
+      if (next > 0) prepareExhibit(true);
       root.dataset.eraTransition = next > 0 ? 'forward' : 'reverse';
       delete root.dataset.eraArrived;
       layout = measure();
