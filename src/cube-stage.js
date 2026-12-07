@@ -17,7 +17,26 @@ function shade(parent) {
   return layer;
 }
 
-export function createCubeStage(stage, slides, { externalFirst = false } = {}) {
+export function createPrecisionWidthSync(slide) {
+  const probe = document.createElement('div');
+  Object.assign(probe.style, {
+    position: 'fixed', width: '100px', height: '100px', overflow: 'scroll', visibility: 'hidden',
+  });
+  document.body.append(probe);
+  const scrollbarWidth = probe.offsetWidth - probe.clientWidth;
+  probe.remove();
+
+  return () => {
+    if (slide.hidden || !scrollbarWidth) return;
+    slide.style.removeProperty('inline-size');
+    // Match the native scroll gutter of the fixed exhibition stage.
+    if (slide.offsetHeight > document.documentElement.clientHeight) {
+      slide.style.inlineSize = `calc(100% - ${scrollbarWidth}px)`;
+    }
+  };
+}
+
+export function createCubeStage(stage, slides, { externalFirst = false, beforeMeasure } = {}) {
   const faces = slides.map((slide, index) => {
     const external = externalFirst && index === 0;
     const video = slide.querySelector('video');
@@ -31,9 +50,9 @@ export function createCubeStage(stage, slides, { externalFirst = false } = {}) {
       stage.append(slide);
     }
     const counter = slide.querySelector('.era-slide__counter');
-    const number = counter.querySelector('[data-exhibit-number]');
+    const number = counter?.querySelector('[data-exhibit-number]');
     return {
-      slide, media, face, video, external, number, originalNumber: number.textContent, counter,
+      slide, media, face, video, external, number, originalNumber: number?.textContent, counter,
       header: slide.querySelector('.era-slide__era'),
       copy: slide.querySelector('.era-slide__exhibit-copy'),
       eraShade: shade(slide), exhibitShade: shade(face),
@@ -45,13 +64,19 @@ export function createCubeStage(stage, slides, { externalFirst = false } = {}) {
 
   function resetFace(item) {
     item.slide.removeAttribute('data-first-face');
+    if (item.slide.hasAttribute('data-cube-extended')) {
+      item.slide.removeAttribute('data-cube-extended');
+      item.slide.style.removeProperty('--cube-era-extension');
+      item.slide.style.removeProperty('transform-origin');
+    }
     item.slide.inert = false;
     for (const element of [item.slide, item.face, item.header, item.copy, item.counter]) {
+      if (!element) continue;
       element.style.removeProperty('transform');
       element.style.removeProperty('visibility');
     }
     for (const layer of [item.eraShade, item.exhibitShade]) layer.style.removeProperty('opacity');
-    if (!item.external && item.number.textContent !== item.originalNumber) item.number.textContent = item.originalNumber;
+    if (!item.external && item.number && item.number.textContent !== item.originalNumber) item.number.textContent = item.originalNumber;
   }
 
   function settle(index) {
@@ -72,7 +97,22 @@ export function createCubeStage(stage, slides, { externalFirst = false } = {}) {
     if (!pair) return;
     for (const item of pair.items) resetFace(item);
     pair.items[0].slide.setAttribute('data-first-face', '');
+    beforeMeasure?.();
     const shapes = pair.items.map((item) => box(pair.scope === 'era' ? item.slide : item.media));
+    if (pair.alignEraFaces) {
+      const aspect = Math.max(...shapes.map((shape) => shape.height / shape.width));
+      shapes.forEach((shape, index) => {
+        const height = shape.width * aspect;
+        const extension = height - shape.height;
+        if (extension < 0.001) return;
+        // Extend the paper plane without changing the slide's grid or scaling its contents.
+        const { slide } = pair.items[index];
+        slide.setAttribute('data-cube-extended', '');
+        slide.style.setProperty('--cube-era-extension', extension + 'px');
+        slide.style.transformOrigin = `50% ${height / 2}px`;
+        shape.height = height;
+      });
+    }
     layout = { shapes };
     if (pair.scope === 'era') return;
     layout.text = pair.items.map((item) => ({
@@ -87,8 +127,8 @@ export function createCubeStage(stage, slides, { externalFirst = false } = {}) {
     textTracks = pair.items.map((item) => createEraTextTrack(item.copy, duration));
   }
 
-  function start(edge, scope, current, duration) {
-    pair = { scope, items: [faces[edge], faces[edge + 1]] };
+  function start(edge, scope, current, duration, { alignEraFaces = false, scrollOffset = 0 } = {}) {
+    pair = { scope, alignEraFaces, scrollOffset, fromSecond: current === edge + 1, items: [faces[edge], faces[edge + 1]] };
     stage.dataset.motion = scope;
     const anchor = current === edge + 1 ? current : edge;
     faces.forEach(({ slide, external }, index) => {
@@ -132,6 +172,7 @@ export function createCubeStage(stage, slides, { externalFirst = false } = {}) {
     const p = ease(progress, config.easing);
     const { shapes } = layout;
     const area = interpolateArea(...shapes, p);
+    area.y -= pair.scrollOffset * (pair.fromSecond ? p : 1 - p);
     const projection = projectCube(area.width, area.height, p, config);
     stage.style.setProperty('--cube-space', config.space);
 

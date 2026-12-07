@@ -1,4 +1,3 @@
-import { createEraTextTrack } from './era-transition.js';
 import { clearExhibitMedia, measureExhibitEntry, renderExhibitMedia } from './exhibit-media-motion.js';
 import { interEraMotion as motion } from './inter-era-motion-config.js';
 import { phaseAt } from './scene-motion-config.js';
@@ -26,13 +25,6 @@ function move(element, x, y) {
   element.style.translate = x + 'px ' + y + 'px';
 }
 
-function measureExitScramble(element, selector, edge, boundary) {
-  const labels = element.matches(selector) ? [element] : [...element.querySelectorAll(selector)];
-  const trailingEdge = Math.max(...labels.map((label) =>
-    label.querySelector('.era-motion__copy').getBoundingClientRect()[edge]));
-  return Math.max(0, trailingEdge - boundary);
-}
-
 function measurePortraitTextTravel([outgoing, incoming], viewportTop, viewportBottom) {
   const outgoingBottom = Math.max(...outgoing.map(({ box }) => box.bottom));
   const incomingTop = Math.min(...incoming.map(({ box }) => box.top));
@@ -56,22 +48,6 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
     [dreamHeader, dreamExhibit, dreamCounter], [promptHeader, promptExhibit, promptCounter],
   ];
   const movingElements = [...layers.flat(), dreamMedia, promptMedia];
-  const incomingText = [
-    [promptHeader.querySelector('.era-slide__title'), motion.scramble.title],
-    [promptHeader, motion.scramble.header, 'p'],
-    [promptExhibit.querySelector('.era-slide__exhibit-copy'), motion.scramble.exhibit],
-    [promptCounter, motion.scramble.counter],
-  ].map(([element, timing, selector]) => ({
-    timing, track: createEraTextTrack(element, timing.duration, selector),
-  }));
-  const outgoingText = [
-    [dreamHeader.querySelector('.era-slide__title'), 'h2', dreamHeader, motion.scrambleOut.title],
-    [dreamHeader, 'p', dreamHeader, motion.scrambleOut.detail],
-    [dreamExhibit.querySelector('.era-slide__exhibit-copy:last-child'), 'h3, p', dreamExhibit, motion.scrambleOut.detail],
-    [dreamCounter, 'p', dreamCounter, motion.scrambleOut.detail],
-  ].map(([element, selector, block, window]) => ({
-    element, selector, block, window, track: createEraTextTrack(element, motion.outgoingText.duration, selector),
-  }));
   const mobile = matchMedia('(max-width: 599px)');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   let state;
@@ -122,17 +98,8 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
         for (const item of group) item.travel = distances[index];
       });
     }
-    for (const { track } of incomingText) track.measure();
-    const exitScrambles = outgoingText.map(({ element, selector, block, window, track }) => {
-      track.measure();
-      const layer = groups[0].find(({ element }) => element === block);
-      const edge = portrait ? 'bottom' : 'right';
-      const boundary = portrait ? viewportTop + dreamY - scrollY : 0;
-      const distance = Math.min(-layer.travel, measureExitScramble(element, selector, edge, boundary));
-      return { track, layer, start: distance * window.from, end: distance * window.to };
-    });
     return {
-      dreamY, promptY, from, to, portrait, items: groups.flat(), exitScrambles,
+      dreamY, promptY, from, to, portrait, items: groups.flat(),
       entry: measureExhibitEntry(promptMedia, motion.stacking.clearance, to),
     };
   }
@@ -170,13 +137,6 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
     }
     const stackingTime = (time - motion.stacking.start) * motion.stacking.playbackRate;
     renderExhibitMedia(pix2pix, clip, stackingTime, layout.entry, motion.stacking);
-    for (const { track, timing } of incomingText) {
-      track.render(time < timing.start ? null : phaseAt(time, timing));
-    }
-    for (const { track, layer, start, end } of layout.exitScrambles) {
-      const traveled = -layer.travel * phaseAt(time, layer.phase);
-      track.render(end > start ? 1 - phaseAt(traveled, { start, duration: end - start }) : 1);
-    }
   }
 
   function settle(forward) {
@@ -188,7 +148,6 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
     clearOffsets();
     clearExhibitMedia(pix2pix);
     clearExhibitMedia(clip);
-    for (const { track } of [...incomingText, ...outgoingText]) track.render(1);
     delete root.dataset.interEraTransition;
     (forward ? pix2pix : clip).pause();
     if (forward) promptStack.prepareCurrent({ play: true, prepareNext: true });

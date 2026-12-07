@@ -28,14 +28,4 @@ export const interEraMotion = {
   },
   media: { start: 0, duration: stacking.start, easing: sineInOut },
   stacking,
-  scramble: {
-    title: { start: 450, duration: 750 },
-    header: { start: 928.7, duration: 750 },
-    exhibit: { start: 1007.3, duration: 750 },
-    counter: { start: 1085.8, duration: 750 },
-  },
-  scrambleOut: {
-    title: { from: 0.44, to: 0.9 },
-    detail: { from: 0.26, to: 0.9 },
-  },
 };

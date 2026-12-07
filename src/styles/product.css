@@ -1,0 +1,61 @@
+.era-slide--product {
+  --era-bottom: var(--ui-gutter);
+  --era-title-fit: 21.7cqi;
+}
+
+.era-slide--product[hidden],
+:root[data-product-preview] main > :not(.era-slide--product) {
+  display: none;
+}
+
+.era-slide--product .era-slide__information {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "era" "exhibit" "spacer";
+}
+
+/* Preserve the space reserved by the empty footer row in the Hero-Slide reference. */
+.era-slide--product .era-slide__information::after {
+  grid-area: spacer;
+  content: "\a0";
+  font-size: var(--type-text-1-size);
+  line-height: var(--type-leading-body);
+  text-box: trim-both cap alphabetic;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) and (orientation: portrait) {
+  .era-slide--product .era-slide__information {
+    grid-template-areas: "era" "exhibit";
+  }
+
+  .era-slide--product .era-slide__information::after {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .era-slide--product .era-slide__exhibit .type-text-1 {
+    --type-size: var(--space-12);
+    font-family: var(--font-sans);
+  }
+}
+:is(#gallery, #gallery-extension)[data-motion="era"] > [data-cube-extended]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  block-size: var(--cube-era-extension);
+  background: var(--color-paper);
+  z-index: -1;
+  pointer-events: none;
+}
+
+:is(#gallery, #gallery-extension)[data-motion="era"] > [data-cube-extended] > .cube-light {
+  inset-block-end: calc(-1 * var(--cube-era-extension));
+}
+
+#gallery-extension:has(> #era-05[data-current]) {
+  scrollbar-width: none;
+}
+
+#gallery-extension:has(> #era-05[data-current])::-webkit-scrollbar {
+  display: none;
+}

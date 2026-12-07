@@ -50,6 +50,7 @@
     <link rel="stylesheet" href="/src/styles/hero.css">
     <link rel="stylesheet" href="/src/styles/exhibition-title.css">
     <link rel="stylesheet" href="/src/styles/era-slide.css">
+    <link rel="stylesheet" href="/src/styles/product.css">
     <noscript>
       <style>
         .hero[data-hero-intro="loading"] :is(.hero__logo, .hero__menu) { opacity: 1; }
@@ -191,6 +192,27 @@
         </div>
       </section>
       <div id="gallery-extension" hidden></div>
+      <section class="era-slide era-slide--product" id="era-05" aria-labelledby="product-title" hidden>
+        <div class="era-slide__information">
+          <header class="era-slide__era">
+            <p class="type-text-1">Era 05</p>
+            <h2 class="era-slide__title type-h2" id="product-title">Product</h2>
+            <p class="type-text-1">Individual capabilities come together in a unified workspace</p>
+            <p class="type-text-1">2026 — PRESENT</p>
+          </header>
+          <div class="era-slide__exhibit">
+            <div class="era-slide__exhibit-copy" data-exhibit-visible>
+              <h3 class="type-h3">Workspace</h3>
+              <p class="type-text-1">What once took separate tools now happens in one place. Generate, edit, and refine images within a single creative workspace.</p>
+            </div>
+          </div>
+        </div>
+        <div class="era-slide__media">
+          <video width="1080" height="1080" preload="none" autoplay muted loop playsinline aria-label="Workspace">
+            <template><source src="/videos/Era_05_Slide_01.mp4" type="video/mp4"></template>
+          </video>
+        </div>
+      </section>
       <div id="gallery-rift" aria-hidden="true" hidden>
         <video muted loop playsinline preload="none"></video>
         <canvas hidden></canvas>
@@ -233,7 +255,7 @@
                   </button>
                 </li>
                 <li class="menu-popup__era">
-                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                  <button class="menu-popup__era-button" type="button" data-extension-position="9">
                     <span class="type-text-2"><span class="scramble"><span>Era 05</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-h4"><span class="scramble"><span>Product</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-text-2"><span class="scramble"><span>2026 — PRESENT</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>

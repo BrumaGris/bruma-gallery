@@ -14,13 +14,6 @@ export const eraMotion = {
   exhibit: { start: 850 / referenceRate, duration: referenceMove, from: 1, to: 0, easing: sineInOut },
   counter: { start: 960 / referenceRate, duration: referenceMove, from: 1, to: 0, easing: sineInOut },
   video: { start: 1070 / referenceRate, duration: referenceMove, from: 1, to: 0, easing: sineInOut },
-  scramble: {
-    dream: { start: 450, duration: 750 },
-    // Keep the V4.2 start times when the spatial easing changes.
-    header: { start: 928.7, duration: 750 },
-    exhibit: { start: 1007.3, duration: 750 },
-    counter: { start: 1085.8, duration: 750 },
-  },
 };
 
 export function eraPhase(time, { start, duration, easing }) {

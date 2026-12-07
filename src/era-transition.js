@@ -74,16 +74,6 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
   const eraHeader = information.querySelector('.era-slide__era');
   const exhibit = information.querySelector('.era-slide__exhibit');
   const counter = information.querySelector('.era-slide__counter');
-  const text = [
-    [eraHeader.querySelector('.era-slide__title'), 'dream'],
-    [eraHeader, 'header', 'p'],
-    [exhibit.querySelector('.era-slide__exhibit-copy'), 'exhibit'],
-    [counter, 'counter'],
-  ].map(([element, key, selector]) => {
-    const { start, duration: configuredDuration } = eraMotion.scramble[key];
-    const duration = Math.min(configuredDuration, eraMotion.duration - start);
-    return { track: createEraTextTrack(element, duration, selector), start, duration };
-  });
   const heading = exhibition.querySelector('.exhibition-title__heading');
   const ending = heading.querySelector('.exhibition-title__ending');
   const titleRows = [...heading.children];
@@ -170,9 +160,6 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
       element.style.transform = 'translate3d(' + x + 'px, ' + (scrollY - arrival) + 'px, 0) scale(' + scale + ')';
       element.toggleAttribute('data-era-outside', !incoming && time >= motion.start + motion.duration);
     }
-    for (const { track, start, duration } of text) {
-      track.render(time < start ? null : Math.min(1, (time - start) / duration));
-    }
   }
 
   function updateEraVisibility() {
@@ -192,7 +179,6 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
     root.toggleAttribute('data-era-arrived', forward && !preference.matches);
     window.scrollTo({ top: forward ? layout.dream : layout.title, behavior: 'instant' });
     clearOffsets();
-    for (const { track } of text) track.render(1);
     delete root.dataset.eraTransition;
     updateEraVisibility();
   }
@@ -237,7 +223,6 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
       root.dataset.eraTransition = next > 0 ? 'forward' : 'reverse';
       delete root.dataset.eraArrived;
       layout = measure();
-      for (const { track } of text) track.measure();
       progress = next > 0 ? 0 : 1;
       hero.setAttribute('data-header-hidden', '');
       render();
@@ -257,7 +242,6 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
     }
     clearOffsets();
     layout = measure();
-    for (const { track } of text) track.measure();
     render();
   });
   window.addEventListener('scroll', updateEraVisibility, { passive: true });

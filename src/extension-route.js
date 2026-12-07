@@ -1,25 +1,32 @@
-import { createCubeStage } from './cube-stage.js';
+import { createCubeStage, createPrecisionWidthSync } from './cube-stage.js';
 import { cubeTransitions as cube } from './cube-config.js';
 import { createInterludes } from './interludes.js';
 
 // A rift is two edges sharing the same visible exhibit on either side.
 const route = [
   { exhibit: 0 }, { exhibit: 1 }, { exhibit: 2 }, { exhibit: 3 },
-  { exhibit: 3, rift: 1 }, { exhibit: 3 }, { exhibit: 4 }, { exhibit: 5 }, { exhibit: 6 },
+  { exhibit: 3, rift: 1 }, { exhibit: 3 }, { exhibit: 4 }, { exhibit: 5 }, { exhibit: 6 }, { exhibit: 7 },
 ];
 const edges = [cube.promptToControl, cube.controlExhibits, cube.controlExhibits,
-  null, null, cube.controlToPrecision, cube.precisionExhibits, cube.precisionExhibits];
+  null, null, cube.controlToPrecision, cube.precisionExhibits, cube.precisionExhibits, cube.precisionToProduct];
 
-export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptStack) {
+export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptStack, product) {
   const root = document.documentElement;
   const rifts = createInterludes(overlay);
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const slides = [prompt, ...stage.querySelectorAll('.cube-slide')];
-  const renderer = createCubeStage(stage, slides, { externalFirst: true });
+  const slides = [prompt, ...stage.querySelectorAll('.cube-slide'), product];
+  const precision = slides.at(-2);
+  const syncPrecisionWidth = createPrecisionWidthSync(precision);
   const dream = document.querySelector('#era-01');
   const isPrompt = () => root.hasAttribute('data-prompt-arrived');
   let position = 0;
   let rotation;
+  const renderer = createCubeStage(stage, slides, {
+    externalFirst: true,
+    beforeMeasure() {
+      if (rotation?.config === cube.precisionToProduct) syncPrecisionWidth();
+    },
+  });
 
   function video(index) {
     return index === 0 ? promptStack.currentVideo : renderer.videos[index];
@@ -49,13 +56,15 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
   }
 
   function settle(next) {
+    const scrollOffset = next === position ? rotation?.scrollOffset ?? 0 : 0;
     const previous = route[position].exhibit;
     rotation = undefined;
     position = next;
     const { exhibit } = route[position];
+    precision.style.removeProperty('inline-size');
     renderer.settle(exhibit);
     stage.hidden = exhibit === 0;
-    stage.scrollTop = 0;
+    stage.scrollTop = scrollOffset;
     root.toggleAttribute('data-extension', exhibit !== 0);
     delete root.dataset.cubeRotation;
     prompt.style.removeProperty('--prompt-offset');
@@ -71,7 +80,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
 
   function tick(now) {
     const state = rotation;
-    const elapsed = Math.min(50, now - (state.previous ?? now));
+    let elapsed = Math.min(50, now - (state.previous ?? now));
     state.previous = now;
     const { first, last, config, edge } = state;
     if (!root.hasAttribute('data-menu-open')) {
@@ -90,7 +99,11 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
           root.dataset.cubeRotation = first === 0 ? 'prompt' : config.scope;
           stage.hidden = false;
           stage.scrollTop = 0;
-          renderer.start(first, config.scope, route[position].exhibit, config.scrambleDuration);
+          const alignEraFaces = config === cube.precisionToProduct;
+          renderer.start(first, config.scope, route[position].exhibit, config.scrambleDuration, {
+            alignEraFaces, scrollOffset: state.scrollOffset,
+          });
+          if (alignEraFaces) elapsed = 0;
           state.started = true;
         }
         state.progress = Math.max(0, Math.min(1, state.progress + elapsed * state.direction / config.duration));
@@ -134,7 +147,8 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     if (!config) return rifts.navigate(1, direction);
     const first = route[edge].exhibit;
     const last = route[edge + 1].exhibit;
-    rotation = { edge, first, last, config, direction, progress: Number(direction < 0) };
+    const scrollOffset = config === cube.precisionToProduct ? stage.scrollTop : 0;
+    rotation = { edge, first, last, config, direction, scrollOffset, progress: Number(direction < 0) };
     prepare(first, true);
     prepare(last, true);
     requestAnimationFrame(tick);

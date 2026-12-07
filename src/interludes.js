@@ -2,6 +2,8 @@ import { createRiftRenderer } from './rift-renderer.js';
 import { ease } from './rift-timeline.js';
 import { interludes } from './rift-config.js';
 
+const exhibitionVideos = ['Interlude_01_B2B.mp4', 'Interlude_02_B2W.mp4'];
+
 export function createInterludes(overlay) {
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,7 +16,7 @@ export function createInterludes(overlay) {
   function prepare(index) {
     if (prepared === index || shown !== undefined || active) return;
     prepared = index;
-    video.src = import.meta.env.BASE_URL + 'videos/' + interludes[index].file;
+    video.src = import.meta.env.BASE_URL + 'videos/' + exhibitionVideos[index];
     video.preload = 'auto';
   }
 

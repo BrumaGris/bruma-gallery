@@ -76,11 +76,23 @@ function prepareExhibit() {
 
 const hero = document.querySelector('.hero');
 const exhibition = document.querySelector('.exhibition-title');
-document.documentElement.dataset.sceneTransition = 'loading';
-playHeroIntro(hero, (setScrollPrompt, playMenuLabel) => {
+const product = document.querySelector('#era-05');
+const productVideo = product.querySelector('video');
+const productSource = productVideo.querySelector('template');
+
+function prepareProduct() {
+  if (!productSource.parentNode) return;
+  productVideo.autoplay = false;
+  productVideo.preload = 'auto';
+  productSource.replaceWith(productSource.content);
+  productVideo.load();
+}
+
+function enableExhibition(setScrollPrompt, playMenuLabel) {
   const stage = document.querySelector('#gallery-extension');
   stage.append(...lateExhibits.slice(1).map((item, index) => createExtensionSlide(prompt, item, index + 1)));
-  extension = createExtensionRoute(stage, document.querySelector('#gallery-rift'), prompt, exhibits, promptExhibits);
+  productVideo.autoplay = false;
+  extension = createExtensionRoute(stage, document.querySelector('#gallery-rift'), prompt, exhibits, promptExhibits, product);
   const interEra = createInterEraTransition(era, prompt, exhibits, promptExhibits);
   enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, { exhibits, interEra, promptExhibits, extension });
   enableMenuPopup(hero.querySelector('.hero__menu'), document.querySelector('#menu-popup'), playMenuLabel,
@@ -96,4 +108,20 @@ playHeroIntro(hero, (setScrollPrompt, playMenuLabel) => {
       if (target === 'interlude01') extension.openDream();
     }
   }
-}).then(prepareCube);
+}
+
+if (import.meta.env.DEV && new URLSearchParams(location.search).get('scene') === 'product') {
+  root.dataset.productPreview = '';
+  hero.querySelector('video').autoplay = false;
+  hero.querySelector('video').pause();
+  product.hidden = false;
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      prepareProduct();
+      productVideo.play().catch(() => {});
+    } else productVideo.pause();
+  }).observe(product);
+} else {
+  root.dataset.sceneTransition = 'loading';
+  playHeroIntro(hero, enableExhibition).then(prepareCube);
+}
