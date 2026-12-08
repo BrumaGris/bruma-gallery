@@ -1,5 +1,6 @@
 import { clearExhibitMedia, measureExhibitEntry, renderExhibitMedia } from './exhibit-media-motion.js';
 import { interEraMotion as motion } from './inter-era-motion-config.js';
+import { createEraTextTrack } from './era-transition.js';
 import { phaseAt } from './scene-motion-config.js';
 import { mediaFailed, mediaPresentable, pauseMedia } from './media-loader.js';
 
@@ -89,7 +90,9 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
         const delay = portrait && mobile.matches && element === dreamCounter
           ? motion.portraitText.mobileCounterStart : index * stagger;
         const phase = { start: config.start + delay, duration, easing: config.easing };
-        return { element, box, anchor, entering, travel, phase };
+        const text = createEraTextTrack(element, phase.duration);
+        text.measure();
+        return { element, box, anchor, entering, travel, phase, text };
       });
     });
     if (portrait) {
@@ -128,8 +131,9 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
     move(dreamMedia, x, scrollY - dreamY + y);
     move(promptMedia, 0, scrollY - promptY);
     const media = { left: from.left + x, right: from.right + x, top: from.top + y, bottom: from.bottom + y };
-    for (const { element, box, anchor, entering, travel, phase } of layout.items) {
+    for (const { element, box, anchor, entering, travel, phase, text } of layout.items) {
       const progress = phaseAt(time, phase);
+      text.render(entering ? progress : 1 - progress);
       const offset = travel * (entering ? 1 - progress : progress);
       const x = portrait ? 0 : offset;
       const y = portrait ? offset : 0;
@@ -147,6 +151,7 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
     root.toggleAttribute('data-prompt-arrived', forward);
     window.scrollTo({ top: destination, left: 0, behavior: 'instant' });
     clearOffsets();
+    for (const { text } of state.layout.items) text.render(1);
     clearExhibitMedia(pix2pix);
     clearExhibitMedia(clip);
     delete root.dataset.interEraTransition;

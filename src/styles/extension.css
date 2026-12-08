@@ -42,6 +42,8 @@
 #gallery-extension .cube-light { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 #era-02 { position: relative; }
 #gallery-extension .cube-face { position: absolute; inset: 0; }
+/* Keep the PRODUCT video plane composited when the parent cube transform settles. */
+#gallery-extension #era-05 .cube-face { transform: translateZ(0); }
 #gallery-extension .cube-slide { --era-bottom: var(--ui-gutter); }
 #gallery-extension .cube-slide[data-era="control"] { --era-title-fit: 21cqi; }
 #gallery-extension .cube-slide[data-era="precision"] { --era-title-fit: 19.8cqi; }

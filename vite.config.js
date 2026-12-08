@@ -32,6 +32,9 @@ export default defineConfig(({ command, isPreview, mode }) => {
   return {
     base: command === 'build' || isPreview ? '/' + (demo?.repo ?? 'bruma-gallery') + '/' : '/',
     plugins: [noStoreDevDocuments()],
+    ...(command === 'serve' && !isPreview ? {
+      server: { proxy: { '/gallery-playground/': 'http://127.0.0.1:5199' } },
+    } : {}),
     ...(demo ? {
       build: {
         copyPublicDir: false,

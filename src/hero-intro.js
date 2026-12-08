@@ -1,3 +1,4 @@
+import { prepareMedia } from './media-loader.js';
 import { watchEyePlayback } from './hero-media.js';
 import { createTextScramble } from './text-scramble.js';
 import { watchOpeningScroll } from './opening-scroll.js';
@@ -15,7 +16,7 @@ function markOpening(name, detail) {
   if (import.meta.env.DEV) performance.mark('opening:' + name, { detail });
 }
 
-export function playHeroIntro(hero, onInteractive) {
+export function playHeroIntro(hero, onInteractive, upcoming) {
   const unlockScroll = lockOpeningScroll();
   markOpening('start');
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,7 +59,7 @@ export function playHeroIntro(hero, onInteractive) {
   const deadlineAt = Date.now() + CRITICAL_RESOURCE_TIMEOUT;
   let settleOpening;
   const openingReady = new Promise((resolve) => { settleOpening = resolve; });
-  // Register only resources explicitly required by Opening. The poster is a fallback.
+  // The eye starts first. Its first moving frames release the next media requests.
   const critical = {
     fonts: { weight: 25 },
     logo: { weight: 20 },
@@ -66,7 +67,45 @@ export function playHeroIntro(hero, onInteractive) {
     eyePlayback: { weight: 40 },
   };
   const criticalResources = Object.values(critical);
-  const totalWeight = criticalResources.reduce((total, resource) => total + resource.weight, 0);
+  const nextScreens = upcoming.map(() => ({ fraction: 0 }));
+  let warming = false;
+  let openingReadyForRoute;
+  let openingReason;
+  function warmNextScreens() {
+    if (warming) return;
+    warming = true;
+    upcoming.forEach((media, index) => {
+      const item = nextScreens[index];
+      const events = new AbortController();
+      let timeout;
+      function complete() {
+        clearTimeout(timeout);
+        events.abort();
+        item.done = true;
+        checkReadiness();
+      }
+      function inspect() {
+        const target = Math.min(2, media.duration || 2);
+        const buffered = media.buffered;
+        const seconds = buffered.length && buffered.start(0) < 0.1 ? buffered.end(0) : 0;
+        const fraction = Math.min(1, seconds / target);
+        if (fraction > item.fraction) {
+          item.fraction = fraction;
+          clearTimeout(timeout);
+          timeout = setTimeout(complete, 20000);
+        }
+        if (fraction >= 0.999 && media.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) complete();
+        else scheduleCount();
+      }
+      media.autoplay = false;
+      for (const name of ['progress', 'loadeddata', 'canplay', 'canplaythrough']) {
+        media.addEventListener(name, inspect, { signal: events.signal });
+      }
+      timeout = setTimeout(complete, 20000);
+      prepareMedia(media, { immediate: true });
+      inspect();
+    });
+  }
   let posterSettled = false;
   let playbackFailure;
   let outcome;
@@ -120,9 +159,10 @@ export function playHeroIntro(hero, onInteractive) {
   }
 
   function checkDeadline() {
-    if (!outcome && Date.now() >= deadlineAt) {
-      finish('fallback', playbackFailure ?? 'timeout');
-      scheduleCount();
+    if (!openingReadyForRoute && Date.now() >= deadlineAt) {
+      openingReadyForRoute = 'fallback';
+      openingReason = playbackFailure ?? 'timeout';
+      checkReadiness();
     }
   }
 
@@ -139,11 +179,14 @@ export function playHeroIntro(hero, onInteractive) {
   function checkReadiness() {
     if (!outcome) {
       if (criticalResources.every(({ ready }) => ready)) {
-        finish('video');
+        openingReadyForRoute = 'video';
       } else if (critical.fonts.ready !== undefined && critical.logo.ready !== undefined
         && posterSettled && criticalResources.some(({ ready }) => ready === false)) {
-        finish('fallback', playbackFailure ?? 'critical-resource-error');
+        openingReadyForRoute = 'fallback';
+        openingReason = playbackFailure ?? 'critical-resource-error';
       }
+      if (critical.eyePlayback.ready || openingReadyForRoute) warmNextScreens();
+      if (!outcome && openingReadyForRoute && nextScreens.every(item => item.done)) finish(openingReadyForRoute, openingReason);
     }
     scheduleCount();
   }
@@ -156,7 +199,7 @@ export function playHeroIntro(hero, onInteractive) {
     previousTime = time;
     // Smooth only the progress unlocked by resources or an explicit fallback.
     const readyWeight = criticalResources.reduce((total, { ready, weight }) => total + (ready ? weight : 0), 0);
-    const target = outcome ? 100 : readyWeight * 100 / totalWeight;
+    const target = outcome ? 100 : Math.min(99, readyWeight * 0.6 + 20 * nextScreens.reduce((sum, item) => sum + item.fraction, 0));
     progress = Math.min(target, progress + elapsed * 100 / COUNT_SMOOTHING_DURATION);
 
     const next = Math.floor(progress);

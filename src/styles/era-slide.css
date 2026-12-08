@@ -147,6 +147,12 @@
   clip-path: inset(0 100% 0 0);
 }
 
+/* Safari can sample the preceding screen behind its translucent toolbar.
+   A menu jump can reach DREAM without running the title's exit animation. */
+:root:is([data-era-in-view], [data-era-arrived], [data-prompt-arrived]):not([data-era-transition]) .exhibition-title {
+  visibility: hidden;
+}
+
 [data-era-outside] {
   clip-path: inset(0 100% 0 0);
 }

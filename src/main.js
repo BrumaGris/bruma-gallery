@@ -27,9 +27,9 @@ if (isAppleMobile || isMacSafari) {
 // The inert sources keep the cube off the network while Opening is getting ready.
 const cubeObserver = new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting && !root.hasAttribute('data-extension')) prepareCube(true);
-  else pauseMedia(cube);
+  else pauseMedia(cube, { suspend: false });
 });
-cubeObserver.observe(cube);
+
 
 function prepareCube(play = false) {
   prepareMedia(cube, { play });
@@ -54,7 +54,7 @@ const exhibitMedia = era.querySelector('.era-slide__media');
 const exhibitObserver = new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting && !isPromptInView()) prepareExhibit(true);
 });
-exhibitObserver.observe(exhibitMedia);
+
 
 function prepareExhibit(play = false, prepareNext = false) {
   if (prepareNext) exhibits.prepareCurrent({ play, prepareNext });
@@ -68,6 +68,8 @@ const product = document.querySelector('#era-05');
 const productVideo = product.querySelector('video');
 
 function enableExhibition(setScrollPrompt, playMenuLabel) {
+  cubeObserver.observe(cube);
+  exhibitObserver.observe(exhibitMedia);
   const stage = document.querySelector('#gallery-extension');
   stage.append(...lateExhibits.slice(1).map((item, index) => createExtensionSlide(prompt, item, index + 1)));
   productVideo.autoplay = false;
@@ -83,7 +85,7 @@ function enableExhibition(setScrollPrompt, playMenuLabel) {
   }).observe(eye);
   if (import.meta.env.DEV) {
     const target = new URLSearchParams(location.search).get('scene');
-    const destinations = { prompt: 0, control: 1, outpainting: 3, interlude02: 4, precision: 6, character: 8 };
+    const destinations = { prompt: 0, control: 1, outpainting: 3, interlude02: 4, precision: 6, character: 8, workspace: 9 };
     if (Object.hasOwn(destinations, target)) extension.jump(destinations[target]);
     if (target === 'dream' || target === 'interlude01') {
       root.setAttribute('data-era-arrived', '');
@@ -105,5 +107,5 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).get('scene') ===
   }).observe(product);
 } else {
   root.dataset.sceneTransition = 'loading';
-  playHeroIntro(hero, enableExhibition).then(() => prepareCube());
+  playHeroIntro(hero, enableExhibition, [cube, exhibits.currentVideo]);
 }

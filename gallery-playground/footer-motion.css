@@ -1,0 +1,80 @@
+/* Codrops Stack Motion Hover Effects informed the layered offsets.
+   https://tympanus.net/Development/StackMotionHoverEffects/ */
+.gallery-footer__card {
+  position: relative;
+  isolation: isolate;
+}
+
+#gallery[data-footer-motion] {
+  z-index: 3;
+  outline: none;
+}
+
+.gallery-footer[data-motion] {
+  overflow: hidden;
+}
+
+.gallery-footer[data-motion] .gallery-footer__copy > * {
+  position: relative;
+  color: transparent;
+}
+
+.gallery-footer__scramble {
+  display: none;
+}
+
+.gallery-footer[data-motion] .gallery-footer__scramble {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: var(--color-ink);
+  text-box: trim-both cap alphabetic;
+}
+
+.gallery-footer__images .gallery-footer__trail {
+  display: none;
+}
+
+@media (min-width: 600px) and (min-height: 500px) and (orientation: landscape) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gallery-footer__card {
+    --lift: 19%;
+    --lift-x: calc(var(--lift) * sin(var(--angle, 0deg)));
+    --lift-y: calc(-1 * var(--lift) * cos(var(--angle, 0deg)));
+    --lift-motion: 560ms cubic-bezier(.25, .65, .25, 1);
+  }
+
+  .gallery-footer__images li:nth-child(1) { --angle: -25deg; }
+  .gallery-footer__images li:nth-child(2) { --angle: -12.5deg; }
+  .gallery-footer__images li:nth-child(4) { --angle: 12.5deg; }
+  .gallery-footer__images li:nth-child(5) { --angle: 25deg; }
+
+  .gallery-footer__card img {
+    transition: transform var(--lift-motion), opacity var(--lift-motion);
+    pointer-events: none;
+  }
+
+  .gallery-footer__card img[data-era] { position: relative; }
+
+  .gallery-footer__images .gallery-footer__trail {
+    display: block;
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+  }
+
+  .gallery-footer:not([data-motion]) li:hover {
+    position: relative;
+    z-index: 1;
+  }
+
+  .gallery-footer:not([data-motion]) li:hover img {
+    transform: translate(calc(var(--lift-x) * var(--trail-progress, 1)),
+      calc(var(--lift-y) * var(--trail-progress, 1)));
+  }
+
+  .gallery-footer:not([data-motion]) li:hover .gallery-footer__trail {
+    opacity: calc(.2 + .8 * var(--trail-progress));
+  }
+}

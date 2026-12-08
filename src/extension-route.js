@@ -30,6 +30,37 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     },
   });
 
+  let galleryFrame;
+  let enterPending = false;
+
+  function warmGallery() {
+    if (galleryFrame) return;
+    galleryFrame = document.createElement('iframe');
+    galleryFrame.title = 'Gallery and Footer';
+    galleryFrame.hidden = true;
+    galleryFrame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:5';
+    galleryFrame.src = import.meta.env.BASE_URL + 'gallery-playground/?preset=review&mode=entrance&exhibition=1';
+    galleryFrame.addEventListener('load', () => { if (enterPending) enterGallery(); });
+    galleryFrame.addEventListener('bruma-product-return', () => {
+      galleryFrame.hidden = true;
+      stage.inert = false;
+      stage.tabIndex = -1;
+      stage.focus({ preventScroll: true });
+      prepare(route[position].exhibit, true);
+    });
+    document.body.append(galleryFrame);
+  }
+
+  function enterGallery() {
+    warmGallery();
+    const start = galleryFrame?.contentWindow.startExhibitionGallery;
+    enterPending = !start;
+    if (!start) return;
+    galleryFrame.hidden = false;
+    stage.inert = true;
+    start();
+  }
+
   function video(index) {
     return index === 0 ? promptStack.currentVideo : renderer.videos[index];
   }
@@ -55,6 +86,8 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     const previous = route[position].exhibit;
     rotation = undefined;
     position = next;
+    enterPending = false;
+    if (next === route.length - 2) warmGallery();
     const { exhibit } = route[position];
     precision.style.removeProperty('inline-size');
     renderer.settle(exhibit);
@@ -87,7 +120,9 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
         settle(position);
         return;
       }
-      if (pair.every(mediaPresentable)) {
+      const productReady = config !== cube.precisionToProduct || state.direction < 0 ||
+        pair[1].readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || mediaFailed(pair[1]);
+      if (productReady && pair.every(mediaPresentable)) {
         if (preference.matches) {
           settle(edge + Number(state.direction > 0));
           return;
@@ -139,7 +174,11 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     if (!ownsDirection(direction)) return false;
     if (position === 0 && !isPrompt()) return rifts.navigate(0, direction);
     const next = position + direction;
-    if (!route[next]) return true;
+    if (!route[next]) {
+      if (direction > 0) enterGallery();
+      return true;
+    }
+    enterPending = false;
     const edge = Math.min(position, next);
     const config = edges[edge];
     if (!config) return rifts.navigate(1, direction);
@@ -189,9 +228,11 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     },
     jump(next) {
       if (rotation) return false;
-      pauseMedia(dreamStack.currentVideo);
+      // A backward visit from PROMPT lands on the final DREAM exhibit.
+      dreamStack.showLast({ play: false });
       rifts.reset(0, 2);
       rifts.reset(1, next >= 5 ? 2 : 0);
+      root.toggleAttribute('data-era-arrived', !preference.matches);
       root.setAttribute('data-prompt-arrived', '');
       promptStack.showLast({ play: next === 0 });
       window.scrollTo({ top: prompt.offsetTop, behavior: 'instant' });

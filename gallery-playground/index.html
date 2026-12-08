@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gallery Playground — Elastic Field</title>
+    <link rel="icon" href="/stills/favicon.png">
+    <link rel="stylesheet" href="./playground.css">
+  </head>
+  <body>
+    <main id="gallery" tabindex="0" aria-label="Галерея. Колесо, свайп или стрелки перемещают поле по горизонтали">
+      <canvas id="surface" aria-hidden="true"></canvas>
+      <a id="artist-link" hidden target="_blank" rel="noopener noreferrer"></a>
+    </main>
+    <main id="gallery-footer" class="gallery-footer" lang="en" tabindex="-1" aria-labelledby="gallery-footer-title" hidden>
+      <div class="gallery-footer__content">
+        <div class="gallery-footer__copy">
+          <h1 id="gallery-footer-title" class="gallery-footer__title type-h2">And now?</h1>
+          <p class="gallery-footer__description type-text-1">The tools keep changing. So does the image.<br>
+            What comes next is already taking shape.</p>
+        </div>
+        <ul class="gallery-footer__images" role="list">
+          <li><div class="gallery-footer__card"><img data-era="dream" src="/footer/dream.png" width="200" height="200" loading="lazy" alt="DREAM"></div></li>
+          <li><div class="gallery-footer__card"><img data-era="prompt" src="/footer/prompt.png" width="200" height="200" loading="lazy" alt="PROMPT"></div></li>
+          <li><div class="gallery-footer__card"><img data-era="control" src="/footer/control.png" width="200" height="200" loading="lazy" alt="CONTROL"></div></li>
+          <li><div class="gallery-footer__card"><img data-era="precision" src="/footer/precision.png" width="200" height="200" loading="lazy" alt="PRECISION"></div></li>
+          <li><div class="gallery-footer__card"><img data-era="product" src="/footer/product.png" width="200" height="200" loading="lazy" alt="PRODUCT"></div></li>
+        </ul>
+      </div>
+    </main>
+    <button id="show-controls" type="button" aria-controls="controls" hidden>Показать панель</button>
+    <aside id="controls" aria-label="Настройки галереи">
+      <header>
+        <h1>Gallery Playground</h1>
+        <button id="hide" type="button">Скрыть</button>
+      </header>
+      <div id="sections"></div>
+      <output id="message" role="status" hidden></output>
+    </aside>
+    <output id="metrics" aria-label="Диагностика" hidden></output>
+    <script type="module" src="./playground.js"></script>
+  </body>
+</html>

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:site": "npm run build && vite build --config gallery-playground/vite.config.js --base /bruma-gallery/gallery-playground/ --outDir ../dist/gallery-playground",
     "preview": "vite preview"
   },
   "devDependencies": {
