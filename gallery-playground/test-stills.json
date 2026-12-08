@@ -1,183 +1,210 @@
 [
   {
     "id": "test/a9497121dbdb",
-    "file": "test/a9497121dbdb.png",
+    "file": "test/a9497121dbdb.webp",
     "source": "0_0 (02).png"
   },
   {
     "id": "test/16394c0145ec",
-    "file": "test/16394c0145ec.png",
+    "file": "test/16394c0145ec.webp",
     "source": "0_0 (10).png"
   },
   {
     "id": "test/65c5ce9af4a3",
-    "file": "test/65c5ce9af4a3.png",
-    "source": "0_0 (13).png"
+    "file": "test/65c5ce9af4a3.webp",
+    "source": "0_0 (13).png",
+    "series": "masked-fashion"
   },
   {
     "id": "test/5d02426cdb91",
-    "file": "test/5d02426cdb91.png",
+    "file": "test/5d02426cdb91.webp",
     "source": "0_0 (16).png"
   },
   {
     "id": "test/3efcfb639a89",
-    "file": "test/3efcfb639a89.png",
-    "source": "0_0 (164).png"
+    "file": "test/3efcfb639a89.webp",
+    "source": "0_0 (164).png",
+    "series": "monitors"
   },
   {
     "id": "test/7eaf6da2c2a7",
-    "file": "test/7eaf6da2c2a7.png",
-    "source": "0_0 (165).png"
+    "file": "test/7eaf6da2c2a7.webp",
+    "source": "0_0 (165).png",
+    "series": "monitors"
   },
   {
     "id": "test/d5e02f93774c",
-    "file": "test/d5e02f93774c.png",
-    "source": "0_0 (17).png"
+    "file": "test/d5e02f93774c.webp",
+    "source": "0_0 (17).png",
+    "series": "monitors"
   },
   {
     "id": "test/d921744da942",
-    "file": "test/d921744da942.png",
-    "source": "0_0 (18).png"
+    "file": "test/d921744da942.webp",
+    "source": "0_0 (18).png",
+    "series": "pale-architecture"
   },
   {
     "id": "test/dd63fa395970",
-    "file": "test/dd63fa395970.png",
-    "source": "0_0 (192).png"
+    "file": "test/dd63fa395970.webp",
+    "source": "0_0 (192).png",
+    "series": "pale-architecture"
   },
   {
     "id": "test/78005a464a9c",
-    "file": "test/78005a464a9c.png",
-    "source": "0_0 (193).png"
+    "file": "test/78005a464a9c.webp",
+    "source": "0_0 (193).png",
+    "series": "pale-architecture"
   },
   {
-    "id": "test/869f83b10724",
-    "file": "test/869f83b10724.png",
-    "source": "0_0 (20).png"
+    "id": "test/b5086f00e04d",
+    "file": "test/b5086f00e04d.webp",
+    "source": "cat 01.png",
+    "series": "cat-mascot"
   },
   {
     "id": "test/4867cf94953f",
-    "file": "test/4867cf94953f.png",
-    "source": "0_0 (21).png"
+    "file": "test/4867cf94953f.webp",
+    "source": "0_0 (21).png",
+    "series": "pale-architecture"
   },
   {
     "id": "test/77db1e72c502",
-    "file": "test/77db1e72c502.png",
-    "source": "0_0 (23).png"
+    "file": "test/77db1e72c502.webp",
+    "source": "0_0 (23).png",
+    "series": "pale-architecture"
   },
   {
     "id": "test/53b055671378",
-    "file": "test/53b055671378.png",
-    "source": "0_0 (261).png"
+    "file": "test/53b055671378.webp",
+    "source": "0_0 (261).png",
+    "series": "monitors"
   },
   {
     "id": "test/d7d905bbab03",
-    "file": "test/d7d905bbab03.png",
-    "source": "0_0 (3).png"
+    "file": "test/d7d905bbab03.webp",
+    "source": "0_0 (3).png",
+    "series": "pale-architecture"
   },
   {
     "id": "test/4167afc540f9",
-    "file": "test/4167afc540f9.png",
+    "file": "test/4167afc540f9.webp",
     "source": "0_0 (32).png"
   },
   {
     "id": "test/c12fc3185e74",
-    "file": "test/c12fc3185e74.png",
-    "source": "0_0 (38).png"
+    "file": "test/c12fc3185e74.webp",
+    "source": "0_0 (38).png",
+    "series": "ivory-figures"
   },
   {
     "id": "test/5d6c51b8a49d",
-    "file": "test/5d6c51b8a49d.png",
-    "source": "0_0 (40).png"
+    "file": "test/5d6c51b8a49d.webp",
+    "source": "0_0 (40).png",
+    "series": "ivory-figures"
   },
   {
     "id": "test/2cbde5d964d6",
-    "file": "test/2cbde5d964d6.png",
-    "source": "0_0 (46).png"
+    "file": "test/2cbde5d964d6.webp",
+    "source": "0_0 (46).png",
+    "series": "pale-architecture"
   },
   {
     "id": "test/32f257af5433",
-    "file": "test/32f257af5433.png",
-    "source": "0_0 (5).png"
+    "file": "test/32f257af5433.webp",
+    "source": "0_0 (5).png",
+    "series": "pale-architecture"
   },
   {
     "id": "test/75879d44a7c0",
-    "file": "test/75879d44a7c0.png",
-    "source": "0_0 (52).png"
+    "file": "test/75879d44a7c0.webp",
+    "source": "0_0 (52).png",
+    "series": "pale-architecture"
   },
   {
     "id": "test/57bc83254127",
-    "file": "test/57bc83254127.png",
+    "file": "test/57bc83254127.webp",
     "source": "0_0 (6).png"
   },
   {
     "id": "test/291c407892eb",
-    "file": "test/291c407892eb.png",
-    "source": "0_0 (673).png"
+    "file": "test/291c407892eb.webp",
+    "source": "0_0 (673).png",
+    "series": "dream-forest"
   },
   {
-    "id": "test/6abdb5039083",
-    "file": "test/6abdb5039083.png",
-    "source": "0_0 (7).png"
+    "id": "test/abdd1a529d39",
+    "file": "test/abdd1a529d39.webp",
+    "source": "u3151131617_A_grainy_flat_collage_poster_in_the_style_of_Ren__a82c6bda-7904-4cfd-8645-9c1d26408267_3.png"
   },
   {
     "id": "test/27bbf8d65d97",
-    "file": "test/27bbf8d65d97.png",
+    "file": "test/27bbf8d65d97.webp",
     "source": "0_0 (8).png"
   },
   {
     "id": "test/d4ef2e8c3bd8",
-    "file": "test/d4ef2e8c3bd8.png",
-    "source": "0_0 (9).png"
+    "file": "test/d4ef2e8c3bd8.webp",
+    "source": "0_0 (9).png",
+    "series": "seated-girl"
   },
   {
     "id": "test/cc9b19c105c8",
-    "file": "test/cc9b19c105c8.png",
-    "source": "0_0 (910).png"
+    "file": "test/cc9b19c105c8.webp",
+    "source": "0_0 (910).png",
+    "series": "pale-architecture"
   },
   {
-    "id": "test/950df27e02c1",
-    "file": "test/950df27e02c1.png",
-    "source": "0_0 (96).png"
+    "id": "test/ee6555531e05",
+    "file": "test/ee6555531e05.webp",
+    "source": "u3151131617_A_grainy_flat_collage_poster_in_the_style_of_Ren_Ma_d8b04688-7079-422e-b923-757300f99d69.png"
   },
   {
     "id": "test/6ac3cee50ccc",
-    "file": "test/6ac3cee50ccc.png",
-    "source": "0_0 (99).png"
+    "file": "test/6ac3cee50ccc.webp",
+    "source": "0_0 (99).png",
+    "series": "ivory-figures"
   },
   {
     "id": "test/742d355d1ac5",
-    "file": "test/742d355d1ac5.png",
+    "file": "test/742d355d1ac5.webp",
     "source": "0_0.png"
   },
   {
     "id": "test/27482a47aa89",
-    "file": "test/27482a47aa89.png",
-    "source": "0_1.png"
+    "file": "test/27482a47aa89.webp",
+    "source": "0_1.png",
+    "series": "dream-forest"
   },
   {
     "id": "test/09fa1a204dd9",
-    "file": "test/09fa1a204dd9.png",
-    "source": "0_3.png"
+    "file": "test/09fa1a204dd9.webp",
+    "source": "0_3.png",
+    "series": "dream-forest"
   },
   {
     "id": "test/8f5cd08842a4",
-    "file": "test/8f5cd08842a4.png",
-    "source": "00013-301878711.png"
+    "file": "test/8f5cd08842a4.webp",
+    "source": "00013-301878711.png",
+    "series": "surreal-illustration"
   },
   {
     "id": "test/a4427caf57e4",
-    "file": "test/a4427caf57e4.png",
-    "source": "00027-3557013791.png"
+    "file": "test/a4427caf57e4.webp",
+    "source": "00027-3557013791.png",
+    "series": "surreal-illustration"
   },
   {
     "id": "test/4930f38f6013",
-    "file": "test/4930f38f6013.png",
-    "source": "00029-548189510.png"
+    "file": "test/4930f38f6013.webp",
+    "source": "00029-548189510.png",
+    "series": "surreal-illustration"
   },
   {
     "id": "test/457e7974a3e5",
-    "file": "test/457e7974a3e5.png",
-    "source": "00068-2633388954.png"
+    "file": "test/457e7974a3e5.webp",
+    "source": "00068-2633388954.png",
+    "series": "surreal-illustration"
   },
   {
     "id": "test/b06f466de066",
@@ -186,83 +213,95 @@
   },
   {
     "id": "test/b677c0002521",
-    "file": "test/b677c0002521.png",
-    "source": "00105-425470398.png"
+    "file": "test/b677c0002521.webp",
+    "source": "00105-425470398.png",
+    "series": "surreal-illustration"
   },
   {
-    "id": "test/6c000e1d41fb",
-    "file": "test/6c000e1d41fb.jpg",
-    "source": "003_2.jpg"
+    "id": "test/5ac1600b9aae",
+    "file": "test/5ac1600b9aae.webp",
+    "source": "1.png"
   },
   {
-    "id": "test/3c054d8554d9",
-    "file": "test/3c054d8554d9.jpg",
-    "source": "004_2.jpg"
+    "id": "test/c6214b0577dc",
+    "file": "test/c6214b0577dc.jpg",
+    "source": "30b0ed0096d831934b7ce16a1c8e3b11.jpg",
+    "series": "retrofuture-object"
   },
   {
     "id": "test/f5d2e6bac5ed",
-    "file": "test/f5d2e6bac5ed.png",
+    "file": "test/f5d2e6bac5ed.webp",
     "source": "01.png"
   },
   {
     "id": "test/e71c7ffbbbd6",
-    "file": "test/e71c7ffbbbd6.png",
-    "source": "015_2.png"
+    "file": "test/e71c7ffbbbd6.webp",
+    "source": "015_2.png",
+    "series": "industrial-vessel"
   },
   {
     "id": "test/1933e96df0ac",
-    "file": "test/1933e96df0ac.png",
-    "source": "017_2.png"
+    "file": "test/1933e96df0ac.webp",
+    "source": "017_2.png",
+    "series": "industrial-vessel"
   },
   {
     "id": "test/df396473d79c",
-    "file": "test/df396473d79c.png",
-    "source": "017.png"
+    "file": "test/df396473d79c.webp",
+    "source": "017.png",
+    "series": "industrial-vessel"
   },
   {
     "id": "test/42cfb7b98891",
-    "file": "test/42cfb7b98891.png",
+    "file": "test/42cfb7b98891.webp",
     "source": "019.png"
   },
   {
     "id": "test/4d2cdef47a5f",
-    "file": "test/4d2cdef47a5f.png",
-    "source": "020.png"
+    "file": "test/4d2cdef47a5f.webp",
+    "source": "020.png",
+    "series": "creature-portrait"
   },
   {
     "id": "test/87ea9113250a",
-    "file": "test/87ea9113250a.png",
-    "source": "023_2.png"
+    "file": "test/87ea9113250a.webp",
+    "source": "023_2.png",
+    "series": "sea-ruins"
   },
   {
     "id": "test/6094ea9bde3d",
-    "file": "test/6094ea9bde3d.png",
-    "source": "024.png"
+    "file": "test/6094ea9bde3d.webp",
+    "source": "024.png",
+    "series": "sea-ruins"
   },
   {
     "id": "test/b8438628fa0a",
-    "file": "test/b8438628fa0a.png",
-    "source": "027.png"
+    "file": "test/b8438628fa0a.webp",
+    "source": "027.png",
+    "series": "creature-portrait"
   },
   {
     "id": "test/d2244c98f7c9",
-    "file": "test/d2244c98f7c9.png",
+    "file": "test/d2244c98f7c9.webp",
     "source": "029.png"
   },
   {
     "id": "test/5675f307b81f",
-    "file": "test/5675f307b81f.png",
-    "source": "03.png"
+    "file": "test/5675f307b81f.webp",
+    "source": "03.png",
+    "series": "creature-portrait"
   },
   {
     "id": "test/a3d8fdb33b3e",
-    "file": "test/a3d8fdb33b3e.png",
-    "source": "034.png"
+    "file": "test/a3d8fdb33b3e.webp",
+    "source": "034.png",
+    "series": "owl"
   },
   {
     "id": "test/8c0b64e55d19",
     "file": "test/8c0b64e55d19.jpg",
-    "source": "037.jpg"
+    "source": "037.jpg",
+    "series": "metal-structure"
   },
   {
     "id": "test/62e0df3b6596",
@@ -272,7 +311,8 @@
   {
     "id": "test/7cd48ae8d7be",
     "file": "test/7cd48ae8d7be.jpg",
-    "source": "06_2.jpg"
+    "source": "06_2.jpg",
+    "series": "owl"
   },
   {
     "id": "test/5fc1fb64f02f",
@@ -287,17 +327,20 @@
   {
     "id": "test/f2646e89e887",
     "file": "test/f2646e89e887.jpg",
-    "source": "0a8a63be52d11f7f4667274dc8e63a77.jpg"
+    "source": "0a8a63be52d11f7f4667274dc8e63a77.jpg",
+    "series": "coastal-street"
   },
   {
     "id": "test/4fe02e0b642c",
     "file": "test/4fe02e0b642c.jpg",
-    "source": "0f25887bd0ab10fc0e6e5c231a6ee58a.jpg"
+    "source": "0f25887bd0ab10fc0e6e5c231a6ee58a.jpg",
+    "series": "coastal-street"
   },
   {
     "id": "test/f385008cda13",
     "file": "test/f385008cda13.jpg",
-    "source": "116f343d2f361f554a857050939ddb47.jpg"
+    "source": "116f343d2f361f554a857050939ddb47.jpg",
+    "series": "botanical-cube"
   },
   {
     "id": "test/ebbe9be97ba2",
@@ -306,8 +349,9 @@
   },
   {
     "id": "test/740c94b9dfa7",
-    "file": "test/740c94b9dfa7.png",
-    "source": "123.png"
+    "file": "test/740c94b9dfa7.webp",
+    "source": "123.png",
+    "series": "seated-girl"
   },
   {
     "id": "test/e76021f9706f",
@@ -322,7 +366,8 @@
   {
     "id": "test/07010ad95670",
     "file": "test/07010ad95670.jpg",
-    "source": "17481eb159c4479da516cd2214781f4c.jpeg"
+    "source": "17481eb159c4479da516cd2214781f4c.jpeg",
+    "series": "botanical-cube"
   },
   {
     "id": "test/6b9f5b2ccf75",
@@ -332,27 +377,32 @@
   {
     "id": "test/8768ff1024ef",
     "file": "test/8768ff1024ef.jpg",
-    "source": "186d7df8ba0d8994589a26a2bf819ebb.jpg"
+    "source": "186d7df8ba0d8994589a26a2bf819ebb.jpg",
+    "series": "masked-fashion"
   },
   {
     "id": "test/cbed2488203a",
     "file": "test/cbed2488203a.jpg",
-    "source": "19aa412f1088bf1e997133f2178074aa.jpg"
+    "source": "19aa412f1088bf1e997133f2178074aa.jpg",
+    "series": "retro-phone"
   },
   {
     "id": "test/9054d48b24e6",
     "file": "test/9054d48b24e6.jpg",
-    "source": "1f145e37b1d37dff461e37dd6e760955.jpg"
+    "source": "1f145e37b1d37dff461e37dd6e760955.jpg",
+    "series": "ivory-figures"
   },
   {
     "id": "test/3586c4ac6ca2",
-    "file": "test/3586c4ac6ca2.png",
-    "source": "21ac81ff79e256173b202ba397942d44.gif"
+    "file": "test/3586c4ac6ca2.webp",
+    "source": "21ac81ff79e256173b202ba397942d44.gif",
+    "series": "lips"
   },
   {
     "id": "test/117fcd4d5236",
     "file": "test/117fcd4d5236.jpg",
-    "source": "22270d63c20312598b4d27c1c5b91640.jpg"
+    "source": "22270d63c20312598b4d27c1c5b91640.jpg",
+    "series": "creature-portrait"
   },
   {
     "id": "test/e8e6a1afb5b4",
@@ -362,7 +412,8 @@
   {
     "id": "test/89358a1e7061",
     "file": "test/89358a1e7061.jpg",
-    "source": "2968a1ad16ed9618adbcd1af5f64fe61.jpg"
+    "source": "2968a1ad16ed9618adbcd1af5f64fe61.jpg",
+    "series": "metal-structure"
   },
   {
     "id": "test/3b05ef207829",
@@ -382,7 +433,8 @@
   {
     "id": "test/afe35a65fc2f",
     "file": "test/afe35a65fc2f.jpg",
-    "source": "31912f93e4471d0774c32d8f65e15869.jpg"
+    "source": "31912f93e4471d0774c32d8f65e15869.jpg",
+    "series": "lips"
   },
   {
     "id": "test/814ac7cb67d1",
@@ -397,27 +449,32 @@
   {
     "id": "test/3655df8e160f",
     "file": "test/3655df8e160f.jpg",
-    "source": "39d0c56d1af0eb33a2eaf3480dec6c35.jpg"
+    "source": "39d0c56d1af0eb33a2eaf3480dec6c35.jpg",
+    "series": "pastel-animal"
   },
   {
     "id": "test/07eb5e02456b",
     "file": "test/07eb5e02456b.jpg",
-    "source": "39f6d0961753d6b4777363a49fb3b69c.jpg"
+    "source": "39f6d0961753d6b4777363a49fb3b69c.jpg",
+    "series": "retrofuture-object"
   },
   {
     "id": "test/1687a3a54224",
     "file": "test/1687a3a54224.jpg",
-    "source": "3a35a59943275efbb8c84ca455f9e349.jpg"
+    "source": "3a35a59943275efbb8c84ca455f9e349.jpg",
+    "series": "retro-phone"
   },
   {
-    "id": "test/da63a05b1574",
-    "file": "test/da63a05b1574.jpg",
-    "source": "4518e0ea2ea962f8714fbdc726e03753.jpg"
+    "id": "test/1b63429fc967",
+    "file": "test/1b63429fc967.webp",
+    "source": "u3151131617_A_grainy_minimalistic_poster_in_the_style_of_Rene_875b0ea6-739e-4257-ad7c-c921dac0b444_2.png",
+    "series": "retrofuture-object"
   },
   {
     "id": "test/b4a700aea1e8",
     "file": "test/b4a700aea1e8.jpg",
-    "source": "4831016146251b71a78f4ab5a6bf0a90.jpg"
+    "source": "4831016146251b71a78f4ab5a6bf0a90.jpg",
+    "series": "creature-portrait"
   },
   {
     "id": "test/1a75252f91e2",
@@ -432,7 +489,8 @@
   {
     "id": "test/c4fd7aefe015",
     "file": "test/c4fd7aefe015.jpg",
-    "source": "51b5089f39454a359a16576e9b8dd0c9.jpeg"
+    "source": "51b5089f39454a359a16576e9b8dd0c9.jpeg",
+    "series": "botanical-cube"
   },
   {
     "id": "test/846b1b9f9552",
@@ -452,16 +510,18 @@
   {
     "id": "test/6f8911743488",
     "file": "test/6f8911743488.jpg",
-    "source": "62aa6f50343aeac04ded9dea3d21e02a.jpg"
+    "source": "62aa6f50343aeac04ded9dea3d21e02a.jpg",
+    "series": "ghost-figure"
   },
   {
     "id": "test/86aa73e0033c",
-    "file": "test/86aa73e0033c.png",
-    "source": "6c213b44b5c47385766421db971cf06a.gif"
+    "file": "test/86aa73e0033c.webp",
+    "source": "6c213b44b5c47385766421db971cf06a.gif",
+    "series": "floating-light"
   },
   {
     "id": "test/5a606c569524",
-    "file": "test/5a606c569524.png",
+    "file": "test/5a606c569524.webp",
     "source": "7_3.png"
   },
   {
@@ -472,17 +532,20 @@
   {
     "id": "test/5fd5cd8ba0a5",
     "file": "test/5fd5cd8ba0a5.jpg",
-    "source": "73a6ec7897ec922c374727d14e3f2f4f.jpg"
+    "source": "73a6ec7897ec922c374727d14e3f2f4f.jpg",
+    "series": "smiling-mask"
   },
   {
     "id": "test/da65fa836134",
     "file": "test/da65fa836134.jpg",
-    "source": "7c7b09cb7811c71ea4887420df5439ef.jpg"
+    "source": "7c7b09cb7811c71ea4887420df5439ef.jpg",
+    "series": "ivory-figures"
   },
   {
     "id": "test/63d2d0fac1e3",
     "file": "test/63d2d0fac1e3.jpg",
-    "source": "7cc472552122d6f3c89fc5f0fff7aa0b.jpg"
+    "source": "7cc472552122d6f3c89fc5f0fff7aa0b.jpg",
+    "series": "pastel-animal"
   },
   {
     "id": "test/ef6cd4b296d4",
@@ -502,17 +565,19 @@
   {
     "id": "test/ed3fea79339a",
     "file": "test/ed3fea79339a.jpg",
-    "source": "90fbcac285c99fd16a9401dee95898ff.jpg"
+    "source": "90fbcac285c99fd16a9401dee95898ff.jpg",
+    "series": "masked-fashion"
   },
   {
     "id": "test/c8b812354628",
     "file": "test/c8b812354628.jpg",
-    "source": "9280f27017caf816ef84688a104864a5.jpg"
+    "source": "9280f27017caf816ef84688a104864a5.jpg",
+    "series": "retro-phone"
   },
   {
-    "id": "test/8898e2b7e32e",
-    "file": "test/8898e2b7e32e.jpg",
-    "source": "93e7292c155ac9c5de91fcabad3345d7.jpg"
+    "id": "test/20c70f2bbd04",
+    "file": "test/20c70f2bbd04.webp",
+    "source": "u3151131617_A_grainy_minimalistic_poster_in_the_style_of_Rene_e5988c31-db67-4d3d-a0e8-bc757da4fd1e_1.png"
   },
   {
     "id": "test/ebb21e7019f6",
@@ -532,7 +597,8 @@
   {
     "id": "test/db56855a3e6c",
     "file": "test/db56855a3e6c.jpg",
-    "source": "9e33ed7d769380c6493cef1408bb2bfc.jpg"
+    "source": "9e33ed7d769380c6493cef1408bb2bfc.jpg",
+    "series": "cat-detail"
   },
   {
     "id": "test/a59a4f9baf37",
@@ -547,7 +613,8 @@
   {
     "id": "test/73b09f7e2074",
     "file": "test/73b09f7e2074.jpg",
-    "source": "a4f887c961db2fea507e530271a8853f.jpg"
+    "source": "a4f887c961db2fea507e530271a8853f.jpg",
+    "series": "blue-transit"
   },
   {
     "id": "test/aed69ea2b201",
@@ -562,12 +629,14 @@
   {
     "id": "test/885f1ece403c",
     "file": "test/885f1ece403c.jpg",
-    "source": "ad726b0799710103e3a134b7d0469cf9.jpg"
+    "source": "ad726b0799710103e3a134b7d0469cf9.jpg",
+    "series": "smiling-mask"
   },
   {
-    "id": "test/95e24c2ed6b4",
-    "file": "test/95e24c2ed6b4.jpg",
-    "source": "adde64f33158a2abf7251377cec5d645.jpg"
+    "id": "test/7bfa67ac1435",
+    "file": "test/7bfa67ac1435.jpg",
+    "source": "356838943f8b47ff9ae75941aedea09c.jpeg",
+    "series": "sea-ruins"
   },
   {
     "id": "test/27dc72d1e239",
@@ -577,22 +646,26 @@
   {
     "id": "test/8a162c767bd9",
     "file": "test/8a162c767bd9.jpg",
-    "source": "b31c8d9cbac15112278e560dfb9e3b8b.jpg"
+    "source": "b31c8d9cbac15112278e560dfb9e3b8b.jpg",
+    "series": "coastal-street"
   },
   {
     "id": "test/c62eddaefb9a",
     "file": "test/c62eddaefb9a.jpg",
-    "source": "b6ce4e44d8093e1c9b68e6bd71b42f78.jpg"
+    "source": "b6ce4e44d8093e1c9b68e6bd71b42f78.jpg",
+    "series": "monitors"
   },
   {
     "id": "test/f7d16d7da3c8",
     "file": "test/f7d16d7da3c8.jpg",
-    "source": "b79cb26d2fae7a4530c3fa6bd9b972e0.jpg"
+    "source": "b79cb26d2fae7a4530c3fa6bd9b972e0.jpg",
+    "series": "retrofuture-object"
   },
   {
     "id": "test/b2bfe597d46e",
-    "file": "test/b2bfe597d46e.png",
-    "source": "b934df3961e1db619bf0c7f20eb8cc6b.gif"
+    "file": "test/b2bfe597d46e.webp",
+    "source": "b934df3961e1db619bf0c7f20eb8cc6b.gif",
+    "series": "retrofuture-object"
   },
   {
     "id": "test/78a3ee1e97fe",
@@ -602,7 +675,8 @@
   {
     "id": "test/4082bddb2aaf",
     "file": "test/4082bddb2aaf.jpg",
-    "source": "c044b0040b254107d98b883b309b24d0.jpg"
+    "source": "c044b0040b254107d98b883b309b24d0.jpg",
+    "series": "monitors"
   },
   {
     "id": "test/26f5221b2002",
@@ -612,12 +686,14 @@
   {
     "id": "test/91fa52e361c4",
     "file": "test/91fa52e361c4.jpg",
-    "source": "c3d803173b174a29e3ce8fd86c67ad3b.jpg"
+    "source": "c3d803173b174a29e3ce8fd86c67ad3b.jpg",
+    "series": "ghost-figure"
   },
   {
     "id": "test/6632c8c59738",
     "file": "test/6632c8c59738.jpg",
-    "source": "c6383636c0309c8a37bbb58716282b65.jpg"
+    "source": "c6383636c0309c8a37bbb58716282b65.jpg",
+    "series": "metal-structure"
   },
   {
     "id": "test/d9f35b47aaec",
@@ -627,7 +703,8 @@
   {
     "id": "test/384ca275f172",
     "file": "test/384ca275f172.jpg",
-    "source": "c6db3fcefff07ca7f89bb06a20ed19c3.jpg"
+    "source": "c6db3fcefff07ca7f89bb06a20ed19c3.jpg",
+    "series": "creature-portrait"
   },
   {
     "id": "test/1a66b0a19d33",
@@ -637,7 +714,8 @@
   {
     "id": "test/d30a578c973d",
     "file": "test/d30a578c973d.jpg",
-    "source": "c7d1da991b6c16ffbe758054b254f209.jpg"
+    "source": "c7d1da991b6c16ffbe758054b254f209.jpg",
+    "series": "ghost-figure"
   },
   {
     "id": "test/bf18a9064a99",
@@ -647,17 +725,19 @@
   {
     "id": "test/4f5a3ab5c5d4",
     "file": "test/4f5a3ab5c5d4.jpg",
-    "source": "cb1c6b0176a3dcb8a8c447a47c9d79ca.jpg"
+    "source": "cb1c6b0176a3dcb8a8c447a47c9d79ca.jpg",
+    "series": "masked-fashion"
   },
   {
-    "id": "test/cbf7b0adbd5c",
-    "file": "test/cbf7b0adbd5c.jpg",
-    "source": "cc2558d34ef43d83530161a7f87e58dc.jpg"
+    "id": "test/e9a3c7132793",
+    "file": "test/e9a3c7132793.webp",
+    "source": "u3151131617_A_grainy_surrealist_poster_in_the_style_of_Ren_Ma_583f1eb0-f17e-4a35-892f-f759c86b6871_3.png"
   },
   {
     "id": "test/0609086b4e77",
     "file": "test/0609086b4e77.jpg",
-    "source": "cdbc58fcc71fdcfca1b80f9a8bea143e.jpg"
+    "source": "cdbc58fcc71fdcfca1b80f9a8bea143e.jpg",
+    "series": "blue-transit"
   },
   {
     "id": "test/36116271e7d6",
@@ -667,7 +747,8 @@
   {
     "id": "test/0c72f0f68b61",
     "file": "test/0c72f0f68b61.jpg",
-    "source": "cf9aab13d6eeeb0b8651f6d6ee762c0d.jpg"
+    "source": "cf9aab13d6eeeb0b8651f6d6ee762c0d.jpg",
+    "series": "cat-detail"
   },
   {
     "id": "test/2dd68542f851",
@@ -675,9 +756,10 @@
     "source": "cfe8e1cff8e9ce0ab94bd0a9dd0c2043.jpg"
   },
   {
-    "id": "test/c8072fad8df6",
-    "file": "test/c8072fad8df6.jpg",
-    "source": "d0e1d1ef6d71ae5de7eb4298f9112e63.jpg"
+    "id": "test/983eff8f0501",
+    "file": "test/983eff8f0501.webp",
+    "source": "u3151131617_A_minimalistic_poster._Wide-angle_view._Crazy_Chi_39898fa6-27ca-4b7f-8060-874cc59a6888_2.png",
+    "series": "masked-fashion"
   },
   {
     "id": "test/b9942437a264",
@@ -690,29 +772,34 @@
     "source": "d3b0e2f0bd8249773accd359d32bcb82.jpg"
   },
   {
-    "id": "test/4d13d5d09b76",
-    "file": "test/4d13d5d09b76.jpg",
-    "source": "d65b75d591ff4e9ca2643327e5227365.jpeg"
+    "id": "test/097f276abeec",
+    "file": "test/097f276abeec.webp",
+    "source": "u3151131617_Cat_mascot_pure_black_background_--chaos_5_--ar_34__40c17de7-bbcf-413c-9177-2303d57daf7e.png",
+    "series": "cat-mascot"
   },
   {
     "id": "test/69bfe8fad52f",
     "file": "test/69bfe8fad52f.jpg",
-    "source": "d6f3cca5996f0920cfa96329ad3117b2.jpg"
+    "source": "d6f3cca5996f0920cfa96329ad3117b2.jpg",
+    "series": "coastal-street"
   },
   {
     "id": "test/9b6a646d956e",
     "file": "test/9b6a646d956e.jpg",
-    "source": "d7a617ee0dd72707db47a91abe10e1ba.jpg"
+    "source": "d7a617ee0dd72707db47a91abe10e1ba.jpg",
+    "series": "pastel-animal"
   },
   {
     "id": "test/f927c346731b",
     "file": "test/f927c346731b.jpg",
-    "source": "d8ce09d0ef2942f0a5272fc2536f3a6d.jpeg"
+    "source": "d8ce09d0ef2942f0a5272fc2536f3a6d.jpeg",
+    "series": "botanical-cube"
   },
   {
     "id": "test/78efd4c1c38e",
     "file": "test/78efd4c1c38e.jpg",
-    "source": "da8757aaf8106984f0fc8dd542330c50.jpg"
+    "source": "da8757aaf8106984f0fc8dd542330c50.jpg",
+    "series": "monitors"
   },
   {
     "id": "test/f9dfb5cb280d",
@@ -722,12 +809,14 @@
   {
     "id": "test/acb468af6ab7",
     "file": "test/acb468af6ab7.jpg",
-    "source": "dc4bbb6a1548662495e60b960f4c9ebc.jpg"
+    "source": "dc4bbb6a1548662495e60b960f4c9ebc.jpg",
+    "series": "cat-detail"
   },
   {
-    "id": "test/5cc334c9c187",
-    "file": "test/5cc334c9c187.png",
-    "source": "doll.png"
+    "id": "test/724d9e1667ea",
+    "file": "test/724d9e1667ea.webp",
+    "source": "cat_box_02.png",
+    "series": "cat-mascot"
   },
   {
     "id": "test/ac5409d1daa4",
@@ -742,17 +831,19 @@
   {
     "id": "test/d5e0ac1b24d3",
     "file": "test/d5e0ac1b24d3.jpg",
-    "source": "e59f8c140f4b43b542a5c1751881a28b.jpg"
+    "source": "e59f8c140f4b43b542a5c1751881a28b.jpg",
+    "series": "metal-structure"
   },
   {
     "id": "test/b69d5be6e6a1",
-    "file": "test/b69d5be6e6a1.png",
+    "file": "test/b69d5be6e6a1.webp",
     "source": "e62c28ec08ba965e3b3bd4b8b49906f0.gif"
   },
   {
     "id": "test/34142628d435",
     "file": "test/34142628d435.jpg",
-    "source": "eff99927c891d3bfc651c7f1b0975dfc.jpg"
+    "source": "eff99927c891d3bfc651c7f1b0975dfc.jpg",
+    "series": "lips"
   },
   {
     "id": "test/0bc7f9c03594",
@@ -767,7 +858,8 @@
   {
     "id": "test/607d410e5c7a",
     "file": "test/607d410e5c7a.jpg",
-    "source": "f554835d28fde8248acad19f220b6ddb.jpg"
+    "source": "f554835d28fde8248acad19f220b6ddb.jpg",
+    "series": "botanical-cube"
   },
   {
     "id": "test/2439ce14161e",
@@ -775,28 +867,86 @@
     "source": "fbc0852975b180c45edc47d3f5a53854.jpg"
   },
   {
-    "id": "test/030e3471ea9e",
-    "file": "test/030e3471ea9e.jpg",
-    "source": "ff5421dfc61454a4d148a545bd997ab2.jpg"
+    "id": "test/4d060087ee52",
+    "file": "test/4d060087ee52.webp",
+    "source": "u3151131617_Short_of_VHS_glitch_movie_style_of_Alberto_Mielgo_._2b414ca5-c6d8-4f6b-b8ef-f2db68642d93.png"
   },
   {
     "id": "test/e377263a9b24",
-    "file": "test/e377263a9b24.png",
-    "source": "owl.png"
+    "file": "test/e377263a9b24.webp",
+    "source": "owl.png",
+    "series": "floating-light"
   },
   {
-    "id": "test/eda43a43ccac",
-    "file": "test/eda43a43ccac.jpg",
-    "source": "photo_2025-04-29_12-58-20 (4).jpg"
+    "id": "test/6bcb5cf0cf61",
+    "file": "test/6bcb5cf0cf61.webp",
+    "source": "u3151131617_Surrealism_in_the_style_of_Ren_Magritte._Wide-angle_17dcb214-30c2-4b41-8e90-8e03ec1d92da.png"
   },
   {
-    "id": "test/2d562e014cf0",
-    "file": "test/2d562e014cf0.jpg",
-    "source": "photo_2025-07-24_04-37-36 (2).jpg"
+    "id": "test/21857a87b10e",
+    "file": "test/21857a87b10e.jpg",
+    "source": "d459637293fcfb007183f276392e6210.jpg"
   },
   {
-    "id": "test/2f6ef7a0b463",
-    "file": "test/2f6ef7a0b463.jpg",
-    "source": "photo_2026-02-24_13-47-46.jpg"
+    "id": "test/712ba73095d7",
+    "file": "test/712ba73095d7.webp",
+    "source": "u6536648866_UFO_spaceship_neon_glow_projecting_a_beam_of_light__04f636cd-5008-4fde-a585-612988553dd9.png",
+    "series": "floating-light"
+  },
+  {
+    "id": "test/be3fc3c9bd88",
+    "file": "test/be3fc3c9bd88.webp",
+    "source": "img (34).webp",
+    "series": "cat-mascot"
+  },
+  {
+    "id": "test/eb6c06c0d397",
+    "file": "test/eb6c06c0d397.webp",
+    "source": "img (46).webp",
+    "series": "pastel-animal"
+  },
+  {
+    "id": "test/e413809ee94d",
+    "file": "test/e413809ee94d.webp",
+    "source": "m_18.png"
+  },
+  {
+    "id": "test/903ff2516dfe",
+    "file": "test/903ff2516dfe.webp",
+    "source": "m_20.png"
+  },
+  {
+    "id": "test/00824810d9d8",
+    "file": "test/00824810d9d8.webp",
+    "source": "sdf.png"
+  },
+  {
+    "id": "test/48db31a46834",
+    "file": "test/48db31a46834.webp",
+    "source": "tower.png",
+    "series": "pale-architecture"
+  },
+  {
+    "id": "test/dfa8a7320915",
+    "file": "test/dfa8a7320915.webp",
+    "source": "u3151131617_A_grainy_flat_collage_poster_in_the_style_of_Ren__993eafb4-43d7-45e6-8386-8245380c0602_2.png"
+  },
+  {
+    "id": "test/11fc1cad8d33",
+    "file": "test/11fc1cad8d33.webp",
+    "source": "u3151131617_A_grainy_flat_collage_poster_in_the_style_of_Ren_Ma_1bc7ab9a-bab6-452a-b66b-32e8662a953b.png",
+    "series": "monitors"
+  },
+  {
+    "id": "test/61a9268e0151",
+    "file": "test/61a9268e0151.webp",
+    "source": "u3151131617_A_grainy_flat_collage_poster_in_the_style_of_Ren_Ma_72119fa2-55b9-48f5-aec0-1fd208ccf19f.png",
+    "series": "monitors"
+  },
+  {
+    "id": "test/31e5ab07789e",
+    "file": "test/31e5ab07789e.webp",
+    "source": "video_preview_0000.png",
+    "series": "floating-light"
   }
 ]

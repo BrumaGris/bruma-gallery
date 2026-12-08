@@ -109,6 +109,7 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
   let eye, direction = 0, requested, returnFrom, lastText;
   let enabled = false, pendingMeasure = true, departed = false;
   let uploadedTime, frameCallback, currentRenderer;
+  let needsVideoFrame = true;
 
   function requestPlayback() {
     if (!source.paused) return;
@@ -122,6 +123,7 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
   function stopFrameWatch() {
     if (frameCallback !== undefined) source.cancelVideoFrameCallback(frameCallback);
     frameCallback = undefined;
+    needsVideoFrame = true;
   }
   function updateSeed(renderer, cell, bounds) {
     const visible = cell && !host.inert && !document.hidden && !window.frameElement?.hidden &&
@@ -131,12 +133,14 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
       stopFrameWatch();
       return;
     }
-    if (uploadedTime !== source.currentTime) {
+    if (uploadedTime === undefined || (source.requestVideoFrameCallback ? needsVideoFrame : uploadedTime !== source.currentTime)) {
+      needsVideoFrame = false;
       renderer.uploadSeed(source);
       uploadedTime = source.currentTime;
     }
     if (source.requestVideoFrameCallback) {
       if (frameCallback === undefined) frameCallback = source.requestVideoFrameCallback(() => {
+        needsVideoFrame = true;
         frameCallback = undefined;
         schedule();
       });

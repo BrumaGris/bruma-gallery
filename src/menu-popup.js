@@ -4,7 +4,7 @@ import { pauseMedia, prepareMedia } from './media-loader.js';
 
 const SCRAMBLE_DURATION = 450;
 const ERA_LABEL_START_FRACTION = 0.3;
-const NEXT_ERA_START_FRACTION = 0.25;
+const NEXT_ERA_START_FRACTION = 0.18;
 const SOCIAL_START_FRACTION = 0.3;
 
 export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {

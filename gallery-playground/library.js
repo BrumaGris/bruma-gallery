@@ -1,8 +1,8 @@
 import { makeTexture, textureLayers } from './renderer.js';
 import testStills from './test-stills.json';
 
-export const collection = testStills.map(({ id, file }) => ({
-  id, url: import.meta.env.BASE_URL + 'stills/' + file, artist: '', artistUrl: '', title: '',
+export const collection = testStills.map(({ id, file, series }) => ({
+  id, series, url: import.meta.env.BASE_URL + 'stills/' + file, artist: '', artistUrl: '', title: '',
 }));
 
 export function artistUrl(value) {
@@ -91,7 +91,7 @@ export function createLibrary(onChange) {
   replace([]);
   const sheet = new Image();
   sheet.fetchPriority = 'high';
-  sheet.src = import.meta.env.BASE_URL + 'stills/field-preview.jpg';
+  sheet.src = import.meta.env.BASE_URL + 'stills/field-preview.jpg?v=be5daec00a82';
   sheet.decode().then(() => {
     renderer?.setPreview(sheet);
     preview = sheet;

@@ -111,7 +111,31 @@ export function createMesh(columns = 48, rows = 32) {
     return Math.min(1, 0.94 / Math.sqrt(maxSquaredSlope));
   }
 
+  // Sampling positions move every frame; the lens profile changes only with its controls.
+  const profile = new Float64Array(points.length);
+  const opticalSettings = ['model', 'horizontal', 'vertical', 'depth', 'radius', 'perspective', 'phase'];
+  let previousProfile;
+  function prepareProfile(settings) {
+    if (previousProfile && opticalSettings.every(key => previousProfile[key] === settings[key])) return;
+    previousProfile = { ...settings, strength: 1 };
+    for (let i = 0; i < points.length; i += 4) {
+      const x = points[i];
+      const y = points[i + 1];
+      const [dx, dy] = project(x, y, previousProfile, 1, 0);
+      const r = Math.hypot(x, y) / settings.radius;
+      const falloff = Math.exp(-r * r * 0.8);
+      profile[i] = dx - x;
+      profile[i + 1] = dy - y;
+      profile[i + 2] = 0.24 * falloff + 0.1 * y * y;
+      profile[i + 3] = y * falloff * 0.22;
+    }
+  }
+
   function update(width, height, shape, settings, progress, motion, offset, panX = 0, panY = 0) {
+    prepareProfile(settings);
+    const amount = settings.strength * progress;
+    const drag = settings.model === 'flat' ? 0 : motion;
+    const bend = Math.abs(drag);
     const halfWidth = width / settings.size / 2;
     const halfHeight = height / settings.size / 2;
     let minX = Infinity;
@@ -121,9 +145,8 @@ export function createMesh(columns = 48, rows = 32) {
     for (let i = 0; i < points.length; i += 4) {
       const u = points[i];
       const v = points[i + 1];
-      const [x, y] = project(u, v, settings, progress, motion);
-      points[i + 2] = x;
-      points[i + 3] = y;
+      points[i + 2] = u + profile[i] * amount + drag * profile[i + 2];
+      points[i + 3] = v + profile[i + 1] * amount + bend * profile[i + 3];
     }
     const weight = settings.model !== 'flat' && (progress || motion) ? safeWeight() : 1;
     for (let i = 0; i < points.length; i += 4) {
@@ -217,6 +240,15 @@ export function makeLayout(columns, rows, images, seed) {
   const radius = 4;
   const counts = new Uint16Array(images.length);
   const distances = new Uint8Array(images.length);
+  // Separate related photographs even when they are different files.
+  const series = new Map();
+  const groupOf = images.map(({ series: name }) => {
+    if (!name) return -1;
+    if (!series.has(name)) series.set(name, series.size);
+    return series.get(name);
+  });
+  const seriesRadius = 2;
+  const seriesDistances = new Uint8Array(series.size);
   const choices = [];
   let state = seed | 0;
   function random() {
@@ -226,24 +258,32 @@ export function makeLayout(columns, rows, images, seed) {
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < columns; x++) {
       distances.fill(radius + 1);
+      seriesDistances.fill(seriesRadius + 1);
       for (let row = Math.max(0, y - radius); row <= y; row++) {
         const last = row === y ? x - 1 : Math.min(columns - 1, x + radius);
         for (let column = Math.max(0, x - radius); column <= last; column++) {
           const index = cells[row * columns + column];
           const distance = Math.max(y - row, Math.abs(x - column));
           distances[index] = Math.min(distances[index], distance);
+          const group = groupOf[index];
+          if (group >= 0 && distance < seriesDistances[group]) seriesDistances[group] = distance;
         }
       }
 
       // Prefer a new image outside the local neighbourhood, then randomize equally used choices.
       choices.length = 0;
       let furthest = 0;
+      let bestSeriesDistance = 0;
       let leastUsed = Infinity;
       for (let index = 0; index < images.length; index++) {
         const distance = distances[index];
         const used = counts[index];
-        if (distance < furthest || (distance === furthest && used > leastUsed)) continue;
-        if (distance !== furthest || used !== leastUsed) choices.length = 0;
+        const group = groupOf[index];
+        const gap = group < 0 ? seriesRadius + 1 : seriesDistances[group];
+        if (distance < furthest) continue;
+        if (distance === furthest && (gap < bestSeriesDistance || (gap === bestSeriesDistance && used > leastUsed))) continue;
+        if (distance !== furthest || gap !== bestSeriesDistance || used !== leastUsed) choices.length = 0;
+        bestSeriesDistance = gap;
         furthest = distance;
         leastUsed = used;
         choices.push(index);
