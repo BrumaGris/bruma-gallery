@@ -2,7 +2,7 @@ import { createEraTextTrack } from './era-transition.js';
 import { exhibitMotion } from './exhibit-motion-config.js';
 import { phaseAt } from './scene-motion-config.js';
 import { clearExhibitMedia, measureExhibitEntry, renderExhibitMedia } from './exhibit-media-motion.js';
-import { mediaFailed, mediaPresentable, pauseMedia, prepareMedia } from './media-loader.js';
+import { hasPlaybackHeadroom, mediaFailed, mediaPresentable, pauseMedia, prepareMedia } from './media-loader.js';
 
 export function createExhibitStack(era, { isInView, onSettled } = {}) {
   const root = document.documentElement;
@@ -25,7 +25,7 @@ export function createExhibitStack(era, { isInView, onSettled } = {}) {
   function prepare(index, play = false) {
     const slide = slides[index];
     if (!slide) return;
-    prepareMedia(slide.video, { play });
+    prepareMedia(slide.video, { play, warmFrame: !play && index === current + 1 && hasPlaybackHeadroom(slides[current].video) });
   }
 
   slides.forEach(({ video }, index) => {

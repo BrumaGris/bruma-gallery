@@ -1,7 +1,7 @@
 import { createCubeStage, createPrecisionWidthSync } from './cube-stage.js';
 import { cubeTransitions as cube } from './cube-config.js';
 import { createInterludes } from './interludes.js';
-import { mediaFailed, mediaPresentable, pauseMedia, prepareMedia, waitForMediaPresentation } from './media-loader.js';
+import { hasPlaybackHeadroom, mediaFailed, mediaPresentable, pauseMedia, prepareMedia, waitForMediaPresentation } from './media-loader.js';
 
 // A rift is two edges sharing the same visible exhibit on either side.
 const route = [
@@ -41,7 +41,9 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     galleryFrame.hidden = true;
     galleryFrame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:5';
     galleryFrame.src = import.meta.env.BASE_URL + 'gallery-playground/?preset=review&mode=entrance&exhibition=1';
-    galleryFrame.addEventListener('load', () => { if (enterPending) enterGallery(); });
+    galleryFrame.addEventListener('bruma-gallery-initialized', (event) => {
+      if (event.currentTarget === galleryFrame && enterPending) enterGallery();
+    });
     galleryFrame.addEventListener('bruma-gallery-ready', (event) => {
       root.toggleAttribute('data-gallery-ready', !galleryFrame.hidden && event.detail);
     });
@@ -86,7 +88,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
       promptStack.prepareCurrent({ play });
       return;
     }
-    prepareMedia(media, { play });
+    prepareMedia(media, { play, warmFrame: !play && hasPlaybackHeadroom(video(route[position].exhibit)) });
   }
 
   function prepareNext() {

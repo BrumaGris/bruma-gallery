@@ -216,7 +216,7 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
     schedule();
   }
 
-  function step(dt, renderer, ready, seed) {
+  function step(dt, renderer, tilesReady, seed, fontsReady = true) {
     eye = undefined;
     if (!enabled) return;
     if (renderer.flat) {
@@ -237,7 +237,14 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
     const current = settings.entranceProgress;
     let next = requested ?? current;
     if (direction) next = reduced.matches ? Number(direction > 0) : clamp(current + direction * dt * 1000 / stages.total, 0, 1);
-    if (next > current && (source.readyState < 2 || !ready)) next = current;
+    if (next > current) {
+      if (source.readyState < 2 || !fontsReady || (reduced.matches && !tilesReady)) next = current;
+      else if (!tilesReady) {
+        // PRODUCT can already move while the first gallery tiles are decoding.
+        const firstTile = stages.propagationStart / stages.total;
+        next = Math.max(current, Math.min(next, firstTile));
+      }
+    }
     if (requested === next) requested = undefined;
     if (next !== current) {
       settings.entranceProgress = next;

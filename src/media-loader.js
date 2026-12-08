@@ -6,12 +6,21 @@ let queued;
 
 const hasFrame = (video) => video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
 
+// Only promote a speculative video when the current player has runway.
+export function hasPlaybackHeadroom(video) {
+  const end = Math.min(video.duration, video.currentTime + 2);
+  for (let i = 0; i < video.buffered.length; i++) {
+    if (video.buffered.start(i) <= video.currentTime && video.buffered.end(i) >= end) return true;
+  }
+  return false;
+}
+
 function drain() {
   if (warming || !queued || foreground.size) return;
-  const { video, src } = queued;
+  const { video, src, warmFrame } = queued;
   queued = undefined;
   warming = video;
-  start(video, { src, play: false, immediate: false });
+  start(video, { src, play: false, immediate: false, warmFrame });
 }
 
 function release(video) {
@@ -73,7 +82,7 @@ function observe(video) {
   video.addEventListener('loadedmetadata', () => {
     if (state.resumeTime > 0) video.currentTime = Math.min(state.resumeTime, video.duration);
     state.resumeTime = 0;
-    if (warming === video) {
+    if (warming === video && !state.warmFrame) {
       clearTimeout(state.timer);
       release(video);
     }
@@ -93,7 +102,7 @@ function observe(video) {
   return state;
 }
 
-function start(video, { src, play, immediate }) {
+function start(video, { src, play, immediate, warmFrame = false }) {
   const state = records.get(video) ?? observe(video);
   if (state.suspended) {
     if (src && src !== state.detachedSource) state.resumeTime = 0;
@@ -106,28 +115,31 @@ function start(video, { src, play, immediate }) {
   poster(video, state);
 
   state.play = play;
+  state.warmFrame = warmFrame;
   if (!immediate && template) video.autoplay = false;
   if (replace || template || state.failed) {
     state.failed = false;
     state.retries = 0;
   }
-  if (immediate) video.preload = 'auto';
+  if (immediate || warmFrame) video.preload = 'auto';
   else if (video.preload !== 'auto') video.preload = 'metadata';
   if (replace) video.src = src;
   if (template) template.replaceWith(template.content);
   if (!replace && reload) video.load();
 
   if (play && video.paused) video.play().catch(() => {});
-  if (hasFrame(video) || (!immediate && video.readyState >= HTMLMediaElement.HAVE_METADATA)) release(video);
+  if (hasFrame(video) || (!immediate && !warmFrame && video.readyState >= HTMLMediaElement.HAVE_METADATA)) release(video);
   else state.watchdog();
 }
 
-export function prepareMedia(video, { src, play = false, immediate = play } = {}) {
+export function prepareMedia(video, { src, play = false, immediate = play, warmFrame = false } = {}) {
   const state = records.get(video);
   const same = !src || video.getAttribute('src') === src;
   if (!immediate) {
-    if (same && (foreground.has(video) || warming === video || video.readyState >= HTMLMediaElement.HAVE_METADATA)) return;
-    queued = { video, src };
+    const ready = warmFrame ? hasFrame(video) : video.readyState >= HTMLMediaElement.HAVE_METADATA;
+    if (same && (foreground.has(video) || ready || (warming === video && (!warmFrame || state?.warmFrame)))) return;
+    if (warming === video) warming = undefined;
+    queued = { video, src, warmFrame };
     drain();
     return;
   }

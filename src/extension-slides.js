@@ -28,8 +28,9 @@ export function createExtensionSlide(model, item, index) {
   video.setAttribute('aria-label', title);
   const source = video.querySelector('template')?.content.querySelector('source');
   const file = 'Era_' + era.number + '_Slide_0' + number;
-  video.dataset.poster = file + '.webp';
-  if (source) source.src = import.meta.env.BASE_URL + 'videos/' + file + '.mp4';
+  const version = file === 'Era_03_Slide_03' ? '?v=35d0a929b4' : '';
+  video.dataset.poster = file + '.webp' + version;
+  if (source) source.src = import.meta.env.BASE_URL + 'videos/' + file + '.mp4' + version;
 
   for (const other of exhibits.filter((entry) => entry.era === era && entry !== item)) {
     const sizer = caption.cloneNode(true);

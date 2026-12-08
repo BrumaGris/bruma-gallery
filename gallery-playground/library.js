@@ -42,6 +42,7 @@ export function createLibrary(onChange) {
   const failed = new Set();
   const pixels = new Map();
   let queue = [];
+  let preparedLayout, preparedArea;
   let loading = 0;
   let renderer;
   const slots = new Map();
@@ -83,6 +84,7 @@ export function createLibrary(onChange) {
       failed.delete(work.id);
     }
     queue = [];
+    preparedLayout = undefined;
   }
   replace([]);
 
@@ -93,6 +95,11 @@ export function createLibrary(onChange) {
       if (renderer) for (const [id, image] of pixels) renderer.upload(slots.get(id), image);
     },
     prepare(layout, area) {
+      if (layout === preparedLayout && area.firstColumn === preparedArea.firstColumn &&
+          area.lastColumn === preparedArea.lastColumn && area.firstRow === preparedArea.firstRow &&
+          area.lastRow === preparedArea.lastRow) return;
+      preparedLayout = layout;
+      preparedArea = { ...area };
       const visible = new Set();
       const nearby = new Set();
       for (let y = area.firstRow; y <= area.lastRow; y++) {

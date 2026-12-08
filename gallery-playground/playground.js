@@ -405,7 +405,7 @@ function render(now) {
     }
     const tilesReady = !warmArea || library.available(layout, warmArea);
     const fontsReady = !exhibitionFrame || document.fonts.status === 'loaded';
-    state = entrance.step(dt, renderer, tilesReady && fontsReady, seed);
+    state = entrance.step(dt, renderer, tilesReady, seed, fontsReady);
   }
   const amount = (state?.lens ?? easings[settings.easing](settings.progress)) * (leaving?.lens ?? 1);
   const panMoving = updateCursorPan(dt, !leaving && (!entrance.active || entrance.ready) && !press);
@@ -799,6 +799,7 @@ if (exhibitionFrame) {
     gallery.focus({ preventScroll: true });
     startEntrance(1);
   };
+  exhibitionFrame.dispatchEvent(new Event('bruma-gallery-initialized'));
 }
 // The standalone local playground and the exhibition run on separate ports.
 if (!exhibitionFrame && ['5198', '5199'].includes(location.port)) {

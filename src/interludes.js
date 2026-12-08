@@ -20,7 +20,7 @@ export function createInterludes(overlay) {
     const file = exhibitionVideos[index];
     const src = import.meta.env.BASE_URL + 'videos/' + file;
     video.dataset.poster = file.replace('.mp4', '.webp');
-    prepareMedia(video, { src, play });
+    prepareMedia(video, { src, play, warmFrame: !play });
   }
 
   function render() {
