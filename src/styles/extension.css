@@ -12,8 +12,38 @@
 #gallery-rift video[data-fullscreen] { opacity: 1; }
 
 :root[data-rift-visible] { overflow: hidden; overscroll-behavior: none; }
-:root[data-rift-visible]:not([data-menu-open]) .hero__header { visibility: hidden; }
+:root:is([data-rift-visible], [data-gallery-ready]) .hero__content {
+  z-index: 6;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+:root:is([data-rift-visible]:not([data-rift-transition]), [data-gallery-ready]):not([data-menu-open], [data-header-departing]) .hero .hero__header {
+  transform: translateY(0);
+}
+:root:is([data-rift-visible], [data-gallery-ready]) .hero .hero__header {
+  filter: invert(1);
+}
+:root:is([data-rift-visible], [data-gallery-ready]) .hero .hero__header > * {
+  pointer-events: auto;
+}
 
+
+/* Keep the band stationary; only its contents travel beyond the clip. */
+:root[data-header-departing] :is(.hero, .menu-popup) .hero__header,
+:root[data-rift-transition]:not([data-menu-open]) .hero .hero__header {
+  transform: translateY(-100%);
+}
+:root[data-header-departing][data-menu-open] .menu-popup .hero__header {
+  transform: translateY(-100%);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-header-departing][data-menu-open] .menu-popup .hero__header { transition: none; }
+}
+
+/* A warm frame needs the real viewport to select and decode the entrance tiles. */
+.exhibition-gallery[hidden] { display: block; visibility: hidden; }
+.exhibition-gallery[data-preparing] { opacity: 0; }
 
 #gallery-extension {
   position: fixed;

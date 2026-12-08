@@ -8,5 +8,5 @@ export const cubeTransitions = {
   controlExhibits: { ...exhibit, axis: 'y', direction: 1 },
   controlToPrecision: { ...era, axis: 'x', direction: 1, perspective: 1.15 },
   precisionExhibits: { ...exhibit, axis: 'x', direction: 1 },
-  precisionToProduct: { ...era, axis: 'y', direction: -1 },
+  precisionToProduct: { ...era, axis: 'y', direction: 1 },
 };

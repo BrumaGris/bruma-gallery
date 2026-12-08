@@ -52,7 +52,7 @@ html[data-menu-open], html[data-menu-open] body {
   pointer-events: none;
 }
 
-.menu-popup__identity .hero__header {
+.menu-popup__identity .hero__header-mask {
   position: absolute;
 }
 

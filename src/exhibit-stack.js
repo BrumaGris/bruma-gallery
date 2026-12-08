@@ -152,6 +152,12 @@ export function createExhibitStack(era, { isInView, onSettled } = {}) {
   window.visualViewport?.addEventListener('resize', resize);
 
   return {
+    get firstVideo() { return slides[0].video; },
+    showFirst({ play = true } = {}) {
+      if (transition) cancelAnimationFrame(transition.frame);
+      transition = { frame: undefined };
+      settle(0, play);
+    },
     showLast({ play = true } = {}) {
       if (transition) cancelAnimationFrame(transition.frame);
       transition = { frame: undefined };

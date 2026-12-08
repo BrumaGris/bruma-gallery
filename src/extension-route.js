@@ -37,11 +37,16 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     if (galleryFrame) return;
     galleryFrame = document.createElement('iframe');
     galleryFrame.title = 'Gallery and Footer';
+    galleryFrame.className = 'exhibition-gallery';
     galleryFrame.hidden = true;
     galleryFrame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:5';
     galleryFrame.src = import.meta.env.BASE_URL + 'gallery-playground/?preset=review&mode=entrance&exhibition=1';
     galleryFrame.addEventListener('load', () => { if (enterPending) enterGallery(); });
+    galleryFrame.addEventListener('bruma-gallery-ready', (event) => {
+      root.toggleAttribute('data-gallery-ready', !galleryFrame.hidden && event.detail);
+    });
     galleryFrame.addEventListener('bruma-product-return', () => {
+      root.removeAttribute('data-gallery-ready');
       galleryFrame.hidden = true;
       stage.inert = false;
       stage.tabIndex = -1;
@@ -56,9 +61,18 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     const start = galleryFrame?.contentWindow.startExhibitionGallery;
     enterPending = !start;
     if (!start) return;
+    galleryFrame.dataset.preparing = '';
     galleryFrame.hidden = false;
     stage.inert = true;
     start();
+  }
+
+  function closeGallery() {
+    galleryFrame?.remove();
+    galleryFrame = undefined;
+    enterPending = false;
+    stage.inert = false;
+    root.removeAttribute('data-gallery-ready');
   }
 
   function video(index) {
@@ -81,13 +95,13 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     else if (position < edges.length) prepare(route[position + 1].exhibit);
   }
 
-  function settle(next) {
+  function settle(next, play = true) {
     const scrollOffset = next === position ? rotation?.scrollOffset ?? 0 : 0;
     const previous = route[position].exhibit;
     rotation = undefined;
     position = next;
     enterPending = false;
-    if (next === route.length - 2) warmGallery();
+    if (next >= route.length - 2) warmGallery();
     const { exhibit } = route[position];
     precision.style.removeProperty('inline-size');
     renderer.settle(exhibit);
@@ -101,8 +115,10 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     renderer.videos.slice(1).forEach((item, index) => {
       if (index + 1 !== exhibit) pauseMedia(item);
     });
-    prepare(exhibit, true);
-    prepareNext();
+    if (play) {
+      prepare(exhibit, true);
+      prepareNext();
+    }
   }
 
   function tick(now) {
@@ -208,10 +224,34 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
   return {
     ownsDirection(direction) { syncRift(); return ownsDirection(direction); },
     navigate(direction) { syncRift(); return navigate(direction); },
+    get galleryVisible() { return Boolean(galleryFrame && !galleryFrame.hidden); },
     get active() { return Boolean(rotation) || rifts.active !== undefined; },
     openDream: () => rifts.navigate(0, 1),
     warmDream: () => rifts.prepare(0),
     warmPrompt: () => prepare(1),
+    async jumpToEra(name, signal) {
+      const late = { control: 1, precision: 6, product: 9 };
+      if (Object.hasOwn(late, name)) return this.jumpWhenReady(late[name], signal);
+      if (!['dream', 'prompt', 'opening'].includes(name) || rotation) return false;
+      const toPrompt = name === 'prompt';
+      const opening = name === 'opening';
+      if (!opening) {
+        const media = (toPrompt ? promptStack : dreamStack).firstVideo;
+        prepareMedia(media, { immediate: true });
+        if (!await waitForMediaPresentation(media, signal) || signal.aborted) return false;
+      }
+      closeGallery();
+      settle(0, false);
+      rifts.reset(0, toPrompt ? 2 : 0);
+      rifts.reset(1, 0);
+      root.toggleAttribute('data-era-arrived', !opening && !preference.matches);
+      root.toggleAttribute('data-prompt-arrived', toPrompt);
+      promptStack.showFirst({ play: toPrompt });
+      if (toPrompt) dreamStack.showLast({ play: false });
+      else dreamStack.showFirst({ play: !opening });
+      window.scrollTo({ top: opening ? 0 : (toPrompt ? prompt : dream).offsetTop, behavior: 'instant' });
+      return true;
+    },
     async jumpWhenReady(next, signal) {
       if (rotation || !route[next]) return false;
       const { exhibit } = route[next];
@@ -228,6 +268,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     },
     jump(next) {
       if (rotation) return false;
+      closeGallery();
       // A backward visit from PROMPT lands on the final DREAM exhibit.
       dreamStack.showLast({ play: false });
       rifts.reset(0, 2);

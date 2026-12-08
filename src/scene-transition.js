@@ -185,7 +185,7 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, pr
   }
   watchSceneGestures(
     (next) => transitionFor(next).navigate(next),
-    (next) => transitionFor(next).ownsDirection(next),
+    (next) => !extension.galleryVisible && transitionFor(next).ownsDirection(next),
   );
 
   window.addEventListener('scroll', () => {
@@ -220,4 +220,8 @@ export function enableSceneTransition(hero, exhibition, setScrollPrompt, era, pr
   preference.addEventListener('change', () => {
     if (preference.matches && direction && !root.hasAttribute('data-menu-open')) settle(direction > 0);
   });
+  return () => {
+    settle(false);
+    hero.removeAttribute('data-header-hidden');
+  };
 }

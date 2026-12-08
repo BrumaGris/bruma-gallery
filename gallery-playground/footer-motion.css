@@ -1,6 +1,7 @@
 /* Codrops Stack Motion Hover Effects informed the layered offsets.
    https://tympanus.net/Development/StackMotionHoverEffects/ */
 .gallery-footer__card {
+  display: block;
   position: relative;
   isolation: isolate;
 }

@@ -75,10 +75,33 @@ function enableExhibition(setScrollPrompt, playMenuLabel) {
   productVideo.autoplay = false;
   extension = createExtensionRoute(stage, document.querySelector('#gallery-rift'), prompt, exhibits, promptExhibits, product);
   const interEra = createInterEraTransition(era, prompt, exhibits, promptExhibits);
-  enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, { exhibits, interEra, promptExhibits, extension });
-  enableMenuPopup(hero.querySelector('.hero__menu'), document.querySelector('#menu-popup'), playMenuLabel,
-    (position, signal) => !interEra.active && !exhibits.active && !promptExhibits.active &&
-      extension.jumpWhenReady(position, signal));
+  const showOpening = enableSceneTransition(hero, exhibition, setScrollPrompt, era, prepareExhibit, { exhibits, interEra, promptExhibits, extension });
+  async function navigateToEra(name, signal) {
+    if (interEra.active || exhibits.active || promptExhibits.active) return false;
+    const depart = name !== 'opening' &&
+      (root.hasAttribute('data-menu-open') || root.hasAttribute('data-gallery-ready'));
+    if (depart) {
+      root.dataset.headerDeparting = '';
+      const header = document.querySelector('.hero__header');
+      // Flush the new transform before waiting for its actual transition, including reduced motion.
+      getComputedStyle(header).transform;
+      await Promise.allSettled(header.getAnimations().map(animation => animation.finished));
+      if (signal.aborted) return false;
+    }
+    const arrived = await extension.jumpToEra(name, signal);
+    if (depart && (!arrived || !root.hasAttribute('data-menu-open'))) delete root.dataset.headerDeparting;
+    if (arrived && name === 'opening') showOpening();
+    return arrived;
+  }
+  enableMenuPopup(hero.querySelector('.hero__menu'), document.querySelector('#menu-popup'), playMenuLabel, navigateToEra);
+  let footerRequest;
+  document.addEventListener('bruma-era-link', (event) => {
+    footerRequest?.abort();
+    footerRequest = new AbortController();
+    navigateToEra(event.detail, footerRequest.signal);
+  });
+  const linkedEra = new URLSearchParams(location.search).get('era');
+  if (linkedEra) navigateToEra(linkedEra, new AbortController().signal);
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) prepareMedia(eye, { play: true });
     else pauseMedia(eye, { suspend: false });

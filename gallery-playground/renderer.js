@@ -159,9 +159,10 @@ export function createRenderer(canvas, mesh, layers) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   gl.uniform1i(uniform('cells'), 1);
-  let seedPicture;
+  let seedPicture, seedWidth, seedHeight;
   function clearSeed() {
     if (seedPicture) gl.deleteTexture(seedPicture);
+    seedWidth = seedHeight = 1;
     seedPicture = gl.createTexture();
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, seedPicture);
@@ -191,11 +192,15 @@ export function createRenderer(canvas, mesh, layers) {
   return {
     upload,
     clearSeed,
-    uploadSeed(image) {
+    uploadSeed(video) {
       gl.activeTexture(gl.TEXTURE2);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      if (seedWidth !== video.videoWidth || seedHeight !== video.videoHeight) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+        seedWidth = video.videoWidth;
+        seedHeight = video.videoHeight;
+      } else {
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, video);
+      }
     },
     setLayout(layout, layers, levels) {
       gl.activeTexture(gl.TEXTURE1);

@@ -11,8 +11,9 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
   const root = document.documentElement;
   const header = trigger.closest('.hero__header');
   const hero = header.closest('.hero');
-  const headerParent = header.parentNode;
-  const headerNext = header.nextSibling;
+  const mask = header.parentNode;
+  const headerParent = mask.parentNode;
+  const headerNext = mask.nextSibling;
   const home = header.querySelector('.hero__home');
   const logo = home.querySelector('.hero__logo');
   const buttonLabel = trigger.querySelector('.scramble').firstElementChild;
@@ -124,7 +125,7 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
 
   function finishClose() {
     clearScrambles();
-    headerParent.insertBefore(header, headerNext);
+    headerParent.insertBefore(mask, headerNext);
     dialog.close();
     home.inert = false;
     delete dialog.dataset.pointerOpened;
@@ -133,6 +134,7 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
     pauseMedia(video);
     trigger.focus({ preventScroll: true });
     delete root.dataset.menuOpen;
+    delete root.dataset.headerDeparting;
     root.style.removeProperty('--menu-header-offset');
     root.style.removeProperty('--menu-header-transform');
   }
@@ -195,8 +197,8 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
       root.style.setProperty('--menu-header-offset', headerOffset + 'px');
       if (renderTest === 'C' && headerOffset === 0) root.style.setProperty('--menu-header-transform', 'none');
       root.dataset.menuOpen = '';
-      home.inert = true;
-      identity.append(header);
+      header.inert = false;
+      identity.append(mask);
       trigger.setAttribute('aria-expanded', 'true');
       dialog.showModal();
       trigger.focus({ preventScroll: true });
@@ -208,14 +210,14 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
   });
 
   dialog.addEventListener('click', async (event) => {
-    const button = event.target.closest('[data-extension-position]');
+    const button = event.target.closest('[data-era-target]');
     if (!button || target === 0 || !navigateToEra) return;
     navigation?.request.abort();
     const request = new AbortController();
     navigation = { request, button };
     button.setAttribute('aria-busy', 'true');
     try {
-      if (await navigateToEra(Number(button.dataset.extensionPosition), request.signal) && !request.signal.aborted) {
+      if (await navigateToEra(button.dataset.eraTarget, request.signal) && !request.signal.aborted) {
         closeMenu();
       }
     } finally {
@@ -223,6 +225,12 @@ export function enableMenuPopup(trigger, dialog, playMenuLabel, navigateToEra) {
       if (!navigation || navigation.button !== button) button.removeAttribute('aria-busy');
     }
   });
+  home.addEventListener('click', async (event) => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigation?.request.abort();
+    if (await navigateToEra('opening', new AbortController().signal) && dialog.open) closeMenu();
+  }, true);
   dialog.addEventListener('cancel', (event) => {
     event.preventDefault();
     closeMenu();

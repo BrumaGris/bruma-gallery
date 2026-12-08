@@ -69,16 +69,18 @@
         </div>
 
         <div class="hero__content">
-          <header class="hero__header">
-            <a class="hero__home" href="#top" aria-label="Bruma — back to top">
-              <picture>
-                <source media="(max-width: 599px)" srcset="/images/logo-mobile.svg" width="79" height="30">
-                <source media="(max-width: 1023px)" srcset="/images/logo-tablet.svg" width="105" height="40">
-                <img class="hero__logo" src="/images/logo-desktop.svg" width="132" height="50" alt="Bruma">
-              </picture>
-            </a>
-            <button class="hero__menu type-link" type="button" aria-label="MENU" aria-haspopup="dialog" aria-controls="menu-popup" aria-expanded="false" disabled><span class="hero__menu-measure" aria-hidden="true">close</span><span class="scramble" data-scramble="menu" aria-hidden="true"><span>menu</span><span class="scramble__overlay"></span></span></button>
-          </header>
+          <div class="hero__header-mask">
+            <header class="hero__header">
+              <a class="hero__home" href="#top" aria-label="Bruma — back to top">
+                <picture>
+                  <source media="(max-width: 599px)" srcset="/images/logo-mobile.svg" width="79" height="30">
+                  <source media="(max-width: 1023px)" srcset="/images/logo-tablet.svg" width="105" height="40">
+                  <img class="hero__logo" src="/images/logo-desktop.svg" width="132" height="50" alt="Bruma">
+                </picture>
+              </a>
+              <button class="hero__menu type-link" type="button" aria-label="MENU" aria-haspopup="dialog" aria-controls="menu-popup" aria-expanded="false" disabled><span class="hero__menu-measure" aria-hidden="true">close</span><span class="scramble" data-scramble="menu" aria-hidden="true"><span>menu</span><span class="scramble__overlay"></span></span></button>
+            </header>
+          </div>
 
           <div class="hero__progress type-text-2" aria-hidden="true">
             <span>0%</span>
@@ -227,35 +229,35 @@
             <nav class="menu-popup__navigation" aria-label="Exhibition eras">
               <ul class="menu-popup__eras">
                 <li class="menu-popup__era">
-                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                  <button class="menu-popup__era-button" type="button" data-era-target="dream">
                     <span class="type-text-2"><span class="scramble"><span>Era 01</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-h4"><span class="scramble"><span>Dream</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-text-2"><span class="scramble"><span>2014 — 2019</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                   </button>
                 </li>
                 <li class="menu-popup__era">
-                  <button class="menu-popup__era-button" type="button" aria-disabled="true">
+                  <button class="menu-popup__era-button" type="button" data-era-target="prompt">
                     <span class="type-text-2"><span class="scramble"><span>Era 02</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-h4"><span class="scramble"><span>Prompt</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-text-2"><span class="scramble"><span>2020 — 2022</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                   </button>
                 </li>
                 <li class="menu-popup__era">
-                  <button class="menu-popup__era-button" type="button" data-extension-position="1">
+                  <button class="menu-popup__era-button" type="button" data-era-target="control">
                     <span class="type-text-2"><span class="scramble"><span>Era 03</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-h4"><span class="scramble"><span>Control</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-text-2"><span class="scramble"><span>2022 — 2023</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                   </button>
                 </li>
                 <li class="menu-popup__era">
-                  <button class="menu-popup__era-button" type="button" data-extension-position="6">
+                  <button class="menu-popup__era-button" type="button" data-era-target="precision">
                     <span class="type-text-2"><span class="scramble"><span>Era 04</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-h4"><span class="scramble"><span>Precision</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-text-2"><span class="scramble"><span>2024 — 2025</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                   </button>
                 </li>
                 <li class="menu-popup__era">
-                  <button class="menu-popup__era-button" type="button" data-extension-position="9">
+                  <button class="menu-popup__era-button" type="button" data-era-target="product">
                     <span class="type-text-2"><span class="scramble"><span>Era 05</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-h4"><span class="scramble"><span>Product</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>
                     <span class="type-text-2"><span class="scramble"><span>2026 — PRESENT</span><span class="scramble__overlay" aria-hidden="true"></span></span></span>

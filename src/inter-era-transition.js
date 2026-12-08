@@ -175,7 +175,7 @@ export function createInterEraTransition(dream, prompt, dreamStack, promptStack)
         return;
       }
       if (mediaPresentable(entering)) {
-        state.time = Math.min(motion.duration, Math.max(0, state.time + elapsed * state.direction));
+        state.time = Math.min(motion.duration, Math.max(0, state.time + elapsed * motion.playbackRate * state.direction));
         if (preference.matches || state.time === (state.direction > 0 ? motion.duration : 0)) {
           settle(state.direction > 0);
           return;

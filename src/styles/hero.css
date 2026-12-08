@@ -69,11 +69,20 @@
   min-inline-size: 0;
 }
 
-.hero__header {
+.hero__header-mask {
   position: fixed;
   inset-block-start: 0;
   inset-inline: var(--ui-gutter);
   z-index: 1;
+  overflow: clip;
+  clip-path: inset(0);
+  pointer-events: none;
+}
+
+.hero__header > * { pointer-events: auto; }
+
+.hero__header {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;

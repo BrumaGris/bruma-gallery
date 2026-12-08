@@ -71,6 +71,31 @@ let position = 0;
 let velocity = 0;
 let impulse = 0;
 let forwardWheel = false;
+let reportedReady = false;
+let driftDirection = 1;
+let inputThisFrame = false;
+const heldPointers = new Set();
+const driftCellsPerSecond = 0.24;
+
+function pauseDrift(delta = 0) {
+  inputThisFrame = true;
+  if (delta) driftDirection = Math.sign(delta);
+  schedule();
+}
+
+function advanceDrift(dt, bounds) {
+  if (exhibitionFrame && parent.document.documentElement.hasAttribute('data-menu-open')) return false;
+  if (document.hidden || gallery.inert || footerRoute.moving || reduced.matches ||
+      (entrance.active && !entrance.ready) || heldPointers.size || press || velocity || impulse || !limit) return false;
+  const edge = driftDirection > 0 ? limit : 0;
+  if (position === edge || !library.available(layout, bounds)) return false;
+  if (!inputThisFrame) {
+    position = clamp(position + driftDirection * settings.size * driftCellsPerSecond * dt, 0, limit);
+    settings.position = position / limit;
+  }
+  // Draw the new position even on the last frame at the edge.
+  return true;
+}
 let deformation = 0;
 let lens;
 let previousFrame;
@@ -149,6 +174,9 @@ function rebuild() {
     hoveredIndex = -1;
     hoverTracks.clear();
     hoverPixels = new Uint8Array(layout.cells.length);
+  }
+  if (exhibitionFrame && exhibitionFrame.hidden && rect.width && rect.height && entrance.active) {
+    library.prepare(layout, prepareEntranceGeometry().area);
   }
   limit = Math.max(0, columns * settings.size - rect.width);
   position = settings.position * limit;
@@ -375,7 +403,9 @@ function render(now) {
       warmArea = area;
       library.prepare(layout, warmArea);
     }
-    state = entrance.step(dt, renderer, !warmArea || library.available(layout, warmArea), seed);
+    const tilesReady = !warmArea || library.available(layout, warmArea);
+    const fontsReady = !exhibitionFrame || document.fonts.status === 'loaded';
+    state = entrance.step(dt, renderer, tilesReady && fontsReady, seed);
   }
   const amount = (state?.lens ?? easings[settings.easing](settings.progress)) * (leaving?.lens ?? 1);
   const panMoving = updateCursorPan(dt, !leaving && (!entrance.active || entrance.ready) && !press);
@@ -383,22 +413,33 @@ function render(now) {
     renderer.flat ? 0 : amount, renderer.flat ? 0 : deformation * (leaving?.lens ?? 1), settings.position,
     cursorPan.x, cursorPan.y);
   if (entrance.active) entrance.placeEye(mesh, rect);
-  if (!warmArea) library.prepare(layout, bounds);
+  if (!renderer.flat) entrance.updateSeed(renderer, state?.seedVisible === false ? null : state?.seed, bounds);
+  if (!warmArea || entrance.ready) library.prepare(layout, bounds);
   if (updateLayers) {
     renderer.setLayout(layout, layout.cells.map((index) => library.layer(index)), hoverPixels);
     updateLayers = false;
+  }
+  if (exhibitionFrame && !exhibitionFrame.hidden) {
+    const ready = entrance.ready && (reportedReady || library.available(layout, bounds));
+    if (ready !== reportedReady) {
+      reportedReady = ready;
+      exhibitionFrame.dispatchEvent(new CustomEvent('bruma-gallery-ready', { detail: ready }));
+    }
   }
   const highlight = updateHover(now, !leaving && (!entrance.active || entrance.ready));
   highlight.aberration = settings.aberration * amount;
   const exit = leaving ? footerWave(mesh, bounds, leaving.unfold, settings) : null;
   const calls = renderer.draw(highlight, bounds, rect.width, rect.height, settings.size, state, exit);
+  if (exhibitionFrame && settings.entranceProgress > 0) delete exhibitionFrame.dataset.preparing;
   showStats(now, rawDelta, bounds, calls);
   if (lastPositionUI !== settings.position) {
     if (settings.position >= 0.8) footerRoute.warm();
     lastPositionUI = settings.position;
     controls.sync('position');
   }
-  if (footerRoute.moving || velocity || deformation || lens || entrance.moving || highlight.animating || panMoving || !metrics.hidden) schedule();
+  const drifting = !leaving && advanceDrift(dt, bounds);
+  inputThisFrame = false;
+  if (drifting || footerRoute.moving || velocity || deformation || lens || entrance.moving || highlight.animating || panMoving || !metrics.hidden) schedule();
   else previousFrame = undefined;
 }
 
@@ -555,6 +596,7 @@ const footerRoute = createFooterRoute({
   },
   atGalleryEnd: () => (!entrance.active || entrance.ready) && position >= limit && !press?.dragging,
   restoreGalleryEnd() {
+    pauseDrift(-1);
     deformation = 0;
     go(1);
   },
@@ -570,6 +612,7 @@ $('#hide').addEventListener('click', () => togglePanel(true));
 show.addEventListener('click', () => togglePanel(false));
 
 function startEntrance(direction) {
+  if (direction > 0 && !entrance.ready) driftDirection = 1;
   velocity = impulse = 0;
   lens = undefined;
   entrance.play(direction);
@@ -591,6 +634,7 @@ gallery.addEventListener('wheel', (event) => {
   event.preventDefault();
   const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
   const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.width : 1;
+  pauseDrift(delta);
   if (footerRoute.galleryWheel(event, delta * unit)) return;
   const direction = Math.sign(delta);
   const previous = wheelGate;
@@ -607,6 +651,21 @@ gallery.addEventListener('wheel', (event) => {
   impulse += clamp(delta * unit, -300, 300) * settings.sensitivity;
   schedule();
 }, { passive: false });
+
+document.addEventListener('pointerdown', (event) => {
+  heldPointers.add(event.pointerId);
+  pauseDrift();
+}, true);
+for (const type of ['pointerup', 'pointercancel']) {
+  document.addEventListener(type, (event) => {
+    heldPointers.delete(event.pointerId);
+    pauseDrift();
+  }, true);
+}
+window.addEventListener('blur', () => { heldPointers.clear(); });
+document.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'mouse') pauseDrift();
+}, true);
 
 gallery.addEventListener('pointerdown', (event) => {
   if (event.target === artistLink || !event.isPrimary || event.button !== 0) return;
@@ -635,6 +694,7 @@ gallery.addEventListener('pointermove', (event) => {
       if (footerRoute.forwardSwipe(press.footerOrigin, event, 8)) return;
       press.footerOrigin = null;
       const delta = (press.axis === 'x' ? dx : dy) * settings.sensitivity;
+      pauseDrift(delta);
       const previousPosition = position;
       position = clamp(position + delta, 0, limit);
       settings.position = limit ? position / limit : 0;
@@ -650,7 +710,6 @@ gallery.addEventListener('pointermove', (event) => {
 function releasePointer(event) {
   if (press?.id !== event.pointerId) return;
   const canceled = event.type !== 'pointerup';
-  if (!canceled && event.pointerType === 'touch') entrance.resumeOnRelease();
   if (canceled || reduced.matches || event.timeStamp - press.time > 90) velocity = 0;
   if (!canceled && footerRoute.forwardSwipe(press.footerOrigin, event)) {
     press = undefined;
@@ -680,6 +739,7 @@ gallery.addEventListener('keydown', (event) => {
   forwardWheel = false;
   const inDirection = ['ArrowDown', 'ArrowRight', 'PageDown'].includes(event.key);
   const outDirection = ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key);
+  if (inDirection || outDirection) pauseDrift(inDirection ? 1 : -1);
   if (footerRoute.galleryKey(event, inDirection, outDirection)) return;
   if (entrance.active && (inDirection || outDirection) &&
     (!entrance.ready || (outDirection && settings.position <= 0.0001))) {
@@ -699,6 +759,7 @@ gallery.addEventListener('keydown', (event) => {
 const observer = new ResizeObserver(rebuild);
 observer.observe(gallery);
 reduced.addEventListener('change', schedule);
+document.addEventListener('visibilitychange', schedule);
 function refreshViewportSettings() {
   applyViewportSettings();
   rebuild();
@@ -713,11 +774,39 @@ rebuild();
 entrance.setMode();
 if (exhibitionFrame) {
   panel.hidden = show.hidden = true;
+  const header = parent.document.querySelector('.hero__header');
+  const onHeaderPointer = () => pauseDrift();
+  header?.addEventListener('pointermove', onHeaderPointer);
+  const menuObserver = new MutationObserver(schedule);
+  window.addEventListener('pagehide', () => {
+    header?.removeEventListener('pointermove', onHeaderPointer);
+    menuObserver.disconnect();
+  }, { once: true });
+  menuObserver.observe(parent.document.documentElement, {
+    attributes: true, attributeFilter: ['data-menu-open'],
+  });
+  document.querySelector('.gallery-footer').addEventListener('click', (event) => {
+    const link = event.target.closest('a.gallery-footer__card');
+    if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    exhibitionFrame.dispatchEvent(new CustomEvent('bruma-era-link', {
+      bubbles: true, detail: link.querySelector('[data-era]').dataset.era,
+    }));
+  });
   window.startExhibitionGallery = () => {
+    reportedReady = false;
     rebuild();
     gallery.focus({ preventScroll: true });
     startEntrance(1);
   };
+}
+// The standalone local playground and the exhibition run on separate ports.
+if (!exhibitionFrame && ['5198', '5199'].includes(location.port)) {
+  for (const link of document.querySelectorAll('a.gallery-footer__card')) {
+    const destination = new URL(link.href);
+    destination.port = '5187';
+    link.href = destination.href;
+  }
 }
 if (review && !productStart && !footerStart) entrance.seek(1);
 metrics.hidden = !settings.diagnostics;

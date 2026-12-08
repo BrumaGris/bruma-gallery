@@ -13,6 +13,7 @@ const stacking = {
 };
 
 export const interEraMotion = {
+  playbackRate: 1.5,
   duration: Math.max(compositionDuration, stacking.start + stacking.duration / stacking.playbackRate),
   clearance: 4,
   outgoingText: { start: 0, duration: 1450 / 1.4, stagger: textStagger, easing: sineInOut },

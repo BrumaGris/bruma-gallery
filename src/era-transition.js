@@ -169,9 +169,15 @@ export function createEraTransition(hero, exhibition, era, getTitleArrival, prep
     if (preference.matches || scrollY <= getTitleArrival() + BOUNDARY_TOLERANCE) delete root.dataset.eraArrived;
     root.toggleAttribute('data-era-in-view', scrollY >= eraArrival() - BOUNDARY_TOLERANCE);
     if (hero.contains(globalHeader)) {
-      globalHeader.inert = root.hasAttribute('data-era-arrived') || root.hasAttribute('data-era-in-view');
+      globalHeader.inert = !(root.hasAttribute('data-gallery-ready') ||
+        (root.hasAttribute('data-rift-visible') && !root.hasAttribute('data-rift-transition'))) &&
+        (root.hasAttribute('data-era-arrived') || root.hasAttribute('data-era-in-view'));
     }
   }
+
+  new MutationObserver(updateEraVisibility).observe(root, { attributes: true,
+    attributeFilter: ['data-gallery-ready', 'data-rift-visible', 'data-rift-transition', 'data-menu-open'],
+  });
 
   function settle(forward) {
     direction = 0;

@@ -95,209 +95,62 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
   playVideo.className = 'entrance-video-play';
   playVideo.textContent = 'Воспроизвести видео';
   playVideo.hidden = true;
-  const poster = new Image();
-  poster.className = 'entrance-poster';
-  poster.alt = '';
-  const returnFrame = new Image();
-  returnFrame.className = 'entrance-return-frame';
-  returnFrame.alt = '';
-  returnFrame.hidden = true;
-  const still = document.createElement('canvas');
-  still.className = 'entrance-frame';
-  still.hidden = true;
-  still.setAttribute('aria-hidden', 'true');
-  // The video owns the visible poster. Keep the fallback image offscreen for capture.
-  media.append(still, returnFrame, playVideo);
-  if (exhibitionVideo) video.remove();
+  // The full exhibition owns its player. The embedded renderer samples it in place.
+  const lifetime = new AbortController();
+  const source = exhibitionVideo || video;
+  const surface = exhibitionVideo ? document.createElement('canvas') : video;
+  if (exhibitionVideo) {
+    surface.className = 'entrance-frame';
+    video.replaceWith(surface);
+  }
+  media.append(playVideo);
+  const surfaceContext = exhibitionVideo ? surface.getContext('2d', { alpha: false }) : null;
   const text = createEraTextTrack(information, 540);
-  let eye;
-  let captured = false;
-  let direction = 0;
-  let requested;
-  let returnFrom;
-  let lastText;
-  let lastVideoState;
-  let enabled = false;
-  let graphics;
-  let pendingMeasure = true;
-  let playbackAttempt = 0;
-  let playbackTimer;
-  let resumePoll;
-  let autoplayBlocked = false;
-  let captureDeadline;
-  let resumeCover = false;
-  let resumeTime = 0;
-  let resumeFrames;
-  let firstFrameAt;
-  let frameWatch;
-  let snapshotUrl;
-  let snapshotVersion = 0;
-  let returning = false;
-
-  if (new URLSearchParams(location.search).get('eye')?.match(/^check[234]$/)) {
-    const report = document.createElement('pre');
-    report.style.cssText = 'position:fixed;bottom:6px;left:6px;margin:0;padding:5px;background:#111;color:white;font:12px/1.3 monospace;z-index:99;pointer-events:none';
-    document.body.append(report);
-    let lastEvent = 'init';
-    for (const name of ['playing', 'pause', 'waiting', 'stalled', 'error', 'seeked']) {
-      media.addEventListener(name, (event) => { if (event.target === video) lastEvent = name; }, true);
-    }
-    function updateReport() {
-      const r = video.getBoundingClientRect();
-      report.textContent = [
-        'EYE 04 | ' + (scene.dataset.handoff || 'product') + ' | ' + lastEvent,
-        't=' + video.currentTime.toFixed(2) + ' paused=' + Number(video.paused) +
-          ' ready=' + video.readyState + ' err=' + (video.error?.code || 0),
-        'frames=' + (video.getVideoPlaybackQuality?.().totalVideoFrames ?? '-') +
-          ' cover=' + Number(!returnFrame.hidden) + ' still=' + Number(!still.hidden),
-        'box=' + [r.x, r.y, r.width, r.height].map(Math.round).join(','),
-      ].join('\n');
-    }
-    updateReport();
-    setInterval(updateReport, 400);
-  }
-
-  function prepareReturnFrame(source) {
-    const version = ++snapshotVersion;
-    returnFrame.src = posterUrl;
-    if (snapshotUrl) URL.revokeObjectURL(snapshotUrl);
-    snapshotUrl = undefined;
-    if (source !== video) return;
-    // Keep an ordinary image across the handoff so playback cannot clear the cover.
-    still.toBlob((blob) => {
-      if (!blob || version !== snapshotVersion) return;
-      const url = URL.createObjectURL(blob);
-      const snapshot = new Image();
-      snapshot.src = url;
-      snapshot.decode().then(() => {
-        if (version === snapshotVersion) {
-          snapshotUrl = url;
-          returnFrame.src = url;
-        } else URL.revokeObjectURL(url);
-      }, () => URL.revokeObjectURL(url));
-    }, 'image/jpeg', 0.96);
-  }
-
-  function showPlayButton() {
-    playVideo.hidden = !enabled || settings.entranceProgress !== 0 ||
-      (!resumeCover && !video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA);
-  }
-
-  function stopPlaybackWatch() {
-    clearTimeout(playbackTimer);
-    clearTimeout(resumePoll);
-    if (frameWatch !== undefined) video.cancelVideoFrameCallback?.(frameWatch);
-    frameWatch = undefined;
-  }
-
-  function cancelPlaybackWatch() {
-    playbackAttempt++;
-    stopPlaybackWatch();
-  }
-
-  function playbackVisible() {
-    stopPlaybackWatch();
-    autoplayBlocked = false;
-    playVideo.hidden = true;
-    if (resumeCover) {
-      resumeCover = false;
-      returnFrame.hidden = true;
-    }
-    schedule();
-  }
-
-  function hasAdvanced(time, minimum) {
-    return resumeCover && !video.paused && !video.seeking &&
-      video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && Math.abs(time - resumeTime) >= minimum;
-  }
-
-  function framesAdvanced(time) {
-    if (!hasAdvanced(time, 0.025)) return false;
-    const count = video.getVideoPlaybackQuality?.().totalVideoFrames;
-    if (count === undefined) return hasAdvanced(time, 0.12);
-    if (count <= resumeFrames) return false;
-    // One callback (or one queued frame) can precede a permanent iPad stall.
-    // Require another increase on a later display update before uncovering.
-    resumeFrames = count;
-    const now = performance.now();
-    firstFrameAt ??= now;
-    return now - firstFrameAt >= 120;
-  }
-
-  function watchResume(attempt) {
-    if (!resumeCover) return;
-    // A covered video can advance on iPad without delivering a compositor callback.
-    const poll = () => {
-      if (!resumeCover || attempt !== playbackAttempt) return;
-      if (framesAdvanced(video.currentTime)) playbackVisible();
-      else resumePoll = setTimeout(poll, 120);
-    };
-    const watch = (_, { mediaTime }) => {
-      frameWatch = undefined;
-      if (!resumeCover || attempt !== playbackAttempt) return;
-      if (framesAdvanced(mediaTime)) playbackVisible();
-      else frameWatch = video.requestVideoFrameCallback(watch);
-    };
-    resumePoll = setTimeout(poll, 120);
-    frameWatch = video.requestVideoFrameCallback?.(watch);
-  }
+  let eye, direction = 0, requested, returnFrom, lastText;
+  let enabled = false, pendingMeasure = true, departed = false;
+  let uploadedTime, frameCallback, currentRenderer;
 
   function requestPlayback() {
-    const attempt = ++playbackAttempt;
-    stopPlaybackWatch();
-    autoplayBlocked = false;
-    playVideo.hidden = true;
-    video.defaultMuted = video.muted = true;
-    video.playsInline = true;
-    resumeTime = video.currentTime;
-    firstFrameAt = undefined;
-    resumeFrames = video.getVideoPlaybackQuality?.().totalVideoFrames;
-    watchResume(attempt);
-    playbackTimer = setTimeout(() => {
-      if (attempt !== playbackAttempt) return;
-      showPlayButton();
-    }, 1500);
-    video.play().catch((error) => {
-      if (attempt !== playbackAttempt || error.name === 'AbortError') return;
-      autoplayBlocked = error.name === 'NotAllowedError';
-      showPlayButton();
-      schedule();
-    });
+    if (!source.paused) return;
+    source.play().catch(() => { playVideo.hidden = false; });
   }
+  playVideo.addEventListener('pointerdown', event => event.stopPropagation());
+  playVideo.addEventListener('click', requestPlayback);
+  source.addEventListener('playing', () => { playVideo.hidden = true; }, { signal: lifetime.signal });
+  source.addEventListener('loadeddata', schedule, { signal: lifetime.signal });
 
-  playVideo.addEventListener('pointerdown', (event) => event.stopPropagation());
-  playVideo.addEventListener('click', () => {
-    requestPlayback();
-  });
-  function bindVideo() {
-    video.addEventListener('playing', (event) => {
-      if (event.target === video && !resumeCover) playbackVisible();
-    });
-    video.addEventListener('timeupdate', () => {
-      if (framesAdvanced(video.currentTime)) playbackVisible();
-    });
-    video.addEventListener('loadeddata', schedule);
-    video.addEventListener('error', (event) => { if (event.target === video) { showPlayButton(); schedule(); } });
+  function stopFrameWatch() {
+    if (frameCallback !== undefined) source.cancelVideoFrameCallback(frameCallback);
+    frameCallback = undefined;
   }
-  bindVideo();
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && resumeCover && enabled && settings.entranceProgress === 0) requestPlayback();
+  function updateSeed(renderer, cell, bounds) {
+    const visible = cell && !host.inert && !document.hidden && !window.frameElement?.hidden &&
+      cell[0] >= bounds.firstColumn && cell[0] <= bounds.lastColumn &&
+      cell[1] >= bounds.firstRow && cell[1] <= bounds.lastRow;
+    if (!visible || source.readyState < 2) {
+      stopFrameWatch();
+      return;
+    }
+    if (uploadedTime !== source.currentTime) {
+      renderer.uploadSeed(source);
+      uploadedTime = source.currentTime;
+    }
+    if (source.requestVideoFrameCallback) {
+      if (frameCallback === undefined) frameCallback = source.requestVideoFrameCallback(() => {
+        frameCallback = undefined;
+        schedule();
+      });
+    } else if (!source.paused) schedule();
+  }
+  window.addEventListener('pagehide', event => {
+    stopFrameWatch();
+    if (!event.persisted) lifetime.abort();
   });
 
-  function showProduct(visible) {
-    scene.hidden = !visible;
-  }
-
-  function resetFrame(keepCover = false) {
-    cancelPlaybackWatch();
-    resumeCover = keepCover && (captured || resumeCover);
-    returning = false;
-    if (captured) graphics?.clearSeed?.();
-    captured = false;
-    captureDeadline = undefined;
-    still.hidden = true;
-    returnFrame.hidden = !resumeCover;
-    video.hidden = false;
+  function resetFrame() {
+    stopFrameWatch();
+    uploadedTime = undefined;
+    departed = false;
   }
 
   function setMode() {
@@ -306,72 +159,22 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
     direction = 0;
     requested = undefined;
     returnFrom = undefined;
-    lastVideoState = undefined;
     lastText = undefined;
     scene.dataset.handoff = '';
     scene.inert = false;
+    scene.hidden = !active;
     resetFrame();
-    if (active) {
-      showProduct(true);
-      pendingMeasure = true;
-      if (exhibitionVideo) {
-        poster.src = posterUrl;
-        lastVideoState = 'playing';
-        schedule();
-        return;
-      }
-      if (!video.src) {
-        poster.src = posterUrl;
-        poster.decode().then(schedule, schedule);
-        video.src = videoUrl;
-        video.load();
-      }
+    pendingMeasure = true;
+    if (active && !exhibitionVideo) {
+      if (!video.src) video.src = videoUrl;
       requestPlayback();
-      lastVideoState = 'playing';
-    } else {
-      showProduct(false);
-      playVideo.hidden = true;
-      video.pause();
-    }
+    } else if (!active && !exhibitionVideo) video.pause();
     schedule();
   }
 
   document.fonts.ready.then(() => { pendingMeasure = true; schedule(); });
 
   function measure() { pendingMeasure = true; }
-
-  function capture(renderer) {
-    if (captured) return true;
-    if (resumeCover) {
-      resumeCover = false;
-      cancelPlaybackWatch();
-      video.pause();
-      renderer.uploadSeed(still);
-      captured = true;
-      lastVideoState = 'transition';
-      return true;
-    }
-    const sourceVideo = exhibitionVideo || video;
-    const hasFrame = sourceVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
-    captureDeadline ??= performance.now() + 2500;
-    if (!hasFrame && !video.error && !autoplayBlocked && performance.now() < captureDeadline) return false;
-    const source = hasFrame ? sourceVideo
-      : poster.complete && poster.naturalWidth ? poster : null;
-    if (!source) return false;
-    const width = source.videoWidth ?? source.naturalWidth;
-    const height = source.videoHeight ?? source.naturalHeight;
-    const size = Math.min(width, height);
-    still.width = still.height = size;
-    still.getContext('2d', { alpha: false }).drawImage(source, (width - size) / 2, (height - size) / 2,
-      size, size, 0, 0, size, size);
-    if (!exhibitionVideo) prepareReturnFrame(source);
-    cancelPlaybackWatch();
-    sourceVideo.pause();
-    renderer.uploadSeed(still);
-    captured = true;
-    lastVideoState = 'transition';
-    return true;
-  }
 
   function play(next) {
     if (next === 0) {
@@ -386,19 +189,11 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
       returnFrom = undefined;
       if (next > 0 && settings.entranceProgress === 0) setPosition(0);
       if (next < 0 && settings.entranceProgress === 1 && settings.position > 0) setPosition(0);
-      if (next > 0 && captured) video.pause();
+      if (next > 0) requestPlayback();
       direction = next;
       requested = undefined;
     }
     schedule();
-  }
-
-  // Start the decoder inside the trusted swipe release, while the captured frame
-  // still covers the transition. The final handoff also handles non-touch input.
-  function resumeOnRelease() {
-    if (!exhibitionVideo && enabled && direction < 0 && captured && video.paused) {
-      video.play().catch(() => {});
-    }
   }
 
   function seek(value) {
@@ -416,7 +211,7 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
     settings.entranceProgress = 0;
     setPosition(0);
     resetFrame();
-    lastVideoState = undefined;
+
     sync();
     schedule();
   }
@@ -425,7 +220,7 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
     eye = undefined;
     if (!enabled) return;
     if (renderer.flat) {
-      showProduct(true);
+      scene.hidden = false;
       scene.dataset.handoff = '';
       direction = 0;
       requested = undefined;
@@ -436,17 +231,13 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
       const position = returnFrom.position * (1 - easings.smooth(returnFrom.progress));
       setPosition(position);
       if (position === 0) returnFrom = undefined;
-      else return { lens: 1, seed: captured ? seed.seed : null };
+      else return { lens: 1, seed: seed.seed };
     }
     const stages = timeline(settings);
     const current = settings.entranceProgress;
     let next = requested ?? current;
     if (direction) next = reduced.matches ? Number(direction > 0) : clamp(current + direction * dt * 1000 / stages.total, 0, 1);
-    const canBegin = (exhibitionVideo || video).readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || poster.naturalWidth > 0;
-    if (next > current && (!canBegin || !ready)) next = current;
-    const captureAt = stages.handoffAt - Math.min(34, settings.phaseB * 0.06);
-    if (next * stages.total >= captureAt && !capture(renderer)) next = current;
-    if (next < current) returning = true;
+    if (next > current && (source.readyState < 2 || !ready)) next = current;
     if (requested === next) requested = undefined;
     if (next !== current) {
       settings.entranceProgress = next;
@@ -456,9 +247,9 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
 
     const time = next * stages.total;
     const revealing = time >= stages.propagationStart;
-    const handoff = time >= stages.handoffAt && captured;
+    const handoff = time >= stages.handoffAt;
     // Keep the original layout measurable during the handoff and reverse.
-    showProduct(true);
+    scene.hidden = false;
     const sceneState = handoff ? 'gallery' : revealing ? 'reveal' : '';
     if (scene.dataset.handoff !== sceneState) {
       scene.dataset.handoff = sceneState;
@@ -477,32 +268,19 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
       const scaleProgress = phase(time, stages.mediaStart, settings.phaseB);
       const moveProgress = phase(time, stages.mediaStart + settings.phaseB * 0.24, settings.phaseB * 0.76);
       eye = { seed: seed.seed, scale: easings[settings.scaleEase](scaleProgress), shift: easings[settings.moveEase](moveProgress) };
-      if (next === 0 && lastVideoState !== 'playing') {
-        resetFrame(true);
-        if (exhibitionVideo) {
-          resetFrame();
-          window.frameElement.dispatchEvent(new Event('bruma-product-return'));
-        } else requestPlayback();
-        lastVideoState = 'playing';
-      } else if (next > 0) {
-        playVideo.hidden = true;
-        returnFrame.hidden = !resumeCover && !(captured && returning);
-        if (exhibitionVideo) {
-          returnFrame.hidden = true;
-          if (!captured) {
-            const source = exhibitionVideo.readyState >= 2 ? exhibitionVideo : poster;
-            const size = exhibitionVideo.videoWidth || poster.naturalWidth;
-            if (size) {
-              if (still.width !== size) still.width = still.height = size;
-              still.getContext('2d').drawImage(source, 0, 0, size, size);
-            }
-          }
-          still.hidden = false;
-        } else still.hidden = !captured || returning;
-        lastVideoState = 'transition';
+      if (surfaceContext && source.readyState >= 2 && !window.frameElement.hidden) {
+        if (surface.width !== source.videoWidth) {
+          surface.width = source.videoWidth;
+          surface.height = source.videoHeight;
+        }
+        surfaceContext.drawImage(source, 0, 0);
+      }
+      if (next === 0 && departed && exhibitionVideo) {
+        window.frameElement.dispatchEvent(new Event('bruma-product-return'));
       }
     }
-    if (next === 1) return { lens: 1, seed: captured ? seed.seed : null };
+    departed = next > 0;
+    if (next === 1) return { lens: 1, seed: seed.seed };
     if (!revealing) return { lens: 0, front: 0 };
     const propagation = propagationEase(phase(time, stages.propagationStart, stages.propagationDuration));
     return {
@@ -518,7 +296,7 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
     const box = media.getBoundingClientRect();
     if (!box.width || !box.height) return;
     function transformMedia(transform) {
-      for (const layer of [video, still, returnFrame]) layer.style.transform = transform;
+      surface.style.transform = transform;
     }
     if (!eye.scale && !eye.shift) {
       transformMedia('none');
@@ -540,14 +318,14 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
   }
 
   return {
-    setMode, play, seek, reset, measure, step, placeEye, resumeOnRelease,
+    setMode, play, seek, reset, measure, step, placeEye, updateSeed,
     restore(renderer) {
-      graphics = renderer;
-      if (captured) renderer?.uploadSeed?.(still);
+      currentRenderer = renderer;
+      uploadedTime = undefined;
     },
     get active() { return enabled; },
     get moving() { return Boolean(direction || requested !== undefined || returnFrom !== undefined); },
     get ready() { return enabled && settings.entranceProgress === 1 && !direction; },
-    get textureBytes() { return captured ? still.width * still.height * 4 * 4 / 3 : 0; },
+    get textureBytes() { return currentRenderer && uploadedTime !== undefined ? source.videoWidth * source.videoHeight * 4 : 0; },
   };
 }
