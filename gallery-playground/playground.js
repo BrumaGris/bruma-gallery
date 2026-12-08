@@ -1,3 +1,4 @@
+import { approvedMotion } from '../src/exhibition-motion.js';
 import { clamp, createMesh, easings, makeLayout } from './field.js';
 import { createFlatRenderer, createRenderer, resolution, textureLayers } from './renderer.js';
 import { compactDefaults, createControls, defaults, portraitDefaults, readCompactSettings, readDeviceSettings,
@@ -23,6 +24,12 @@ const phoneViewport = matchMedia('(max-width: 599px), (pointer: coarse) and (max
 const iPad = /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const query = new URLSearchParams(location.search);
 const exhibitionFrame = window.parent !== window && query.has('exhibition') && window.frameElement;
+const lab = import.meta.env.DEV && exhibitionFrame && query.has('motion-session') && parent.parent.motionLab;
+if (import.meta.env.DEV && lab) window.addEventListener('keydown', lab.shortcut, true);
+function exhibitionMotion() {
+  if (import.meta.env.DEV && lab) return lab.values;
+  return exhibitionFrame ? approvedMotion() : null;
+}
 const exhibitionVideo = exhibitionFrame && parent.document.querySelector('#era-05 video');
 const footerStart = query.get('mode') === 'footer';
 const review = footerStart || query.get('preset') === 'review';
@@ -88,9 +95,10 @@ function advanceDrift(dt, bounds) {
   if (document.hidden || gallery.inert || footerRoute.moving || reduced.matches ||
       (entrance.active && !entrance.ready) || heldPointers.size || press || velocity || impulse || !limit) return false;
   const edge = driftDirection > 0 ? limit : 0;
-  if (position === edge || !library.available(layout, bounds)) return false;
+  const drift = exhibitionMotion()?.drift ?? driftCellsPerSecond;
+  if (!drift || position === edge || !library.available(layout, bounds)) return false;
   if (!inputThisFrame) {
-    position = clamp(position + driftDirection * settings.size * driftCellsPerSecond * dt, 0, limit);
+    position = clamp(position + driftDirection * settings.size * drift * dt, 0, limit);
     settings.position = position / limit;
   }
   // Draw the new position even on the last frame at the edge.
@@ -217,14 +225,15 @@ function handleContextRestore() {
 }
 
 function move(now, dt) {
+  const motion = exhibitionMotion() ?? settings;
   const old = position;
-  if (reduced.matches || !settings.inertia) {
+  if (reduced.matches || !motion.inertia) {
     position = clamp(position + impulse, 0, limit);
     velocity = deformation = 0;
   } else {
     if (impulse) {
       if (Math.sign(impulse) !== Math.sign(velocity)) velocity *= 0.28;
-      velocity = clamp(velocity + impulse * 18 * settings.acceleration, -settings.maxVelocity, settings.maxVelocity);
+      velocity = clamp(velocity + impulse * 18 * settings.acceleration, -motion.maxVelocity, motion.maxVelocity);
     }
     if (!press?.dragging) {
       const direction = Math.sign(velocity);
@@ -232,10 +241,10 @@ function move(now, dt) {
       const edge = 1 - settings.resistance * 0.86 * (1 - clamp(remaining / (settings.size * 1.25), 0, 1));
       if (entrance.ready) velocity = direction * Math.min(Math.abs(velocity), Math.sqrt(24000 * remaining));
       position = clamp(position + velocity * dt * edge, 0, limit);
-      velocity *= Math.exp(-dt * (1.3 + (1 - settings.inertia) * 7 + settings.damping * 3));
+      velocity *= Math.exp(-dt * (1.3 + (1 - motion.inertia) * 7 + motion.damping * 3));
       if (position === 0 || position === limit || Math.abs(velocity) < 3) velocity = 0;
     } else if (now - press.time > 50) velocity = 0;
-    const speed = clamp(velocity / settings.maxVelocity, -1, 1);
+    const speed = clamp(velocity / motion.maxVelocity, -1, 1);
     const oriented = Math.abs(speed) * (1 - settings.direction) + speed * settings.direction;
     const target = settings.elastic ? oriented * settings.velocityInfluence * settings.elasticity : 0;
     const rate = (target ? 5 + settings.deformationDamping * 11 : settings.returnSpeed * 8) * dt;
@@ -432,6 +441,12 @@ function render(now) {
     const ready = entrance.ready && (reportedReady || library.available(layout, bounds));
     if (ready !== reportedReady) {
       reportedReady = ready;
+      if (import.meta.env.DEV && lab && ready && exhibitionFrame.dataset.destination) {
+        const target = exhibitionFrame.dataset.destination;
+        delete exhibitionFrame.dataset.destination;
+        go(target === 'start' ? 0 : 1);
+        if (target === 'footer') { footerRoute.warm(); footerRoute.openImmediately(); }
+      }
       exhibitionFrame.dispatchEvent(new CustomEvent('bruma-gallery-ready', { detail: ready }));
     }
   }
@@ -656,8 +671,8 @@ gallery.addEventListener('wheel', (event) => {
     wheelDirection = direction;
     return;
   }
-  forwardWheel = delta > 0;
-  impulse += clamp(delta * unit, -300, 300) * settings.sensitivity;
+  forwardWheel = !exhibitionFrame && delta > 0;
+  impulse += clamp(delta * unit, -300, 300) * (exhibitionMotion()?.wheel ?? settings.sensitivity);
   schedule();
 }, { passive: false });
 
@@ -702,13 +717,14 @@ gallery.addEventListener('pointermove', (event) => {
     if (press.dragging && !press.entrance) {
       if (footerRoute.forwardSwipe(press.footerOrigin, event, 8)) return;
       press.footerOrigin = null;
-      const delta = (press.axis === 'x' ? dx : dy) * settings.sensitivity;
+      const delta = (press.axis === 'x' ? dx : dy) * (exhibitionMotion()?.touch ?? settings.sensitivity);
       pauseDrift(delta);
       const previousPosition = position;
       position = clamp(position + delta, 0, limit);
       settings.position = limit ? position / limit : 0;
       const speed = delta * 1000 / Math.max(10, event.timeStamp - press.time);
-      velocity = clamp(velocity * 0.45 + speed * 0.55, -settings.maxVelocity, settings.maxVelocity);
+      const max = exhibitionMotion()?.maxVelocity ?? settings.maxVelocity;
+      velocity = clamp(velocity * 0.45 + speed * 0.55, -max, max);
       Object.assign(press, { x: event.clientX, y: event.clientY, time: event.timeStamp });
       collapseAtEdge(previousPosition);
     }

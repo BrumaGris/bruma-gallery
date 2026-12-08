@@ -93,6 +93,23 @@ function enableExhibition(setScrollPrompt, playMenuLabel) {
     if (arrived && name === 'opening') showOpening();
     return arrived;
   }
+  if (import.meta.env.DEV && window.frameElement && new URLSearchParams(location.search).has('motion-session')) {
+    const lab = parent.motionLab;
+    if (lab) {
+      window.addEventListener('keydown', lab.shortcut, true);
+      lab.connect(async target => {
+        if (interEra.active || exhibits.active || promptExhibits.active || extension.active || root.hasAttribute('data-menu-open')) return false;
+        const signal = new AbortController().signal;
+        if (/^\d+$/.test(target)) return extension.jumpWhenReady(Number(target), signal);
+        if (['start', 'end', 'footer'].includes(target)) {
+          if (!await navigateToEra('product', signal)) return false;
+          extension.openTuningGallery(target);
+          return true;
+        }
+        return navigateToEra(target, signal);
+      });
+    }
+  }
   enableMenuPopup(hero.querySelector('.hero__menu'), document.querySelector('#menu-popup'), playMenuLabel, navigateToEra);
   let footerRequest;
   document.addEventListener('bruma-era-link', (event) => {

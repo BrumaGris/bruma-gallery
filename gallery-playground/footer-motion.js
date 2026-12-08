@@ -1,7 +1,9 @@
+import { approvedMotion, footerTiming } from '../src/exhibition-motion.js';
 import { clamp, easings, propagationEase } from './field.js';
 import { createScrubbedScramble } from '../src/text-scramble.js';
 
-const timing = {
+const baseline = {
+  multiplier: 1, eye: 52, cardsEase: easings.sine, lensEase: easings.sine, foldEase: propagationEase,
   total: 1100,
   fold: 980,
   lens: 550,
@@ -20,7 +22,7 @@ function createCopyTrack(element) {
     if (index) overlay.append(document.createElement('br'));
     const output = document.createTextNode('');
     overlay.append(output);
-    return { output, render: createScrubbedScramble(line, timing.text[1] - timing.text[0]) };
+    return { output, render: createScrubbedScramble(line, baseline.text[1] - baseline.text[0]) };
   });
   element.append(overlay);
   return (progress) => {
@@ -46,6 +48,7 @@ export function createFooterMotion(footer, gallery, reduced, schedule, finish) {
   photos.forEach(addHoverTrail);
   const copy = footer.querySelector('.gallery-footer__copy');
   const copyTracks = [...copy.children].map(createCopyTrack);
+  let timing = baseline;
   let measure = true;
   let targets;
   let time = 0;
@@ -65,11 +68,11 @@ export function createFooterMotion(footer, gallery, reduced, schedule, finish) {
     const stack = targets[Math.floor(targets.length / 2)];
     const fromX = stack.x + stack.width / 2;
     const fromY = stack.y + stack.height / 2;
-    const stackVisibility = easings.smooth(phase(time, timing.cards[0], timing.cards[0] + 52));
+    const stackVisibility = easings.smooth(phase(time, timing.cards[0], timing.cards[0] + timing.eye));
     photos.forEach((card, index) => {
       const target = targets[index];
-      const start = timing.cards[0] + (photos.length - 1 - index) * 13;
-      const travel = easings.sine(phase(time, start, timing.cards[1]));
+      const start = timing.cards[0] + (photos.length - 1 - index) * (timing.cards[1] - timing.cards[0]) / 40;
+      const travel = timing.cardsEase(phase(time, start, timing.cards[1]));
       const dx = (fromX - target.x - target.width / 2) * (1 - travel);
       const dy = (fromY - target.y - target.height / 2) * (1 - travel);
       card.style.transform = 'translate3d(' + dx + 'px, ' + dy + 'px, 0)';
@@ -85,6 +88,12 @@ export function createFooterMotion(footer, gallery, reduced, schedule, finish) {
     play(next) {
       if (next === direction) return;
       if (!direction) {
+        if (window.frameElement && new URLSearchParams(location.search).has('exhibition')) {
+          timing = footerTiming(approvedMotion(), easings, propagationEase);
+        }
+        if (import.meta.env.DEV && window.frameElement && new URLSearchParams(location.search).has('motion-session')) {
+          timing = parent.parent.motionLab?.footerTiming(easings, propagationEase) ?? baseline;
+        }
         time = next > 0 ? 0 : timing.total;
         if (!reduced.matches) {
           footer.dataset.motion = '';
@@ -99,7 +108,7 @@ export function createFooterMotion(footer, gallery, reduced, schedule, finish) {
     step(delta) {
       if (!direction) return null;
       time = reduced.matches ? (direction > 0 ? timing.total : 0)
-        : clamp(time + direction * delta, 0, timing.total);
+        : clamp(time + direction * delta / timing.multiplier, 0, timing.total);
       if (time === 0 || time === timing.total) {
         direction = 0;
         delete footer.dataset.motion;
@@ -114,8 +123,8 @@ export function createFooterMotion(footer, gallery, reduced, schedule, finish) {
       }
       animate();
       return {
-        unfold: 1 - propagationEase(phase(time, 0, timing.fold)),
-        lens: 1 - easings.sine(phase(time, 0, timing.lens)),
+        unfold: 1 - timing.foldEase(phase(time, 0, timing.fold)),
+        lens: 1 - timing.lensEase(phase(time, 0, timing.lens)),
       };
     },
   };

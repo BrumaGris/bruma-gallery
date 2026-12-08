@@ -1,3 +1,4 @@
+import { approvedMotion } from './exhibition-motion.js';
 import { createCubeStage, createPrecisionWidthSync } from './cube-stage.js';
 import { cubeTransitions as cube } from './cube-config.js';
 import { createInterludes } from './interludes.js';
@@ -30,6 +31,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     },
   });
 
+  const lab = import.meta.env.DEV && window.frameElement && new URLSearchParams(location.search).has('motion-session') && parent.motionLab;
   let galleryFrame;
   let enterPending = false;
 
@@ -41,6 +43,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     galleryFrame.hidden = true;
     galleryFrame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:5';
     galleryFrame.src = import.meta.env.BASE_URL + 'gallery-playground/?preset=review&mode=entrance&exhibition=1';
+    if (import.meta.env.DEV && lab) galleryFrame.src = '/motion-field/?preset=review&mode=entrance&exhibition=1&motion-session=1';
     galleryFrame.addEventListener('bruma-gallery-initialized', (event) => {
       if (event.currentTarget === galleryFrame && enterPending) enterGallery();
     });
@@ -157,7 +160,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
           if (alignEraFaces) elapsed = 0;
           state.started = true;
         }
-        state.progress = Math.max(0, Math.min(1, state.progress + elapsed * state.direction / config.duration));
+        state.progress = Math.max(0, Math.min(1, state.progress + elapsed * state.direction / (config.duration * state.multiplier)));
         if (state.progress === Number(state.direction > 0)) {
           settle(edge + state.progress);
           return;
@@ -204,6 +207,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     const last = route[edge + 1].exhibit;
     const scrollOffset = config === cube.precisionToProduct ? stage.scrollTop : 0;
     rotation = { edge, first, last, config, direction, scrollOffset, progress: Number(direction < 0) };
+    rotation.multiplier = (import.meta.env.DEV && lab ? lab.values : approvedMotion())['edge' + edge];
     prepare(first, true);
     prepare(last, true);
     requestAnimationFrame(tick);
@@ -224,6 +228,13 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
   window.visualViewport?.addEventListener('resize', update);
 
   return {
+    ...(import.meta.env.DEV && lab ? {
+      openTuningGallery(target) {
+        warmGallery();
+        galleryFrame.dataset.destination = target;
+        enterGallery();
+      },
+    } : {}),
     ownsDirection(direction) { syncRift(); return ownsDirection(direction); },
     navigate(direction) { syncRift(); return navigate(direction); },
     get galleryVisible() { return Boolean(galleryFrame && !galleryFrame.hidden); },

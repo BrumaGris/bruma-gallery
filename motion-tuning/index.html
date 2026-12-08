@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/motion-field/stills/favicon.png"><title>BRUMA — Motion Tuning</title><link rel="stylesheet" href="./panel.css"></head><body>
+<iframe id="site" title="BRUMA Gallery"></iframe>
+<aside aria-label="Motion Tuning"><header><strong>Motion Tuning</strong><button id="collapse" aria-expanded="true">Свернуть</button><button id="hide" title="Вернуть панель — Alt+M или обновить страницу">Скрыть</button></header>
+<div id="body"><label>Профиль <output id="profile"></output></label>
+<button id="compare" aria-pressed="false">Сравнить с исходным</button>
+<label>Перейти <select id="jump" disabled><option value="">Выбрать сцену…</option></select></label>
+<section id="groups"></section><footer><button id="reset">Reset All</button><button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden></footer>
+<small>Alt+M или обновление страницы возвращает скрытую панель.</small><output id="status" role="status"></output></div></aside>
+<script type="module" src="./panel.js"></script></body></html>

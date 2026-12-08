@@ -33,7 +33,7 @@ export default defineConfig(({ command, isPreview, mode }) => {
     base: command === 'build' || isPreview ? '/' + (demo?.repo ?? 'bruma-gallery') + '/' : '/',
     plugins: [noStoreDevDocuments()],
     ...(command === 'serve' && !isPreview ? {
-      server: { proxy: { '/gallery-playground/': 'http://127.0.0.1:5199' } },
+      server: { proxy: { '/motion-field/': 'http://127.0.0.1:5197', '/gallery-playground/': 'http://127.0.0.1:5199' } },
     } : {}),
     ...(demo ? {
       build: {
