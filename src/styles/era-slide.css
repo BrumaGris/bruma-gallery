@@ -50,8 +50,19 @@
   grid-area: era;
 }
 
+/* Match the ink edge of the small "Era" label in General Sans Medium. */
+#era-01, #era-02, #era-05, .era-slide[data-era="precision"] {
+  --era-initial-bearing: 0.078em; /* D, P */
+}
+
+.era-slide[data-era="control"] {
+  --era-initial-bearing: 0.036em; /* C */
+}
+
 .era-slide__title {
   --type-size: min(var(--type-h2-size), var(--era-title-fit, 28cqi));
+  position: relative;
+  inset-inline-start: calc(0.078 * var(--type-text-1-size) - var(--era-initial-bearing));
 }
 
 .era-slide__exhibit {
