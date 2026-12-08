@@ -43,6 +43,8 @@ export function createLibrary(onChange) {
   const pixels = new Map();
   let queue = [];
   let preparedLayout, preparedArea;
+  let preview;
+  let lastLookahead;
   let loading = 0;
   let renderer;
   const slots = new Map();
@@ -87,17 +89,27 @@ export function createLibrary(onChange) {
     preparedLayout = undefined;
   }
   replace([]);
+  const sheet = new Image();
+  sheet.fetchPriority = 'high';
+  sheet.src = import.meta.env.BASE_URL + 'stills/field-preview.jpg';
+  sheet.decode().then(() => {
+    renderer?.setPreview(sheet);
+    preview = sheet;
+    onChange();
+  }).catch(() => {}); // Individual photographs remain available if the sheet fails.
 
   return {
     replace,
     attach(next) {
       renderer = next;
+      if (renderer && preview) renderer.setPreview(preview);
       if (renderer) for (const [id, image] of pixels) renderer.upload(slots.get(id), image);
     },
-    prepare(layout, area) {
-      if (layout === preparedLayout && area.firstColumn === preparedArea.firstColumn &&
+    prepare(layout, area, lookahead = 4) {
+      if (layout === preparedLayout && lookahead === lastLookahead && area.firstColumn === preparedArea.firstColumn &&
           area.lastColumn === preparedArea.lastColumn && area.firstRow === preparedArea.firstRow &&
           area.lastRow === preparedArea.lastRow) return;
+      lastLookahead = lookahead;
       preparedLayout = layout;
       preparedArea = { ...area };
       const visible = new Set();
@@ -105,8 +117,8 @@ export function createLibrary(onChange) {
       for (let y = area.firstRow; y <= area.lastRow; y++) {
         const row = y * layout.columns;
         for (let x = area.firstColumn; x <= area.lastColumn; x++) visible.add(layout.cells[row + x]);
-        for (let x = Math.max(0, area.firstColumn - 2); x < area.firstColumn; x++) nearby.add(layout.cells[row + x]);
-        for (let x = area.lastColumn + 1; x <= Math.min(layout.columns - 1, area.lastColumn + 2); x++) nearby.add(layout.cells[row + x]);
+        for (let x = Math.max(0, area.firstColumn - Math.max(2, -lookahead)); x < area.firstColumn; x++) nearby.add(layout.cells[row + x]);
+        for (let x = area.lastColumn + 1; x <= Math.min(layout.columns - 1, area.lastColumn + Math.max(2, lookahead)); x++) nearby.add(layout.cells[row + x]);
       }
       queue = [...new Set([...visible, ...nearby])].map((index) => works[index]);
       drain();
@@ -122,6 +134,7 @@ export function createLibrary(onChange) {
     layer(index) {
       const id = works[index].id;
       if (ready.has(id)) return slots.get(id);
+      if (preview && index < collection.length) return textureLayers + index;
       if (failed.has(id)) return slots.get(collection.find((work) => ready.has(work.id))?.id) ?? 0;
       return 0;
     },

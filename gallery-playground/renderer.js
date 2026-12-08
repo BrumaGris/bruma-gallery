@@ -17,6 +17,7 @@ precision highp float;
 precision highp usampler2D;
 precision highp sampler2DArray;
 uniform sampler2DArray pictures;
+uniform sampler2D previews;
 uniform usampler2D cells;
 uniform ivec2 shape;
 uniform sampler2D hoveredCells;
@@ -34,6 +35,18 @@ in vec2 field;
 in vec2 screenPoint;
 out vec4 color;
 vec2 mirrorUV(vec2 uv) { return clamp(1.0 - abs(1.0 - uv), 0.0, 1.0); }
+vec3 samplePicture(vec2 uv, float layer) {
+  uv = mirrorUV(uv);
+  if (layer >= ${textureLayers}.0) {
+    // The preview sheet follows test-stills.json order, with 16 square tiles per row.
+    int index = int(layer) - ${textureLayers};
+    vec2 sheetSize = vec2(textureSize(previews, 0));
+    float side = sheetSize.x / 16.0;
+    vec2 origin = vec2(index % 16, index / 16) * side;
+    return texture(previews, (origin + 0.5 + uv * (side - 1.0)) / sheetSize).rgb;
+  }
+  return texture(pictures, vec3(uv, layer)).rgb;
+}
 vec4 shadeCell(vec2 position, vec2 dx, vec2 dy, vec2 dispersion, float edge) {
   vec2 size = vec2(shape);
   // Reflect the fractional overscan at the two ends of the finite gallery.
@@ -54,10 +67,10 @@ vec4 shadeCell(vec2 position, vec2 dx, vec2 dy, vec2 dispersion, float edge) {
   float highlight = hover * hoverStyle.x;
   uv.y += hover * hoverStyle.y;
   vec3 pixel = seed ? textureGrad(seedPicture, mirrorUV(uv), dx, dy).rgb
-    : texture(pictures, vec3(mirrorUV(uv), layer)).rgb;
+    : samplePicture(uv, layer);
   if (!seed && edge > 0.0 && chroma.x > 0.0) {
-    pixel.r = texture(pictures, vec3(mirrorUV(uv + dispersion), layer)).r;
-    pixel.b = texture(pictures, vec3(mirrorUV(uv - dispersion), layer)).b;
+    pixel.r = samplePicture(uv + dispersion, layer).r;
+    pixel.b = samplePicture(uv - dispersion, layer).b;
   }
   vec3 picture = mix(pixel, vec3(1), highlight);
   float alpha = visible * mix(reveal.w, 1.0, visible);
@@ -153,6 +166,13 @@ export function createRenderer(canvas, mesh, layers) {
   context.fillStyle = '#e6e5e3';
   context.fillRect(0, 0, resolution, resolution);
 
+  const previews = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE4);
+  gl.bindTexture(gl.TEXTURE_2D, previews);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.uniform1i(uniform('previews'), 4);
   const lookup = gl.createTexture();
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, lookup);
@@ -191,6 +211,10 @@ export function createRenderer(canvas, mesh, layers) {
 
   return {
     upload,
+    setPreview(sheet) {
+      gl.activeTexture(gl.TEXTURE4);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet);
+    },
     clearSeed,
     uploadSeed(video) {
       gl.activeTexture(gl.TEXTURE2);
@@ -233,6 +257,7 @@ export function createRenderer(canvas, mesh, layers) {
     },
     dispose() {
       gl.deleteTexture(atlas);
+      gl.deleteTexture(previews);
       gl.deleteTexture(lookup);
       gl.deleteTexture(hoverLookup);
       gl.deleteTexture(seedPicture);
@@ -250,6 +275,15 @@ export function createFlatRenderer(canvas, mesh) {
   let layers;
   return {
     flat: true,
+    setPreview(sheet) {
+      const side = sheet.width / 16;
+      for (let i = 0; i < 16 * sheet.height / side; i++) {
+        const tile = document.createElement('canvas');
+        tile.width = tile.height = side;
+        tile.getContext('2d').drawImage(sheet, (i % 16) * side, Math.floor(i / 16) * side, side, side, 0, 0, side, side);
+        images.set(textureLayers + i, tile);
+      }
+    },
     upload(layer, image) { images.set(layer, image); },
     setLayout(next, nextLayers) { layout = next; layers = nextLayers; },
     draw({ levels, brightness, lift }, bounds, width, height, size, entrance, exit) {

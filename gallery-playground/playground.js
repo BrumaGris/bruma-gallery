@@ -389,6 +389,11 @@ function render(now) {
     if (footerRoute.moving) schedule();
     return;
   }
+  if (exhibitionFrame?.hidden && entrance.active) {
+    library.prepare(layout, prepareEntranceGeometry().area);
+    previousFrame = undefined;
+    return;
+  }
   previousFrame = now;
   if (!leaving && (!entrance.active || entrance.ready)) move(now, dt);
   else if (!leaving) {
@@ -414,7 +419,11 @@ function render(now) {
     cursorPan.x, cursorPan.y);
   if (entrance.active) entrance.placeEye(mesh, rect);
   if (!renderer.flat) entrance.updateSeed(renderer, state?.seedVisible === false ? null : state?.seed, bounds);
-  if (!warmArea || entrance.ready) library.prepare(layout, bounds);
+  if (!warmArea || entrance.ready) {
+    const direction = Math.sign(velocity) || driftDirection;
+    const columnsAhead = Math.min(layout.columns, 4 + Math.ceil(Math.abs(velocity) * 0.6 / settings.size));
+    library.prepare(layout, bounds, direction * columnsAhead);
+  }
   if (updateLayers) {
     renderer.setLayout(layout, layout.cells.map((index) => library.layer(index)), hoverPixels);
     updateLayers = false;

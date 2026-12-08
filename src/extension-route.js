@@ -103,7 +103,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
     rotation = undefined;
     position = next;
     enterPending = false;
-    if (next >= route.length - 2) warmGallery();
+    if (next >= route.length - 4) warmGallery();
     const { exhibit } = route[position];
     precision.style.removeProperty('inline-size');
     renderer.settle(exhibit);
