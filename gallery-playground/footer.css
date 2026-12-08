@@ -136,7 +136,8 @@
   .gallery-footer__content { padding-inline: 0; }
 
   .gallery-footer__title {
-    max-inline-size: min-content;
+    --footer-title-line-width: min-content;
+    max-inline-size: var(--footer-title-line-width);
     font-size: clamp(48px, 11.33334dvh, 68px);
   }
 

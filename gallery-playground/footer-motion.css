@@ -32,6 +32,14 @@
   text-box: trim-both cap alphabetic;
 }
 
+/* Scrambled glyphs can be wider than the final wordmark. Keep the same line
+   count as the static title, centering each frame independently of its width. */
+.gallery-footer[data-motion] .gallery-footer__title .gallery-footer__scramble {
+  inline-size: var(--footer-title-line-width, max-content);
+  inset-inline: 50% auto;
+  translate: -50% 0;
+}
+
 .gallery-footer__images .gallery-footer__trail {
   display: none;
 }

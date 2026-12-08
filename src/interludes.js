@@ -85,6 +85,8 @@ export function createInterludes(overlay) {
     const config = interludes[index];
     const phase = lower === 0 ? 'opening' : 'closing';
     const settings = config[phase];
+    // Loading a new source resets playbackRate to defaultPlaybackRate.
+    video.defaultPlaybackRate = settings.playbackRate;
     video.playbackRate = settings.playbackRate;
     prepare(index, true);
     active = { index, config, phase, settings, from, lower, direction,
