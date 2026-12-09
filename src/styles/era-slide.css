@@ -145,6 +145,12 @@
   overflow-anchor: none;
 }
 
+/* Keep translated text above both scene backgrounds and below the media. */
+:root[data-inter-era-transition] :is(#era-01, #era-02) .era-slide__information {
+  position: relative;
+  z-index: 1;
+}
+
 :root[data-inter-era-transition] .era-slide__media {
   z-index: 2;
 }
