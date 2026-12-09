@@ -29,29 +29,25 @@ function release(video) {
   queueMicrotask(drain);
 }
 
-function poster(video, state) {
+export function preparePoster(video) {
   const name = video.dataset.poster;
-  if (!name || (name === state.posterName && state.poster)) return;
+  if (!name) return;
+  const state = records.get(video) ?? observe(video);
+  if (name === state.posterName && state.poster) return;
   state.posterName = name;
   state.posterReady = false;
   video.removeAttribute('poster');
   const image = new Image();
-  state.poster = new Promise((resolve) => {
-    image.onload = () => {
-      if (state.posterName !== name) {
-        resolve(false);
-        return;
-      }
-      video.poster = image.src;
-      state.posterReady = true;
-      resolve(true);
-    };
-    image.onerror = () => {
-      if (state.posterName === name) state.poster = undefined;
-      resolve(false);
-    };
-  });
   image.src = import.meta.env.BASE_URL + 'images/exhibits/' + name;
+  state.poster = image.decode().then(() => {
+    if (state.posterName !== name) return false;
+    video.poster = image.src;
+    state.posterReady = true;
+    return true;
+  }, () => {
+    if (state.posterName === name) state.poster = undefined;
+    return false;
+  });
 }
 
 function observe(video) {
@@ -112,7 +108,6 @@ function start(video, { src, play, immediate, warmFrame = false }) {
   const template = video.querySelector('template');
   const replace = src && video.getAttribute('src') !== src;
   const reload = template || state.failed || video.error;
-  poster(video, state);
 
   state.play = play;
   state.warmFrame = warmFrame;
@@ -133,6 +128,7 @@ function start(video, { src, play, immediate, warmFrame = false }) {
 }
 
 export function prepareMedia(video, { src, play = false, immediate = play, warmFrame = false } = {}) {
+  preparePoster(video);
   const state = records.get(video);
   const same = !src || video.getAttribute('src') === src;
   if (!immediate) {

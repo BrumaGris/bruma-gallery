@@ -7,6 +7,7 @@ import { lockOpeningScroll } from './opening-scroll-lock.js';
 const COUNT_SMOOTHING_DURATION = 600;
 const MAX_FRAME_STEP = 40;
 const CRITICAL_RESOURCE_TIMEOUT = 7000;
+const NEXT_SCREEN_WAIT = 1500;
 const COMPLETED_VALUE_HOLD = 120;
 const MENU_SCRAMBLE_DURATION = 450;
 const SCROLL_SCRAMBLE_IN_DURATION = 650;
@@ -16,7 +17,7 @@ function markOpening(name, detail) {
   if (import.meta.env.DEV) performance.mark('opening:' + name, { detail });
 }
 
-export function playHeroIntro(hero, onInteractive, upcoming) {
+export function playHeroIntro(hero, onInteractive, upcoming, target) {
   const unlockScroll = lockOpeningScroll();
   markOpening('start');
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -69,39 +70,40 @@ export function playHeroIntro(hero, onInteractive, upcoming) {
   const criticalResources = Object.values(critical);
   const nextScreens = upcoming.map(() => ({ fraction: 0 }));
   let warming = false;
+  const nextScreenEvents = new AbortController();
+  let nextScreenDeadline;
+  let nextScreenWaitElapsed = false;
   let openingReadyForRoute;
   let openingReason;
   function warmNextScreens() {
     if (warming) return;
     warming = true;
+    if (target) {
+      target.autoplay = false;
+      prepareMedia(target, { immediate: true });
+    }
+    if (!upcoming.length) return;
+    nextScreenDeadline = setTimeout(() => {
+      nextScreenWaitElapsed = true;
+      checkReadiness();
+    }, NEXT_SCREEN_WAIT);
     upcoming.forEach((media, index) => {
       const item = nextScreens[index];
-      const events = new AbortController();
-      let timeout;
-      function complete() {
-        clearTimeout(timeout);
-        events.abort();
-        item.done = true;
-        checkReadiness();
-      }
       function inspect() {
-        const target = Math.min(2, media.duration || 2);
+        if (item.done) return;
+        const bufferTarget = Math.min(2, media.duration || 2);
         const buffered = media.buffered;
         const seconds = buffered.length && buffered.start(0) < 0.1 ? buffered.end(0) : 0;
-        const fraction = Math.min(1, seconds / target);
-        if (fraction > item.fraction) {
-          item.fraction = fraction;
-          clearTimeout(timeout);
-          timeout = setTimeout(complete, 20000);
-        }
-        if (fraction >= 0.999 && media.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) complete();
+        item.fraction = Math.min(1, seconds / bufferTarget);
+        item.done = item.fraction >= 0.999 && media.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA;
+        if (item.done) checkReadiness();
         else scheduleCount();
       }
+
       media.autoplay = false;
       for (const name of ['progress', 'loadeddata', 'canplay', 'canplaythrough']) {
-        media.addEventListener(name, inspect, { signal: events.signal });
+        media.addEventListener(name, inspect, { signal: nextScreenEvents.signal });
       }
-      timeout = setTimeout(complete, 20000);
       prepareMedia(media, { immediate: true });
       inspect();
     });
@@ -152,6 +154,8 @@ export function playHeroIntro(hero, onInteractive, upcoming) {
     outcome = mode;
     hero.dataset.openingOutcome = mode;
     clearTimeout(deadline);
+    clearTimeout(nextScreenDeadline);
+    nextScreenEvents.abort();
     if (reducedMotion) document.removeEventListener('visibilitychange', onVisibilityChange);
     markOpening('ready', { mode, reason });
     settleOpening();
@@ -186,7 +190,9 @@ export function playHeroIntro(hero, onInteractive, upcoming) {
         openingReason = playbackFailure ?? 'critical-resource-error';
       }
       if (critical.eyePlayback.ready || openingReadyForRoute) warmNextScreens();
-      if (!outcome && openingReadyForRoute && nextScreens.every(item => item.done)) finish(openingReadyForRoute, openingReason);
+      if (!outcome && openingReadyForRoute && (nextScreenWaitElapsed || nextScreens.every(item => item.done))) {
+        finish(openingReadyForRoute, openingReason);
+      }
     }
     scheduleCount();
   }

@@ -66,12 +66,17 @@ const eye = hero.querySelector('.hero__eye');
 const exhibition = document.querySelector('.exhibition-title');
 const product = document.querySelector('#era-05');
 const productVideo = product.querySelector('video');
+const linkedEra = new URLSearchParams(location.search).get('era');
+const extensionSlides = lateExhibits.slice(1).map((item, index) => createExtensionSlide(prompt, item, index + 1));
+const linkedVideos = { dream: exhibits.firstVideo, prompt: promptExhibits.firstVideo, product: productVideo };
+const linkedVideo = Object.hasOwn(linkedVideos, linkedEra) ? linkedVideos[linkedEra] : undefined;
+const openingTarget = linkedVideo ?? extensionSlides.find((slide) => slide.dataset.era === linkedEra)?.querySelector('video');
 
 function enableExhibition(setScrollPrompt, playMenuLabel) {
   cubeObserver.observe(cube);
   exhibitObserver.observe(exhibitMedia);
   const stage = document.querySelector('#gallery-extension');
-  stage.append(...lateExhibits.slice(1).map((item, index) => createExtensionSlide(prompt, item, index + 1)));
+  stage.append(...extensionSlides);
   productVideo.autoplay = false;
   extension = createExtensionRoute(stage, document.querySelector('#gallery-rift'), prompt, exhibits, promptExhibits, product);
   const interEra = createInterEraTransition(era, prompt, exhibits, promptExhibits);
@@ -117,7 +122,6 @@ function enableExhibition(setScrollPrompt, playMenuLabel) {
     footerRequest = new AbortController();
     navigateToEra(event.detail, footerRequest.signal);
   });
-  const linkedEra = new URLSearchParams(location.search).get('era');
   if (linkedEra) navigateToEra(linkedEra, new AbortController().signal);
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) prepareMedia(eye, { play: true });
@@ -147,5 +151,5 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).get('scene') ===
   }).observe(product);
 } else {
   root.dataset.sceneTransition = 'loading';
-  playHeroIntro(hero, enableExhibition, [cube, exhibits.currentVideo]);
+  playHeroIntro(hero, enableExhibition, openingTarget ? [] : [cube, exhibits.currentVideo], openingTarget);
 }

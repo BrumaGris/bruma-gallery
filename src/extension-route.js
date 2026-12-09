@@ -2,7 +2,7 @@ import { approvedMotion } from './exhibition-motion.js';
 import { createCubeStage, createPrecisionWidthSync } from './cube-stage.js';
 import { cubeTransitions as cube } from './cube-config.js';
 import { createInterludes } from './interludes.js';
-import { hasPlaybackHeadroom, mediaFailed, mediaPresentable, pauseMedia, prepareMedia, waitForMediaPresentation } from './media-loader.js';
+import { hasPlaybackHeadroom, mediaFailed, mediaPresentable, pauseMedia, prepareMedia, preparePoster, waitForMediaPresentation } from './media-loader.js';
 
 // A rift is two edges sharing the same visible exhibit on either side.
 const route = [
@@ -32,8 +32,16 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
   });
 
   const lab = import.meta.env.DEV && window.frameElement && new URLSearchParams(location.search).has('motion-session') && parent.motionLab;
+  const productVideo = renderer.videos.at(-1);
   let galleryFrame;
   let enterPending = false;
+
+  function resumePendingGallery() {
+    if (enterPending) enterGallery();
+  }
+
+  productVideo.addEventListener('loadeddata', resumePendingGallery);
+  document.querySelector('#menu-popup').addEventListener('close', resumePendingGallery);
 
   function warmGallery() {
     if (galleryFrame) return;
@@ -64,8 +72,10 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
   function enterGallery() {
     warmGallery();
     const start = galleryFrame?.contentWindow.startExhibitionGallery;
-    enterPending = !start;
-    if (!start) return;
+    // The Gallery samples this player into a canvas, so keep PRODUCT's poster visible until then.
+    enterPending = !start || productVideo.readyState < HTMLMediaElement.HAVE_CURRENT_DATA ||
+      root.hasAttribute('data-menu-open');
+    if (enterPending) return;
     galleryFrame.dataset.preparing = '';
     galleryFrame.hidden = false;
     stage.inert = true;
@@ -96,6 +106,8 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
 
   function prepareNext() {
     const { exhibit } = route[position];
+    const previous = route[position - 1];
+    if (previous) preparePoster(video(previous.exhibit));
     if (exhibit === 3 && position === 3) rifts.prepare(1);
     else if (position < edges.length) prepare(route[position + 1].exhibit);
   }
@@ -141,9 +153,7 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
         settle(position);
         return;
       }
-      const productReady = config !== cube.precisionToProduct || state.direction < 0 ||
-        pair[1].readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || mediaFailed(pair[1]);
-      if (productReady && pair.every(mediaPresentable)) {
+      if (pair.every(mediaPresentable)) {
         if (preference.matches) {
           settle(edge + Number(state.direction > 0));
           return;
@@ -260,8 +270,10 @@ export function createExtensionRoute(stage, overlay, prompt, dreamStack, promptS
       root.toggleAttribute('data-era-arrived', !opening && !preference.matches);
       root.toggleAttribute('data-prompt-arrived', toPrompt);
       promptStack.showFirst({ play: toPrompt });
-      if (toPrompt) dreamStack.showLast({ play: false });
-      else dreamStack.showFirst({ play: !opening });
+      if (toPrompt) {
+        dreamStack.showLast({ play: false });
+        preparePoster(dreamStack.lastVideo);
+      } else dreamStack.showFirst({ play: !opening });
       window.scrollTo({ top: opening ? 0 : (toPrompt ? prompt : dream).offsetTop, behavior: 'instant' });
       return true;
     },
