@@ -234,12 +234,35 @@ export function propagationEase(progress) {
   return progress <= 0.5 ? value : 1 - value;
 }
 
+function palettePenalties(images) {
+  const size = images.length;
+  const penalties = new Uint8Array(size * size);
+  for (let i = 0; i < size; i++) {
+    const a = images[i].palette;
+    if (!a) continue;
+    for (let j = 0; j < i; j++) {
+      const b = images[j].palette;
+      if (!b) continue;
+      const distance = Math.abs(a[0] - b[0]) + 2 * (Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]));
+      const penalty = Math.max(0, 14 - distance);
+      penalties[i * size + j] = penalties[j * size + i] = penalty;
+    }
+  }
+  return penalties;
+}
+
 export function makeLayout(columns, rows, images, seed) {
   const cells = new Uint16Array(columns * rows);
   if (!images.length) return { columns, rows, cells };
-  const radius = 4;
+  const radius = 6;
   const counts = new Uint16Array(images.length);
-  const distances = new Uint8Array(images.length);
+  const repetitions = new Map();
+  const repetitionOf = images.map(({ duplicateGroup }, index) => {
+    const key = duplicateGroup ?? index;
+    if (!repetitions.has(key)) repetitions.set(key, repetitions.size);
+    return repetitions.get(key);
+  });
+  const distances = new Uint8Array(repetitions.size);
   // Separate related photographs even when they are different files.
   const series = new Map();
   const groupOf = images.map(({ series: name }) => {
@@ -247,8 +270,10 @@ export function makeLayout(columns, rows, images, seed) {
     if (!series.has(name)) series.set(name, series.size);
     return series.get(name);
   });
-  const seriesRadius = 2;
+  const seriesRadius = 3;
   const seriesDistances = new Uint8Array(series.size);
+  const penalties = palettePenalties(images);
+  const neighbours = [];
   const choices = [];
   let state = seed | 0;
   function random() {
@@ -259,33 +284,41 @@ export function makeLayout(columns, rows, images, seed) {
     for (let x = 0; x < columns; x++) {
       distances.fill(radius + 1);
       seriesDistances.fill(seriesRadius + 1);
+      neighbours.length = 0;
       for (let row = Math.max(0, y - radius); row <= y; row++) {
         const last = row === y ? x - 1 : Math.min(columns - 1, x + radius);
         for (let column = Math.max(0, x - radius); column <= last; column++) {
           const index = cells[row * columns + column];
           const distance = Math.max(y - row, Math.abs(x - column));
-          distances[index] = Math.min(distances[index], distance);
+          const repetition = repetitionOf[index];
+          distances[repetition] = Math.min(distances[repetition], distance);
+          if (distance === 1) neighbours.push(index);
           const group = groupOf[index];
           if (group >= 0 && distance < seriesDistances[group]) seriesDistances[group] = distance;
         }
       }
 
-      // Prefer a new image outside the local neighbourhood, then randomize equally used choices.
+      // Spread duplicates and series first, then vary the colours between adjacent cells.
       choices.length = 0;
       let furthest = 0;
       let bestSeriesDistance = 0;
       let leastUsed = Infinity;
+      let bestPalettePenalty = Infinity;
       for (let index = 0; index < images.length; index++) {
-        const distance = distances[index];
+        const distance = distances[repetitionOf[index]];
         const used = counts[index];
         const group = groupOf[index];
         const gap = group < 0 ? seriesRadius + 1 : seriesDistances[group];
         if (distance < furthest) continue;
         if (distance === furthest && (gap < bestSeriesDistance || (gap === bestSeriesDistance && used > leastUsed))) continue;
-        if (distance !== furthest || gap !== bestSeriesDistance || used !== leastUsed) choices.length = 0;
+        const penalty = neighbours.reduce((sum, neighbour) => sum + penalties[index * images.length + neighbour], 0);
+        const betterSpacing = distance !== furthest || gap !== bestSeriesDistance || used !== leastUsed;
+        if (!betterSpacing && penalty > bestPalettePenalty) continue;
+        if (betterSpacing || penalty < bestPalettePenalty) choices.length = 0;
         bestSeriesDistance = gap;
         furthest = distance;
         leastUsed = used;
+        bestPalettePenalty = penalty;
         choices.push(index);
       }
       const selected = choices[Math.floor(random() * choices.length)];

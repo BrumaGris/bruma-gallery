@@ -1,1321 +1,2885 @@
 [
   {
-    "id": "test/4867cf94953f",
-    "file": "test/4867cf94953f.webp",
-    "source": "img_0011.png"
+    "id": "test/img_0001",
+    "file": "test/img_0001.webp",
+    "source": "0_0 (1).png",
+    "version": "d4ed29970573",
+    "series": "designed-landscapes",
+    "palette": [
+      51,
+      0,
+      3
+    ]
   },
   {
-    "id": "test/1a75252f91e2",
-    "file": "test/1a75252f91e2.webp",
-    "source": "img_0082.jpg"
+    "id": "test/img_0002",
+    "file": "test/img_0002.webp",
+    "source": "0_0 (2).png",
+    "version": "f3d35be92dc1",
+    "series": "mouths-and-lips",
+    "palette": [
+      52,
+      -1,
+      2
+    ]
   },
   {
-    "id": "test/0b2728f1e486",
-    "file": "test/0b2728f1e486.webp",
-    "source": "img_0231.jpg"
+    "id": "test/img_0003",
+    "file": "test/img_0003.webp",
+    "source": "0_0 (3).png",
+    "version": "7a47c8ae5bc2",
+    "palette": [
+      67,
+      1,
+      0
+    ]
   },
   {
-    "id": "test/eb6c06c0d397",
-    "file": "test/eb6c06c0d397.webp",
-    "source": "img_0151.webp"
+    "id": "test/img_0004",
+    "file": "test/img_0004.webp",
+    "source": "0_0 (4).png",
+    "version": "87fa8881d0db",
+    "series": "surreal-feet",
+    "palette": [
+      45,
+      -4,
+      -7
+    ]
   },
   {
-    "id": "test/30b358dccd8c",
-    "file": "test/30b358dccd8c.webp",
-    "source": "img_0205.jpg"
+    "id": "test/img_0005",
+    "file": "test/img_0005.webp",
+    "source": "0_0.png",
+    "version": "2c6db78cb256",
+    "series": "stylized-masks",
+    "palette": [
+      74,
+      0,
+      -4
+    ]
   },
   {
-    "id": "test/fb793661a04a",
-    "file": "test/fb793661a04a.webp",
-    "source": "img_0234.jpg",
-    "series": "soft-sculpture"
+    "id": "test/img_0006",
+    "file": "test/img_0006.webp",
+    "source": "0_1 (1).png",
+    "version": "6b5159e6e24b",
+    "series": "pale-figures",
+    "palette": [
+      59,
+      -1,
+      4
+    ]
   },
   {
-    "id": "test/842e33ff54b6",
-    "file": "test/842e33ff54b6.webp",
-    "source": "img_0228.jpg"
+    "id": "test/img_0007",
+    "file": "test/img_0007.webp",
+    "source": "0_1 (2).png",
+    "version": "5a89486a3601",
+    "series": "pale-figures",
+    "palette": [
+      56,
+      -1,
+      -2
+    ]
   },
   {
-    "id": "test/df396473d79c",
-    "file": "test/df396473d79c.webp",
-    "source": "img_0039.png",
-    "series": "mechanical-eyes"
+    "id": "test/img_0008",
+    "file": "test/img_0008.webp",
+    "source": "0_1 (3).png",
+    "version": "3e0a13ddbadb",
+    "series": "stylized-masks",
+    "palette": [
+      72,
+      2,
+      2
+    ]
   },
   {
-    "id": "test/b016c5a05c99",
-    "file": "test/b016c5a05c99.webp",
-    "source": "img_0181.jpg"
+    "id": "test/img_0009",
+    "file": "test/img_0009.webp",
+    "source": "0_1 (4).png",
+    "version": "6f47642a617f",
+    "series": "stylized-masks",
+    "palette": [
+      54,
+      0,
+      0
+    ]
   },
   {
-    "id": "test/846b1b9f9552",
-    "file": "test/846b1b9f9552.webp",
-    "source": "img_0085.jpg",
-    "series": "veiled-figures"
+    "id": "test/img_0010",
+    "file": "test/img_0010.webp",
+    "source": "0_1 (5).png",
+    "version": "4f1d2424fbc5",
+    "series": "face-closeups",
+    "palette": [
+      66,
+      1,
+      -2
+    ]
   },
   {
-    "id": "test/5675f307b81f",
-    "file": "test/5675f307b81f.webp",
-    "source": "img_0046.png"
+    "id": "test/img_0011",
+    "file": "test/img_0011.webp",
+    "source": "0_1 (6).png",
+    "version": "82b18e0a69cf",
+    "series": "prismatic-figures",
+    "palette": [
+      31,
+      -1,
+      1
+    ]
   },
   {
-    "id": "test/6094ea9bde3d",
-    "file": "test/6094ea9bde3d.webp",
-    "source": "img_0043.png"
+    "id": "test/img_0012",
+    "file": "test/img_0012.webp",
+    "source": "0_1 (7).png",
+    "version": "0e037ee216ca",
+    "series": "neon-devices",
+    "palette": [
+      49,
+      8,
+      4
+    ]
   },
   {
-    "id": "test/a3d8fdb33b3e",
-    "file": "test/a3d8fdb33b3e.webp",
-    "source": "img_0047.png",
-    "series": "snow-birds"
+    "id": "test/img_0013",
+    "file": "test/img_0013.webp",
+    "source": "0_1 (8).png",
+    "version": "a40f081c27f7",
+    "series": "mouths-and-lips",
+    "palette": [
+      60,
+      3,
+      2
+    ]
   },
   {
-    "id": "test/5c0ba601602a",
-    "file": "test/5c0ba601602a.webp",
-    "source": "img_0235.jpg"
+    "id": "test/img_0014",
+    "file": "test/img_0014.webp",
+    "source": "0_1 (9).png",
+    "version": "fb00095c1557",
+    "series": "red-flowers",
+    "duplicateGroup": "variants-14",
+    "palette": [
+      70,
+      1,
+      2
+    ]
   },
   {
-    "id": "test/32f257af5433",
-    "file": "test/32f257af5433.webp",
-    "source": "img_0019.png",
-    "series": "dusk-ruins"
+    "id": "test/img_0015",
+    "file": "test/img_0015.webp",
+    "source": "0_1.png",
+    "version": "58b95bb22097",
+    "palette": [
+      49,
+      -1,
+      2
+    ]
   },
   {
-    "id": "test/5795ff092827",
-    "file": "test/5795ff092827.webp",
-    "source": "img_0102.jpg",
-    "series": "fashion-masks"
+    "id": "test/img_0016",
+    "file": "test/img_0016.webp",
+    "source": "0_2 (1).png",
+    "version": "887462398b2e",
+    "series": "pale-figures",
+    "palette": [
+      50,
+      0,
+      0
+    ]
   },
   {
-    "id": "test/bb1f0b856197",
-    "file": "test/bb1f0b856197.webp",
-    "source": "img_0240.png"
+    "id": "test/img_0017",
+    "file": "test/img_0017.webp",
+    "source": "0_2 (2).png",
+    "version": "abea4a551748",
+    "series": "red-flowers",
+    "duplicateGroup": "variants-14",
+    "palette": [
+      79,
+      0,
+      -2
+    ]
   },
   {
-    "id": "test/1933e96df0ac",
-    "file": "test/1933e96df0ac.webp",
-    "source": "img_0038.png",
-    "series": "mechanical-eyes"
+    "id": "test/img_0018",
+    "file": "test/img_0018.webp",
+    "source": "0_2.png",
+    "version": "bc8595ea5da3",
+    "palette": [
+      54,
+      0,
+      0
+    ]
   },
   {
-    "id": "test/cc9b19c105c8",
-    "file": "test/cc9b19c105c8.webp",
-    "source": "img_0025.png",
-    "series": "dusk-ruins"
+    "id": "test/img_0019",
+    "file": "test/img_0019.webp",
+    "source": "0_3 (1).png",
+    "version": "d402e9911f2b",
+    "series": "face-closeups",
+    "palette": [
+      72,
+      0,
+      2
+    ]
   },
   {
-    "id": "test/db56855a3e6c",
-    "file": "test/db56855a3e6c.webp",
-    "source": "img_0103.jpg",
-    "series": "glossy-mouths"
+    "id": "test/img_0020",
+    "file": "test/img_0020.webp",
+    "source": "0_3 (2).png",
+    "version": "5c8e1004edb7",
+    "palette": [
+      30,
+      -1,
+      0
+    ]
   },
   {
-    "id": "test/4167afc540f9",
-    "file": "test/4167afc540f9.webp",
-    "source": "img_0015.png"
+    "id": "test/img_0021",
+    "file": "test/img_0021.webp",
+    "source": "0_3 (3).png",
+    "version": "d36c99545951",
+    "series": "surreal-feet",
+    "palette": [
+      56,
+      -4,
+      -4
+    ]
   },
   {
-    "id": "test/3b05ef207829",
-    "file": "test/3b05ef207829.webp",
-    "source": "img_0070.jpg"
+    "id": "test/img_0022",
+    "file": "test/img_0022.webp",
+    "source": "0_3 (4).png",
+    "version": "b477776ee45b",
+    "series": "cats-and-creatures",
+    "palette": [
+      78,
+      9,
+      -1
+    ]
   },
   {
-    "id": "test/b3cd41dfafc8",
-    "file": "test/b3cd41dfafc8.webp",
-    "source": "img_0060.jpg"
+    "id": "test/img_0023",
+    "file": "test/img_0023.webp",
+    "source": "0_3.png",
+    "version": "4c9ed6764541",
+    "palette": [
+      71,
+      0,
+      2
+    ]
   },
   {
-    "id": "test/740c94b9dfa7",
-    "file": "test/740c94b9dfa7.webp",
-    "source": "img_0058.png",
-    "series": "resting-portrait"
+    "id": "test/img_0024",
+    "file": "test/img_0024.webp",
+    "source": "bone.png",
+    "version": "112d1dbe3264",
+    "series": "surreal-feet",
+    "palette": [
+      83,
+      -9,
+      -4
+    ]
   },
   {
-    "id": "test/5d6c51b8a49d",
-    "file": "test/5d6c51b8a49d.webp",
-    "source": "img_0017.png",
-    "series": "golden-arcades"
+    "id": "test/img_0025",
+    "file": "test/img_0025.webp",
+    "source": "img_0001.png",
+    "version": "7157ae94dae0",
+    "series": "pale-figures",
+    "palette": [
+      81,
+      0,
+      -1
+    ]
   },
   {
-    "id": "test/a8d4b8ec4616",
-    "file": "test/a8d4b8ec4616.webp",
-    "source": "img_0146.jpg"
+    "id": "test/img_0026",
+    "file": "test/img_0026.webp",
+    "source": "img_0002.png",
+    "version": "6df6a432a6ae",
+    "series": "face-closeups",
+    "palette": [
+      48,
+      1,
+      2
+    ]
   },
   {
-    "id": "test/af122217969b",
-    "file": "test/af122217969b.webp",
-    "source": "img_0210.jpg"
+    "id": "test/img_0027",
+    "file": "test/img_0027.webp",
+    "source": "img_0003.png",
+    "version": "91fac039201f",
+    "series": "stylized-masks",
+    "palette": [
+      43,
+      0,
+      -1
+    ]
   },
   {
-    "id": "test/5d02426cdb91",
-    "file": "test/5d02426cdb91.webp",
-    "source": "img_0004.png"
+    "id": "test/img_0028",
+    "file": "test/img_0028.webp",
+    "source": "img_0004.png",
+    "version": "d4163b09d169",
+    "series": "prismatic-figures",
+    "palette": [
+      64,
+      -1,
+      2
+    ]
   },
   {
-    "id": "test/d30a578c973d",
-    "file": "test/d30a578c973d.webp",
-    "source": "img_0123.jpg",
-    "series": "fashion-masks"
-  },
-  {
-    "id": "test/7551c3e68500",
-    "file": "test/7551c3e68500.webp",
-    "source": "img_0238.png"
-  },
-  {
-    "id": "test/fda9d0a15102",
-    "file": "test/fda9d0a15102.webp",
-    "source": "img_0142.jpg"
-  },
-  {
-    "id": "test/20c70f2bbd04",
-    "file": "test/20c70f2bbd04.webp",
-    "source": "img_0163.png"
-  },
-  {
-    "id": "test/097f276abeec",
-    "file": "test/097f276abeec.webp",
-    "source": "img_0166.png",
-    "series": "bright-cats"
-  },
-  {
-    "id": "test/0c72f0f68b61",
-    "file": "test/0c72f0f68b61.webp",
-    "source": "img_0130.jpg"
-  },
-  {
-    "id": "test/e244c18a8bae",
-    "file": "test/e244c18a8bae.webp",
-    "source": "img_0218.jpg"
-  },
-  {
-    "id": "test/afa5e87d7063",
-    "file": "test/afa5e87d7063.webp",
-    "source": "img_0204.jpg"
-  },
-  {
-    "id": "test/31e5ab07789e",
-    "file": "test/31e5ab07789e.webp",
-    "source": "img_0170.png"
-  },
-  {
-    "id": "test/da65fa836134",
-    "file": "test/da65fa836134.webp",
-    "source": "img_0093.jpg"
-  },
-  {
-    "id": "test/13963be19e9f",
-    "file": "test/13963be19e9f.webp",
-    "source": "img_0083.jpg",
-    "series": "chrome-retro"
-  },
-  {
-    "id": "test/3f4df7c2002b",
-    "file": "test/3f4df7c2002b.webp",
-    "source": "img_0139.jpg",
-    "series": "liminal-architecture"
-  },
-  {
-    "id": "test/e71c7ffbbbd6",
-    "file": "test/e71c7ffbbbd6.webp",
-    "source": "img_0037.png",
-    "series": "mechanical-eyes"
-  },
-  {
-    "id": "test/c4c1509220e1",
-    "file": "test/c4c1509220e1.webp",
-    "source": "img_0105.png"
-  },
-  {
-    "id": "test/16394c0145ec",
-    "file": "test/16394c0145ec.webp",
-    "source": "img_0002.png"
-  },
-  {
-    "id": "test/86aa73e0033c",
-    "file": "test/86aa73e0033c.webp",
-    "source": "img_0089.gif"
-  },
-  {
-    "id": "test/b540c3b9ab39",
-    "file": "test/b540c3b9ab39.webp",
-    "source": "img_0226.jpg"
-  },
-  {
-    "id": "test/5b29256d723c",
-    "file": "test/5b29256d723c.webp",
-    "source": "img_0183.jpg",
-    "series": "soft-sculpture"
-  },
-  {
-    "id": "test/d1b035fde616",
-    "file": "test/d1b035fde616.webp",
-    "source": "img_0074.png"
-  },
-  {
-    "id": "test/2bb3b8f52cb7",
-    "file": "test/2bb3b8f52cb7.webp",
-    "source": "img_0096.jpg",
-    "series": "veiled-figures"
-  },
-  {
-    "id": "test/78a3ee1e97fe",
-    "file": "test/78a3ee1e97fe.webp",
-    "source": "img_0115.jpg",
-    "series": "liminal-architecture"
-  },
-  {
-    "id": "test/619e0115bf5e",
-    "file": "test/619e0115bf5e.webp",
-    "source": "img_0175.jpg",
-    "series": "soft-sculpture"
-  },
-  {
-    "id": "test/ee6555531e05",
-    "file": "test/ee6555531e05.webp",
-    "source": "img_0161.png",
-    "series": "chrome-retro"
-  },
-  {
-    "id": "test/98bc21277a36",
-    "file": "test/98bc21277a36.webp",
-    "source": "img_0087.jpg",
-    "series": "veiled-figures"
-  },
-  {
-    "id": "test/a4427caf57e4",
-    "file": "test/a4427caf57e4.webp",
-    "source": "img_0031.png"
-  },
-  {
-    "id": "test/b372c642e843",
-    "file": "test/b372c642e843.webp",
-    "source": "img_0199.jpg"
-  },
-  {
-    "id": "test/57bc83254127",
-    "file": "test/57bc83254127.webp",
-    "source": "img_0021.png",
-    "series": "shoreline-chair"
-  },
-  {
-    "id": "test/5a606c569524",
-    "file": "test/5a606c569524.webp",
-    "source": "img_0090.png"
-  },
-  {
-    "id": "test/7eaf6da2c2a7",
-    "file": "test/7eaf6da2c2a7.webp",
+    "id": "test/img_0029",
+    "file": "test/img_0029.webp",
     "source": "img_0006.png",
-    "series": "suspended-screens"
+    "version": "8ac260722a40",
+    "series": "hanging-screens",
+    "duplicateGroup": "variants-29",
+    "palette": [
+      91,
+      0,
+      0
+    ]
   },
   {
-    "id": "test/acb468af6ab7",
-    "file": "test/acb468af6ab7.webp",
-    "source": "img_0140.jpg"
-  },
-  {
-    "id": "test/6784c1e7a41d",
-    "file": "test/6784c1e7a41d.webp",
-    "source": "img_0072.jpg",
-    "series": "glossy-mouths"
-  },
-  {
-    "id": "test/35c93d54240c",
-    "file": "test/35c93d54240c.webp",
-    "source": "img_0111.png",
-    "series": "webbed-structures"
-  },
-  {
-    "id": "test/c12fc3185e74",
-    "file": "test/c12fc3185e74.webp",
-    "source": "img_0016.png",
-    "series": "golden-arcades"
-  },
-  {
-    "id": "test/72138ddbe5dc",
-    "file": "test/72138ddbe5dc.webp",
-    "source": "img_0191.jpg"
-  },
-  {
-    "id": "test/a59a4f9baf37",
-    "file": "test/a59a4f9baf37.webp",
-    "source": "img_0104.jpg",
-    "series": "green-landscapes"
-  },
-  {
-    "id": "test/63d2d0fac1e3",
-    "file": "test/63d2d0fac1e3.webp",
-    "source": "img_0094.jpg"
-  },
-  {
-    "id": "test/d06f96980d17",
-    "file": "test/d06f96980d17.webp",
-    "source": "img_0108.jpg",
-    "series": "green-landscapes"
-  },
-  {
-    "id": "test/74a19f3ee25a",
-    "file": "test/74a19f3ee25a.webp",
-    "source": "img_0095.png"
-  },
-  {
-    "id": "test/c61ae6e61526",
-    "file": "test/c61ae6e61526.webp",
-    "source": "img_0157.jpg",
-    "series": "iridescent-bodies"
-  },
-  {
-    "id": "test/928bfc6855ac",
-    "file": "test/928bfc6855ac.webp",
-    "source": "img_0208.jpg",
-    "series": "green-landscapes"
-  },
-  {
-    "id": "test/e4730f649efb",
-    "file": "test/e4730f649efb.webp",
-    "source": "img_0153.jpg",
-    "series": "neon-objects"
-  },
-  {
-    "id": "test/d5e02f93774c",
-    "file": "test/d5e02f93774c.webp",
+    "id": "test/img_0030",
+    "file": "test/img_0030.webp",
     "source": "img_0007.png",
-    "series": "suspended-screens"
-  },
-  {
-    "id": "test/f601be6a3cbd",
-    "file": "test/f601be6a3cbd.webp",
-    "source": "img_0211.jpg",
-    "series": "liminal-architecture"
-  },
-  {
-    "id": "test/cc22391a0c84",
-    "file": "test/cc22391a0c84.webp",
-    "source": "img_0052.png"
-  },
-  {
-    "id": "test/d5e0ac1b24d3",
-    "file": "test/d5e0ac1b24d3.webp",
-    "source": "img_0143.jpg",
-    "series": "liminal-architecture"
-  },
-  {
-    "id": "test/1393ffe4ed01",
-    "file": "test/1393ffe4ed01.webp",
-    "source": "img_0138.jpg",
-    "series": "veiled-figures"
-  },
-  {
-    "id": "test/ab068dfe4006",
-    "file": "test/ab068dfe4006.webp",
-    "source": "img_0178.jpg"
-  },
-  {
-    "id": "test/85d8feb24fb0",
-    "file": "test/85d8feb24fb0.webp",
-    "source": "img_0190.jpg",
-    "series": "glossy-mouths"
-  },
-  {
-    "id": "test/699f8595108d",
-    "file": "test/699f8595108d.webp",
-    "source": "img_0171.jpg"
-  },
-  {
-    "id": "test/02b5b46a7349",
-    "file": "test/02b5b46a7349.webp",
-    "source": "img_0195.jpg"
-  },
-  {
-    "id": "test/f5d77e65b1f3",
-    "file": "test/f5d77e65b1f3.webp",
-    "source": "img_0203.jpg"
-  },
-  {
-    "id": "test/fa926eb8bc61",
-    "file": "test/fa926eb8bc61.webp",
-    "source": "img_0201.jpg"
-  },
-  {
-    "id": "test/47da8ce16a21",
-    "file": "test/47da8ce16a21.webp",
-    "source": "img_0222.jpg",
-    "series": "suspended-screens"
-  },
-  {
-    "id": "test/52ba34cd484e",
-    "file": "test/52ba34cd484e.webp",
-    "source": "img_0207.jpg",
-    "series": "liminal-architecture"
-  },
-  {
-    "id": "test/78429e969934",
-    "file": "test/78429e969934.webp",
-    "source": "img_0112.png",
-    "series": "webbed-structures"
-  },
-  {
-    "id": "test/117fcd4d5236",
-    "file": "test/117fcd4d5236.webp",
-    "source": "img_0067.jpg",
-    "series": "fashion-masks"
-  },
-  {
-    "id": "test/901b7d5fd6db",
-    "file": "test/901b7d5fd6db.webp",
-    "source": "img_0172.jpg"
-  },
-  {
-    "id": "test/f8cf153670b4",
-    "file": "test/f8cf153670b4.webp",
-    "source": "img_0148.jpg",
-    "series": "neon-objects"
-  },
-  {
-    "id": "test/f1e5a9a834df",
-    "file": "test/f1e5a9a834df.webp",
-    "source": "img_0197.jpg",
-    "series": "optical-portraits"
-  },
-  {
-    "id": "test/3efcfb639a89",
-    "file": "test/3efcfb639a89.webp",
-    "source": "img_0005.png",
-    "series": "suspended-screens"
-  },
-  {
-    "id": "test/75879d44a7c0",
-    "file": "test/75879d44a7c0.webp",
-    "source": "img_0020.png"
-  },
-  {
-    "id": "test/d204da2110ea",
-    "file": "test/d204da2110ea.webp",
-    "source": "img_0180.jpg",
-    "series": "optical-portraits"
-  },
-  {
-    "id": "test/c34f6a0e1cf4",
-    "file": "test/c34f6a0e1cf4.webp",
-    "source": "img_0185.jpg",
-    "series": "veiled-figures"
-  },
-  {
-    "id": "test/dd63fa395970",
-    "file": "test/dd63fa395970.webp",
-    "source": "img_0009.png",
-    "series": "dusk-ruins"
-  },
-  {
-    "id": "test/f5d2e6bac5ed",
-    "file": "test/f5d2e6bac5ed.webp",
-    "source": "img_0036.png"
-  },
-  {
-    "id": "test/44abff295d81",
-    "file": "test/44abff295d81.webp",
-    "source": "img_0134.jpg",
-    "series": "iridescent-bodies"
-  },
-  {
-    "id": "test/0fc2942132ab",
-    "file": "test/0fc2942132ab.webp",
-    "source": "img_0173.jpg",
-    "series": "optical-portraits"
-  },
-  {
-    "id": "test/bacf7ae5396a",
-    "file": "test/bacf7ae5396a.webp",
-    "source": "img_0213.jpg"
-  },
-  {
-    "id": "test/852b47cb305b",
-    "file": "test/852b47cb305b.webp",
-    "source": "img_0194.jpg",
-    "series": "green-landscapes"
-  },
-  {
-    "id": "test/d9ed32e6267b",
-    "file": "test/d9ed32e6267b.webp",
-    "source": "img_0071.jpg"
-  },
-  {
-    "id": "test/22dc1687ba96",
-    "file": "test/22dc1687ba96.webp",
-    "source": "img_0212.jpg",
-    "series": "liminal-architecture"
-  },
-  {
-    "id": "test/5fc1fb64f02f",
-    "file": "test/5fc1fb64f02f.webp",
-    "source": "img_0051.gif"
-  },
-  {
-    "id": "test/8f5cd08842a4",
-    "file": "test/8f5cd08842a4.webp",
-    "source": "img_0030.png"
-  },
-  {
-    "id": "test/aa5a53e5cd1d",
-    "file": "test/aa5a53e5cd1d.webp",
-    "source": "img_0176.jpg",
-    "series": "soft-sculpture"
-  },
-  {
-    "id": "test/27dc72d1e239",
-    "file": "test/27dc72d1e239.webp",
-    "source": "img_0110.jpg",
-    "series": "optical-portraits"
-  },
-  {
-    "id": "test/421a52fdec3b",
-    "file": "test/421a52fdec3b.webp",
-    "source": "img_0232.jpg",
-    "series": "iridescent-bodies"
-  },
-  {
-    "id": "test/641ccb86a987",
-    "file": "test/641ccb86a987.webp",
-    "source": "img_0215.jpg",
-    "series": "soft-sculpture"
-  },
-  {
-    "id": "test/e8e6a1afb5b4",
-    "file": "test/e8e6a1afb5b4.webp",
-    "source": "img_0068.jpg"
-  },
-  {
-    "id": "test/d4ef2e8c3bd8",
-    "file": "test/d4ef2e8c3bd8.webp",
-    "source": "img_0024.png",
-    "series": "resting-portrait"
-  },
-  {
-    "id": "test/b69d5be6e6a1",
-    "file": "test/b69d5be6e6a1.webp",
-    "source": "img_0144.gif",
-    "series": "neon-objects"
-  },
-  {
-    "id": "test/9f5a99ce4b1e",
-    "file": "test/9f5a99ce4b1e.webp",
-    "source": "img_0133.jpg"
-  },
-  {
-    "id": "test/ac5409d1daa4",
-    "file": "test/ac5409d1daa4.webp",
-    "source": "img_0141.jpg"
-  },
-  {
-    "id": "test/ac684c5c6830",
-    "file": "test/ac684c5c6830.webp",
-    "source": "img_0224.jpg",
-    "series": "liminal-architecture"
-  },
-  {
-    "id": "test/f7d1655ae83d",
-    "file": "test/f7d1655ae83d.webp",
-    "source": "img_0192.jpg",
-    "series": "neon-objects"
-  },
-  {
-    "id": "test/b2bfe597d46e",
-    "file": "test/b2bfe597d46e.webp",
-    "source": "img_0114.gif"
-  },
-  {
-    "id": "test/fddd4dc2d06c",
-    "file": "test/fddd4dc2d06c.webp",
-    "source": "img_0186.jpg",
-    "series": "mechanical-eyes"
-  },
-  {
-    "id": "test/b8438628fa0a",
-    "file": "test/b8438628fa0a.webp",
-    "source": "img_0044.png"
-  },
-  {
-    "id": "test/e726cb534f5f",
-    "file": "test/e726cb534f5f.webp",
-    "source": "img_0086.jpg"
-  },
-  {
-    "id": "test/adf30d744d9c",
-    "file": "test/adf30d744d9c.webp",
-    "source": "img_0230.jpg"
-  },
-  {
-    "id": "test/f385008cda13",
-    "file": "test/f385008cda13.webp",
-    "source": "img_0056.jpg"
-  },
-  {
-    "id": "test/45de345f69ee",
-    "file": "test/45de345f69ee.webp",
-    "source": "img_0177.jpg",
-    "series": "green-landscapes"
-  },
-  {
-    "id": "test/ffe712d0d8d0",
-    "file": "test/ffe712d0d8d0.webp",
-    "source": "img_0097.jpg"
-  },
-  {
-    "id": "test/6ae41ccd2e2b",
-    "file": "test/6ae41ccd2e2b.webp",
-    "source": "img_0080.png",
-    "series": "webbed-structures"
-  },
-  {
-    "id": "test/712ba73095d7",
-    "file": "test/712ba73095d7.webp",
-    "source": "img_0169.png",
-    "series": "neon-objects"
-  },
-  {
-    "id": "test/8768ff1024ef",
-    "file": "test/8768ff1024ef.webp",
-    "source": "img_0063.jpg",
-    "series": "fashion-masks"
-  },
-  {
-    "id": "test/15461df196cb",
-    "file": "test/15461df196cb.webp",
-    "source": "img_0214.jpg",
-    "series": "optical-portraits"
-  },
-  {
-    "id": "test/885f1ece403c",
-    "file": "test/885f1ece403c.webp",
-    "source": "img_0109.jpg",
-    "series": "fashion-masks"
-  },
-  {
-    "id": "test/d7d905bbab03",
-    "file": "test/d7d905bbab03.webp",
-    "source": "img_0014.png",
-    "series": "dusk-ruins"
-  },
-  {
-    "id": "test/3586c4ac6ca2",
-    "file": "test/3586c4ac6ca2.webp",
-    "source": "img_0066.gif",
-    "series": "glossy-mouths"
-  },
-  {
-    "id": "test/dfe11dbc4609",
-    "file": "test/dfe11dbc4609.webp",
-    "source": "img_0135.jpg"
-  },
-  {
-    "id": "test/27bbf8d65d97",
-    "file": "test/27bbf8d65d97.webp",
-    "source": "img_0023.png",
-    "series": "shoreline-chair"
-  },
-  {
-    "id": "test/22319fac5e3c",
-    "file": "test/22319fac5e3c.webp",
-    "source": "img_0079.png"
-  },
-  {
-    "id": "test/31399b3781c6",
-    "file": "test/31399b3781c6.webp",
-    "source": "img_0233.jpg"
-  },
-  {
-    "id": "test/91fa52e361c4",
-    "file": "test/91fa52e361c4.webp",
-    "source": "img_0118.jpg",
-    "series": "veiled-figures"
-  },
-  {
-    "id": "test/457e7974a3e5",
-    "file": "test/457e7974a3e5.webp",
-    "source": "img_0033.png"
-  },
-  {
-    "id": "test/5fd5cd8ba0a5",
-    "file": "test/5fd5cd8ba0a5.webp",
-    "source": "img_0092.jpg"
-  },
-  {
-    "id": "test/ee2b80702b2d",
-    "file": "test/ee2b80702b2d.webp",
-    "source": "img_0084.png"
-  },
-  {
-    "id": "test/11fc1cad8d33",
-    "file": "test/11fc1cad8d33.webp",
-    "source": "img_0159.png",
-    "series": "chrome-retro"
-  },
-  {
-    "id": "test/951558311970",
-    "file": "test/951558311970.webp",
-    "source": "img_0064.png"
-  },
-  {
-    "id": "test/d9adcb88a99c",
-    "file": "test/d9adcb88a99c.webp",
-    "source": "img_0075.png"
-  },
-  {
-    "id": "test/de13ba222d5f",
-    "file": "test/de13ba222d5f.webp",
-    "source": "img_0126.jpg",
-    "series": "iridescent-bodies"
-  },
-  {
-    "id": "test/9106f771c43e",
-    "file": "test/9106f771c43e.webp",
-    "source": "img_0216.jpg"
-  },
-  {
-    "id": "test/37f28c5631fd",
-    "file": "test/37f28c5631fd.webp",
-    "source": "img_0188.jpg",
-    "series": "iridescent-bodies"
-  },
-  {
-    "id": "test/7cd48ae8d7be",
-    "file": "test/7cd48ae8d7be.webp",
-    "source": "img_0050.jpg",
-    "series": "snow-birds"
-  },
-  {
-    "id": "test/53b055671378",
-    "file": "test/53b055671378.webp",
-    "source": "img_0013.png"
-  },
-  {
-    "id": "test/d2244c98f7c9",
-    "file": "test/d2244c98f7c9.webp",
-    "source": "img_0045.png"
-  },
-  {
-    "id": "test/1e7de0794993",
-    "file": "test/1e7de0794993.webp",
-    "source": "img_0189.jpg",
-    "series": "soft-sculpture"
-  },
-  {
-    "id": "test/cbdc0fb76b73",
-    "file": "test/cbdc0fb76b73.webp",
-    "source": "img_0220.jpg",
-    "series": "iridescent-bodies"
-  },
-  {
-    "id": "test/ed3fea79339a",
-    "file": "test/ed3fea79339a.webp",
-    "source": "img_0098.jpg"
-  },
-  {
-    "id": "test/73b09f7e2074",
-    "file": "test/73b09f7e2074.webp",
-    "source": "img_0106.jpg"
-  },
-  {
-    "id": "test/e01111e2c429",
-    "file": "test/e01111e2c429.webp",
-    "source": "img_0198.jpg",
-    "series": "liminal-architecture"
-  },
-  {
-    "id": "test/4d060087ee52",
-    "file": "test/4d060087ee52.webp",
-    "source": "img_0167.png",
-    "series": "neon-objects"
-  },
-  {
-    "id": "test/aa334874ed3a",
-    "file": "test/aa334874ed3a.webp",
-    "source": "img_0179.jpg"
-  },
-  {
-    "id": "test/ebb21e7019f6",
-    "file": "test/ebb21e7019f6.webp",
-    "source": "img_0100.jpg"
-  },
-  {
-    "id": "test/befd6b0b1abd",
-    "file": "test/befd6b0b1abd.webp",
-    "source": "img_0147.jpg",
-    "series": "soft-sculpture"
-  },
-  {
-    "id": "test/4d2cdef47a5f",
-    "file": "test/4d2cdef47a5f.webp",
-    "source": "img_0041.png",
-    "series": "mechanical-eyes"
-  },
-  {
-    "id": "test/eed49e1e7e61",
-    "file": "test/eed49e1e7e61.webp",
-    "source": "img_0158.jpg"
-  },
-  {
-    "id": "test/fe6d39fa6d85",
-    "file": "test/fe6d39fa6d85.webp",
-    "source": "img_0202.jpg",
-    "series": "veiled-figures"
-  },
-  {
-    "id": "test/7bfa67ac1435",
-    "file": "test/7bfa67ac1435.webp",
-    "source": "img_0076.jpeg"
-  },
-  {
-    "id": "test/2d3d93c809ef",
-    "file": "test/2d3d93c809ef.webp",
-    "source": "img_0196.jpg",
-    "series": "glossy-mouths"
-  },
-  {
-    "id": "test/f0883b8ff0e4",
-    "file": "test/f0883b8ff0e4.webp",
-    "source": "img_0225.jpg",
-    "series": "neon-objects"
-  },
-  {
-    "id": "test/9b250f3c14f5",
-    "file": "test/9b250f3c14f5.webp",
-    "source": "img_0206.jpg",
-    "series": "green-landscapes"
-  },
-  {
-    "id": "test/34142628d435",
-    "file": "test/34142628d435.webp",
-    "source": "img_0145.jpg",
-    "series": "glossy-mouths"
-  },
-  {
-    "id": "test/562ccdad7d55",
-    "file": "test/562ccdad7d55.webp",
-    "source": "img_0184.jpg",
-    "series": "iridescent-bodies"
-  },
-  {
-    "id": "test/2cbde5d964d6",
-    "file": "test/2cbde5d964d6.webp",
-    "source": "img_0018.png",
-    "series": "golden-arcades"
-  },
-  {
-    "id": "test/dd1104101bee",
-    "file": "test/dd1104101bee.webp",
-    "source": "img_0223.jpg",
-    "series": "chrome-retro"
-  },
-  {
-    "id": "test/6f8911743488",
-    "file": "test/6f8911743488.webp",
-    "source": "img_0088.jpg",
-    "series": "veiled-figures"
-  },
-  {
-    "id": "test/6e7faf0b5b38",
-    "file": "test/6e7faf0b5b38.webp",
-    "source": "img_0193.jpg"
-  },
-  {
-    "id": "test/be3fc3c9bd88",
-    "file": "test/be3fc3c9bd88.webp",
-    "source": "img_0150.webp",
-    "series": "bright-cats"
-  },
-  {
-    "id": "test/e377263a9b24",
-    "file": "test/e377263a9b24.webp",
-    "source": "img_0154.png"
-  },
-  {
-    "id": "test/78005a464a9c",
-    "file": "test/78005a464a9c.webp",
-    "source": "img_0010.png",
-    "series": "dusk-ruins"
-  },
-  {
-    "id": "test/e76021f9706f",
-    "file": "test/e76021f9706f.webp",
-    "source": "img_0059.jpg"
-  },
-  {
-    "id": "test/4930f38f6013",
-    "file": "test/4930f38f6013.webp",
-    "source": "img_0032.png"
-  },
-  {
-    "id": "test/b9942437a264",
-    "file": "test/b9942437a264.webp",
-    "source": "img_0132.jpg",
-    "series": "iridescent-bodies"
-  },
-  {
-    "id": "test/48db31a46834",
-    "file": "test/48db31a46834.webp",
-    "source": "img_0156.png",
-    "series": "liminal-architecture"
-  },
-  {
-    "id": "test/1b63429fc967",
-    "file": "test/1b63429fc967.webp",
-    "source": "img_0162.png",
-    "series": "chrome-retro"
-  },
-  {
-    "id": "test/6b9f5b2ccf75",
-    "file": "test/6b9f5b2ccf75.webp",
-    "source": "img_0062.jpg"
-  },
-  {
-    "id": "test/e5dd7bd0cdf6",
-    "file": "test/e5dd7bd0cdf6.webp",
-    "source": "img_0122.jpg"
-  },
-  {
-    "id": "test/6ac3cee50ccc",
-    "file": "test/6ac3cee50ccc.webp",
-    "source": "img_0026.png"
-  },
-  {
-    "id": "test/eb338285ef90",
-    "file": "test/eb338285ef90.webp",
-    "source": "img_0221.jpg"
-  },
-  {
-    "id": "test/a26364cee575",
-    "file": "test/a26364cee575.webp",
-    "source": "img_0200.jpg"
-  },
-  {
-    "id": "test/ebbe9be97ba2",
-    "file": "test/ebbe9be97ba2.webp",
-    "source": "img_0057.jpg"
-  },
-  {
-    "id": "test/0e190d39d924",
-    "file": "test/0e190d39d924.webp",
-    "source": "img_0149.jpg"
-  },
-  {
-    "id": "test/bf7879415032",
-    "file": "test/bf7879415032.webp",
-    "source": "img_0077.jpg"
-  },
-  {
-    "id": "test/f4b7251fea7a",
-    "file": "test/f4b7251fea7a.webp",
-    "source": "img_0081.png"
-  },
-  {
-    "id": "test/130326891fdc",
-    "file": "test/130326891fdc.webp",
-    "source": "img_0091.jpg"
-  },
-  {
-    "id": "test/ffe90b7757fe",
-    "file": "test/ffe90b7757fe.webp",
-    "source": "img_0101.jpg",
-    "series": "green-landscapes"
-  },
-  {
-    "id": "test/e9a3c7132793",
-    "file": "test/e9a3c7132793.webp",
-    "source": "img_0164.png"
-  },
-  {
-    "id": "test/f927c346731b",
-    "file": "test/f927c346731b.webp",
-    "source": "img_0137.jpeg"
-  },
-  {
-    "id": "test/00824810d9d8",
-    "file": "test/00824810d9d8.webp",
-    "source": "img_0155.png",
-    "series": "soft-sculpture"
-  },
-  {
-    "id": "test/d2646902a2c9",
-    "file": "test/d2646902a2c9.webp",
-    "source": "img_0116.jpg"
-  },
-  {
-    "id": "test/983eff8f0501",
-    "file": "test/983eff8f0501.webp",
-    "source": "img_0165.png",
-    "series": "chrome-retro"
-  },
-  {
-    "id": "test/4f5a3ab5c5d4",
-    "file": "test/4f5a3ab5c5d4.webp",
-    "source": "img_0127.jpg",
-    "series": "fashion-masks"
-  },
-  {
-    "id": "test/27482a47aa89",
-    "file": "test/27482a47aa89.webp",
-    "source": "img_0028.png",
-    "series": "ice-caverns"
-  },
-  {
-    "id": "test/f823a5097ab3",
-    "file": "test/f823a5097ab3.webp",
-    "source": "img_0239.png"
-  },
-  {
-    "id": "test/d420a122d7ce",
-    "file": "test/d420a122d7ce.webp",
-    "source": "img_0217.jpg",
-    "series": "soft-sculpture"
-  },
-  {
-    "id": "test/42cfb7b98891",
-    "file": "test/42cfb7b98891.webp",
-    "source": "img_0040.png"
-  },
-  {
-    "id": "test/384ca275f172",
-    "file": "test/384ca275f172.webp",
-    "source": "img_0121.jpg"
-  },
-  {
-    "id": "test/c26c10056a56",
-    "file": "test/c26c10056a56.webp",
-    "source": "img_0128.jpg"
-  },
-  {
-    "id": "test/742d355d1ac5",
-    "file": "test/742d355d1ac5.webp",
-    "source": "img_0027.png"
-  },
-  {
-    "id": "test/b06f466de066",
-    "file": "test/b06f466de066.webp",
-    "source": "img_0034.jpeg"
-  },
-  {
-    "id": "test/09fa1a204dd9",
-    "file": "test/09fa1a204dd9.webp",
-    "source": "img_0029.png",
-    "series": "ice-caverns"
-  },
-  {
-    "id": "test/3a039ed8a006",
-    "file": "test/3a039ed8a006.webp",
-    "source": "img_0099.png",
-    "series": "bright-cats"
-  },
-  {
-    "id": "test/87ea9113250a",
-    "file": "test/87ea9113250a.webp",
-    "source": "img_0042.png"
-  },
-  {
-    "id": "test/0d709792023b",
-    "file": "test/0d709792023b.webp",
-    "source": "img_0113.jpg"
-  },
-  {
-    "id": "test/8af61be114ad",
-    "file": "test/8af61be114ad.webp",
-    "source": "img_0219.jpg"
-  },
-  {
-    "id": "test/b7915df46bac",
-    "file": "test/b7915df46bac.webp",
-    "source": "img_0187.jpg",
-    "series": "veiled-figures"
-  },
-  {
-    "id": "test/62e0df3b6596",
-    "file": "test/62e0df3b6596.webp",
-    "source": "img_0049.jpg"
-  },
-  {
-    "id": "test/6bd3e300a3ad",
-    "file": "test/6bd3e300a3ad.webp",
-    "source": "img_0237.jpg",
-    "series": "optical-portraits"
-  },
-  {
-    "id": "test/9b6a646d956e",
-    "file": "test/9b6a646d956e.webp",
-    "source": "img_0136.jpg"
-  },
-  {
-    "id": "test/7780ef079169",
-    "file": "test/7780ef079169.webp",
-    "source": "img_0119.jpg"
-  },
-  {
-    "id": "test/65c5ce9af4a3",
-    "file": "test/65c5ce9af4a3.webp",
-    "source": "img_0003.png"
-  },
-  {
-    "id": "test/36116271e7d6",
-    "file": "test/36116271e7d6.webp",
-    "source": "img_0129.jpg",
-    "series": "veiled-figures"
-  },
-  {
-    "id": "test/662b99e93b8e",
-    "file": "test/662b99e93b8e.webp",
-    "source": "img_0209.jpg"
-  },
-  {
-    "id": "test/291c407892eb",
-    "file": "test/291c407892eb.webp",
-    "source": "img_0022.png",
-    "series": "ice-caverns"
-  },
-  {
-    "id": "test/f589b58969d4",
-    "file": "test/f589b58969d4.webp",
-    "source": "img_0107.png",
-    "series": "fashion-masks"
-  },
-  {
-    "id": "test/d921744da942",
-    "file": "test/d921744da942.webp",
+    "version": "4152215045d3",
+    "series": "hanging-screens",
+    "duplicateGroup": "variants-29",
+    "palette": [
+      86,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0031",
+    "file": "test/img_0031.webp",
     "source": "img_0008.png",
-    "series": "dusk-ruins"
+    "version": "b5aa90e7fa5b",
+    "series": "stone-ruins",
+    "palette": [
+      39,
+      0,
+      2
+    ]
   },
   {
-    "id": "test/6bcb5cf0cf61",
-    "file": "test/6bcb5cf0cf61.webp",
-    "source": "img_0168.png"
+    "id": "test/img_0032",
+    "file": "test/img_0032.webp",
+    "source": "img_0009.png",
+    "version": "cb0beaa5797b",
+    "series": "stone-ruins",
+    "palette": [
+      50,
+      0,
+      0
+    ]
   },
   {
-    "id": "test/61a9268e0151",
-    "file": "test/61a9268e0151.webp",
-    "source": "img_0160.png",
-    "series": "chrome-retro"
+    "id": "test/img_0033",
+    "file": "test/img_0033.webp",
+    "source": "img_0010.png",
+    "version": "e6aa0e566095",
+    "series": "stone-ruins",
+    "duplicateGroup": "variants-33",
+    "palette": [
+      46,
+      0,
+      1
+    ]
   },
   {
-    "id": "test/77db1e72c502",
-    "file": "test/77db1e72c502.webp",
+    "id": "test/img_0034",
+    "file": "test/img_0034.webp",
+    "source": "img_0011.png",
+    "version": "0a24b2638765",
+    "series": "stone-ruins",
+    "palette": [
+      40,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0035",
+    "file": "test/img_0035.webp",
     "source": "img_0012.png",
-    "series": "dusk-ruins"
+    "version": "a12bf3e60307",
+    "series": "stone-ruins",
+    "palette": [
+      41,
+      0,
+      2
+    ]
   },
   {
-    "id": "test/255ec765b466",
-    "file": "test/255ec765b466.webp",
-    "source": "img_0229.jpg",
-    "series": "veiled-figures"
+    "id": "test/img_0036",
+    "file": "test/img_0036.webp",
+    "source": "img_0013.png",
+    "version": "854765ac2549",
+    "series": "hanging-screens",
+    "palette": [
+      71,
+      -1,
+      -2
+    ]
   },
   {
-    "id": "test/3655df8e160f",
-    "file": "test/3655df8e160f.webp",
-    "source": "img_0078.jpg",
-    "series": "bright-cats"
+    "id": "test/img_0037",
+    "file": "test/img_0037.webp",
+    "source": "img_0014.png",
+    "version": "4770720c85c4",
+    "series": "stone-ruins",
+    "palette": [
+      65,
+      -1,
+      -1
+    ]
   },
   {
-    "id": "test/89358a1e7061",
-    "file": "test/89358a1e7061.webp",
-    "source": "img_0069.jpg",
-    "series": "liminal-architecture"
+    "id": "test/img_0038",
+    "file": "test/img_0038.webp",
+    "source": "img_0015.png",
+    "version": "77e608877ea3",
+    "series": "prismatic-figures",
+    "palette": [
+      71,
+      -1,
+      0
+    ]
   },
   {
-    "id": "test/26f5221b2002",
-    "file": "test/26f5221b2002.webp",
-    "source": "img_0117.jpg"
+    "id": "test/img_0039",
+    "file": "test/img_0039.webp",
+    "source": "img_0016.png",
+    "version": "f18ccebf9a06",
+    "series": "light-arcades",
+    "palette": [
+      75,
+      0,
+      2
+    ]
   },
   {
-    "id": "test/a9497121dbdb",
-    "file": "test/a9497121dbdb.webp",
-    "source": "img_0001.png"
+    "id": "test/img_0040",
+    "file": "test/img_0040.webp",
+    "source": "img_0017.png",
+    "version": "6d1c7e1d52ea",
+    "series": "light-arcades",
+    "palette": [
+      68,
+      1,
+      6
+    ]
   },
   {
-    "id": "test/8c0b64e55d19",
-    "file": "test/8c0b64e55d19.webp",
+    "id": "test/img_0041",
+    "file": "test/img_0041.webp",
+    "source": "img_0018.png",
+    "version": "af4706d21b83",
+    "series": "light-arcades",
+    "palette": [
+      86,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0042",
+    "file": "test/img_0042.webp",
+    "source": "img_0019.png",
+    "version": "606bd4de8e41",
+    "series": "stone-ruins",
+    "palette": [
+      36,
+      -1,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0043",
+    "file": "test/img_0043.webp",
+    "source": "img_0020.png",
+    "version": "6ee90ad2cfa4",
+    "series": "stone-ruins",
+    "palette": [
+      31,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0044",
+    "file": "test/img_0044.webp",
+    "source": "img_0021.png",
+    "version": "2182607b730d",
+    "series": "chairs-at-the-horizon",
+    "duplicateGroup": "variants-44",
+    "palette": [
+      71,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0045",
+    "file": "test/img_0045.webp",
+    "source": "img_0022.png",
+    "version": "7e7a247e3125",
+    "series": "icy-interiors",
+    "palette": [
+      47,
+      -3,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0046",
+    "file": "test/img_0046.webp",
+    "source": "img_0023.png",
+    "version": "834db17be475",
+    "series": "chairs-at-the-horizon",
+    "duplicateGroup": "variants-44",
+    "palette": [
+      64,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0047",
+    "file": "test/img_0047.webp",
+    "source": "img_0024.png",
+    "version": "274654f73062",
+    "series": "resting-portrait",
+    "duplicateGroup": "variants-47",
+    "palette": [
+      80,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0048",
+    "file": "test/img_0048.webp",
+    "source": "img_0025.png",
+    "version": "208cd7063c6e",
+    "series": "stone-ruins",
+    "duplicateGroup": "variants-33",
+    "palette": [
+      52,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0049",
+    "file": "test/img_0049.webp",
+    "source": "img_0026.png",
+    "version": "a43f240f781a",
+    "series": "sculptural-objects",
+    "palette": [
+      46,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0050",
+    "file": "test/img_0050.webp",
+    "source": "img_0027.png",
+    "version": "dcb042fa5681",
+    "series": "sculptural-objects",
+    "palette": [
+      50,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0051",
+    "file": "test/img_0051.webp",
+    "source": "img_0028.png",
+    "version": "5882ecceaf1f",
+    "series": "icy-interiors",
+    "palette": [
+      52,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "test/img_0052",
+    "file": "test/img_0052.webp",
+    "source": "img_0029.png",
+    "version": "b56a0fcdae2d",
+    "series": "icy-interiors",
+    "palette": [
+      49,
+      -1,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0053",
+    "file": "test/img_0053.webp",
+    "source": "img_0030.png",
+    "version": "bfa395b8285b",
+    "series": "retro-collage",
+    "palette": [
+      36,
+      -2,
+      -10
+    ]
+  },
+  {
+    "id": "test/img_0054",
+    "file": "test/img_0054.webp",
+    "source": "img_0031.png",
+    "version": "41d3c1e4b9f9",
+    "series": "retro-collage",
+    "palette": [
+      49,
+      -2,
+      8
+    ]
+  },
+  {
+    "id": "test/img_0055",
+    "file": "test/img_0055.webp",
+    "source": "img_0032.png",
+    "version": "33cd9b0ee27d",
+    "series": "retro-collage",
+    "palette": [
+      46,
+      1,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0056",
+    "file": "test/img_0056.webp",
+    "source": "img_0033.png",
+    "version": "e5a9b83f0279",
+    "series": "retro-collage",
+    "palette": [
+      49,
+      -5,
+      4
+    ]
+  },
+  {
+    "id": "test/img_0057",
+    "file": "test/img_0057.webp",
+    "source": "img_0034.jpeg",
+    "version": "e5eddbe7d7a9",
+    "palette": [
+      62,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0058",
+    "file": "test/img_0058.webp",
+    "source": "img_0035.png",
+    "version": "bff4134356b2",
+    "series": "designed-landscapes",
+    "palette": [
+      27,
+      -2,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0059",
+    "file": "test/img_0059.webp",
+    "source": "img_0036.png",
+    "version": "f58eae8fef62",
+    "series": "retro-collage",
+    "palette": [
+      67,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "test/img_0060",
+    "file": "test/img_0060.webp",
+    "source": "img_0037.png",
+    "version": "8a2b80b35fce",
+    "series": "iron-mechanisms",
+    "palette": [
+      48,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0061",
+    "file": "test/img_0061.webp",
+    "source": "img_0038.png",
+    "version": "5466a6f615a2",
+    "series": "iron-mechanisms",
+    "palette": [
+      47,
+      -2,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0062",
+    "file": "test/img_0062.webp",
+    "source": "img_0039.png",
+    "version": "712c6aff8514",
+    "series": "iron-mechanisms",
+    "palette": [
+      44,
+      -1,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0063",
+    "file": "test/img_0063.webp",
+    "source": "img_0040.png",
+    "version": "2b9b746f95bd",
+    "series": "face-closeups",
+    "palette": [
+      50,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0064",
+    "file": "test/img_0064.webp",
+    "source": "img_0041.png",
+    "version": "446a48698c7a",
+    "series": "eyes-and-apertures",
+    "palette": [
+      38,
+      -1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0065",
+    "file": "test/img_0065.webp",
+    "source": "img_0042.png",
+    "version": "df9d7af17b20",
+    "series": "iron-mechanisms",
+    "palette": [
+      47,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0066",
+    "file": "test/img_0066.webp",
+    "source": "img_0043.png",
+    "version": "dbf28f9f6ba1",
+    "series": "icy-interiors",
+    "palette": [
+      72,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0067",
+    "file": "test/img_0067.webp",
+    "source": "img_0044.png",
+    "version": "b8c7905bdb41",
+    "series": "iron-mechanisms",
+    "palette": [
+      52,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0068",
+    "file": "test/img_0068.webp",
+    "source": "img_0045.png",
+    "version": "855621f1041e",
+    "palette": [
+      47,
+      1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0069",
+    "file": "test/img_0069.webp",
+    "source": "img_0046.png",
+    "version": "91720d1579bc",
+    "series": "face-closeups",
+    "palette": [
+      73,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "test/img_0070",
+    "file": "test/img_0070.webp",
+    "source": "img_0047.png",
+    "version": "46cc98985fd4",
+    "series": "wintry-birds",
+    "duplicateGroup": "variants-70",
+    "palette": [
+      60,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0071",
+    "file": "test/img_0071.webp",
     "source": "img_0048.jpg",
-    "series": "mechanical-eyes"
+    "version": "209995446b69",
+    "series": "iron-mechanisms",
+    "palette": [
+      71,
+      0,
+      0
+    ]
   },
   {
-    "id": "test/ab7e9bfb9082",
-    "file": "test/ab7e9bfb9082.webp",
+    "id": "test/img_0072",
+    "file": "test/img_0072.webp",
+    "source": "img_0049.jpg",
+    "version": "a228c091bcc2",
+    "series": "pale-figures",
+    "palette": [
+      88,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0073",
+    "file": "test/img_0073.webp",
+    "source": "img_0050.jpg",
+    "version": "8e6800a4ce4c",
+    "series": "wintry-birds",
+    "duplicateGroup": "variants-70",
+    "palette": [
+      69,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0074",
+    "file": "test/img_0074.webp",
+    "source": "img_0051.jpeg",
+    "version": "3f05d4b6577b",
+    "series": "neon-devices",
+    "palette": [
+      52,
+      2,
+      -7
+    ]
+  },
+  {
+    "id": "test/img_0075",
+    "file": "test/img_0075.webp",
+    "source": "img_0052.png",
+    "version": "4997872013b0",
+    "series": "face-closeups",
+    "palette": [
+      52,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0076",
+    "file": "test/img_0076.webp",
+    "source": "img_0053.png",
+    "version": "b2a3c56f71e5",
+    "series": "retro-collage",
+    "palette": [
+      55,
+      2,
+      4
+    ]
+  },
+  {
+    "id": "test/img_0077",
+    "file": "test/img_0077.webp",
+    "source": "img_0054.png",
+    "version": "902433346890",
+    "series": "face-closeups",
+    "palette": [
+      84,
+      -4,
+      3
+    ]
+  },
+  {
+    "id": "test/img_0078",
+    "file": "test/img_0078.webp",
+    "source": "img_0055.jpg",
+    "version": "1b01d2cfc866",
+    "series": "face-closeups",
+    "palette": [
+      63,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0079",
+    "file": "test/img_0079.webp",
+    "source": "img_0056.jpeg",
+    "version": "10f0e8235af8",
+    "series": "designed-landscapes",
+    "palette": [
+      82,
+      0,
+      -5
+    ]
+  },
+  {
+    "id": "test/img_0080",
+    "file": "test/img_0080.webp",
+    "source": "img_0058.png",
+    "version": "fb9d433d0c1b",
+    "series": "resting-portrait",
+    "duplicateGroup": "variants-47",
+    "palette": [
+      77,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0081",
+    "file": "test/img_0081.webp",
+    "source": "img_0060.png",
+    "version": "1cda2d512d35",
+    "series": "designed-landscapes",
+    "palette": [
+      86,
+      -3,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0082",
+    "file": "test/img_0082.webp",
     "source": "img_0061.jpg",
-    "series": "webbed-structures"
+    "version": "83dcfcc3e680",
+    "series": "webbed-structures",
+    "palette": [
+      27,
+      0,
+      -2
+    ]
   },
   {
-    "id": "test/2dd68542f851",
-    "file": "test/2dd68542f851.webp",
-    "source": "img_0131.jpg"
+    "id": "test/img_0083",
+    "file": "test/img_0083.webp",
+    "source": "img_0064.png",
+    "version": "2eac2ae0f36f",
+    "series": "cats-and-creatures",
+    "palette": [
+      82,
+      -1,
+      -1
+    ]
   },
   {
-    "id": "test/e413809ee94d",
-    "file": "test/e413809ee94d.webp",
-    "source": "img_0152.png"
+    "id": "test/img_0084",
+    "file": "test/img_0084.webp",
+    "source": "img_0066.jpeg",
+    "version": "5f2b80da7fa5",
+    "series": "mouths-and-lips",
+    "palette": [
+      70,
+      9,
+      1
+    ]
   },
   {
-    "id": "test/70cb0d2f3f09",
-    "file": "test/70cb0d2f3f09.webp",
+    "id": "test/img_0085",
+    "file": "test/img_0085.webp",
+    "source": "img_0068.jpeg",
+    "version": "0d6ca674068a",
+    "palette": [
+      55,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0086",
+    "file": "test/img_0086.webp",
+    "source": "img_0068.png",
+    "version": "237259ddbc85",
+    "series": "designed-landscapes",
+    "palette": [
+      69,
+      -5,
+      -8
+    ]
+  },
+  {
+    "id": "test/img_0087",
+    "file": "test/img_0087.webp",
+    "source": "img_0069.png",
+    "version": "885ad8693dc5",
+    "series": "designed-landscapes",
+    "palette": [
+      73,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0088",
+    "file": "test/img_0088.webp",
+    "source": "img_0071_0220_gpt.png",
+    "version": "ae0b8cb7047e",
+    "series": "face-closeups",
+    "palette": [
+      76,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0089",
+    "file": "test/img_0089.webp",
     "source": "img_0073.png",
-    "series": "webbed-structures"
+    "version": "976bb847362f",
+    "series": "webbed-structures",
+    "palette": [
+      43,
+      0,
+      -2
+    ]
   },
   {
-    "id": "test/b962603ea8b1",
-    "file": "test/b962603ea8b1.webp",
-    "source": "img_0054.png"
+    "id": "test/img_0090",
+    "file": "test/img_0090.webp",
+    "source": "img_0074.png",
+    "version": "f67f9448fc18",
+    "palette": [
+      54,
+      4,
+      2
+    ]
   },
   {
-    "id": "test/be308ee56f34",
-    "file": "test/be308ee56f34.webp",
-    "source": "img_0227.jpg",
-    "series": "glossy-mouths"
+    "id": "test/img_0091",
+    "file": "test/img_0091.webp",
+    "source": "img_0075.png",
+    "version": "7b390693015d",
+    "series": "cats-and-creatures",
+    "palette": [
+      48,
+      14,
+      2
+    ]
   },
   {
-    "id": "test/f011ada58202",
-    "file": "test/f011ada58202.webp",
-    "source": "img_0120.jpg"
+    "id": "test/img_0092",
+    "file": "test/img_0092.webp",
+    "source": "img_0076.jpeg",
+    "version": "9db7078fec06",
+    "series": "designed-landscapes",
+    "palette": [
+      71,
+      -1,
+      0
+    ]
   },
   {
-    "id": "test/b677c0002521",
-    "file": "test/b677c0002521.webp",
-    "source": "img_0035.png"
+    "id": "test/img_0093",
+    "file": "test/img_0093.webp",
+    "source": "img_0078.jpeg",
+    "version": "8e2cb208cbde",
+    "series": "mouths-and-lips",
+    "palette": [
+      70,
+      3,
+      -1
+    ]
   },
   {
-    "id": "test/9054d48b24e6",
-    "file": "test/9054d48b24e6.webp",
-    "source": "img_0065.jpg"
+    "id": "test/img_0094",
+    "file": "test/img_0094.webp",
+    "source": "img_0079.png",
+    "version": "75c5f96b49b2",
+    "series": "stylized-masks",
+    "palette": [
+      59,
+      1,
+      3
+    ]
   },
   {
-    "id": "test/55d1598b7ef6",
-    "file": "test/55d1598b7ef6.webp",
-    "source": "img_0174.jpg",
-    "series": "soft-sculpture"
+    "id": "test/img_0095",
+    "file": "test/img_0095.webp",
+    "source": "img_0080.png",
+    "version": "2d5252b787e8",
+    "series": "webbed-structures",
+    "duplicateGroup": "variants-95",
+    "palette": [
+      41,
+      0,
+      -1
+    ]
   },
   {
-    "id": "test/dc721075da6c",
-    "file": "test/dc721075da6c.webp",
-    "source": "img_0182.jpg"
+    "id": "test/img_0096",
+    "file": "test/img_0096.webp",
+    "source": "img_0081.png",
+    "version": "88519c2aea45",
+    "series": "eyes-and-apertures",
+    "palette": [
+      61,
+      7,
+      3
+    ]
   },
   {
-    "id": "test/bf18a9064a99",
-    "file": "test/bf18a9064a99.webp",
-    "source": "img_0124.jpg"
+    "id": "test/img_0097",
+    "file": "test/img_0097.webp",
+    "source": "img_0084.png",
+    "version": "302a935074dd",
+    "series": "retro-collage",
+    "palette": [
+      74,
+      2,
+      4
+    ]
   },
   {
-    "id": "test/ae8d01fc755b",
-    "file": "test/ae8d01fc755b.webp",
-    "source": "img_0236.jpg"
+    "id": "test/img_0098",
+    "file": "test/img_0098.webp",
+    "source": "img_0090.png",
+    "version": "641926e2b067",
+    "series": "pale-figures",
+    "palette": [
+      83,
+      0,
+      1
+    ]
   },
   {
-    "id": "test/d90e69687fa9",
-    "file": "test/d90e69687fa9.webp",
-    "source": "img_0055.jpg"
+    "id": "test/img_0099",
+    "file": "test/img_0099.webp",
+    "source": "img_0091.png",
+    "version": "930af2097dbb",
+    "series": "iron-mechanisms",
+    "duplicateGroup": "variants-99",
+    "palette": [
+      63,
+      -1,
+      -2
+    ]
   },
   {
-    "id": "test/b80ca6d1109d",
-    "file": "test/b80ca6d1109d.webp",
-    "source": "img_0053.png"
+    "id": "test/img_0100",
+    "file": "test/img_0100.webp",
+    "source": "img_0095.png",
+    "version": "fe66c2b51419",
+    "series": "retro-collage",
+    "palette": [
+      49,
+      2,
+      5
+    ]
   },
   {
-    "id": "test/b5086f00e04d",
-    "file": "test/b5086f00e04d.webp",
+    "id": "test/img_0101",
+    "file": "test/img_0101.webp",
+    "source": "img_0096_gpt.png",
+    "version": "d85c5e593ef4",
+    "series": "prismatic-figures",
+    "palette": [
+      46,
+      -1,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0102",
+    "file": "test/img_0102.webp",
+    "source": "img_0097_gpt.png",
+    "version": "ef5c19fa91d7",
+    "series": "sculptural-objects",
+    "palette": [
+      70,
+      1,
+      4
+    ]
+  },
+  {
+    "id": "test/img_0103",
+    "file": "test/img_0103.webp",
+    "source": "img_0098_gpt.png",
+    "version": "3c6398445349",
+    "series": "stone-ruins",
+    "palette": [
+      56,
+      2,
+      5
+    ]
+  },
+  {
+    "id": "test/img_0104",
+    "file": "test/img_0104.webp",
+    "source": "img_0099.png",
+    "version": "986cdab9d10f",
+    "series": "cats-and-creatures",
+    "palette": [
+      72,
+      2,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0105",
+    "file": "test/img_0105.webp",
+    "source": "img_0100_gpt.png",
+    "version": "dce1fc9707f7",
+    "palette": [
+      65,
+      1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0106",
+    "file": "test/img_0106.webp",
+    "source": "img_0101.png",
+    "version": "52bf74365c84",
+    "series": "iron-mechanisms",
+    "duplicateGroup": "variants-99",
+    "palette": [
+      74,
+      -1,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0107",
+    "file": "test/img_0107.webp",
+    "source": "img_0102_gpt_v2.png",
+    "version": "10e448b85128",
+    "series": "stylized-masks",
+    "palette": [
+      65,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0108",
+    "file": "test/img_0108.webp",
+    "source": "img_0103.jpeg",
+    "version": "8f3d93f6ffec",
+    "series": "neon-devices",
+    "palette": [
+      56,
+      4,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0109",
+    "file": "test/img_0109.webp",
+    "source": "img_0104.png",
+    "version": "f0265a74d979",
+    "series": "designed-landscapes",
+    "palette": [
+      92,
+      -1,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0110",
+    "file": "test/img_0110.webp",
+    "source": "img_0105.png",
+    "version": "1e8b411b6e7b",
+    "series": "face-closeups",
+    "palette": [
+      71,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0111",
+    "file": "test/img_0111.webp",
+    "source": "img_0106.jpeg",
+    "version": "ee607fa12984",
+    "palette": [
+      71,
+      2,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0112",
+    "file": "test/img_0112.webp",
+    "source": "img_0107.png",
+    "version": "db54d360da11",
+    "series": "stylized-masks",
+    "palette": [
+      47,
+      0,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0113",
+    "file": "test/img_0113.webp",
+    "source": "img_0108_gpt_v2.png",
+    "version": "164643c78c63",
+    "series": "designed-landscapes",
+    "palette": [
+      49,
+      2,
+      4
+    ]
+  },
+  {
+    "id": "test/img_0114",
+    "file": "test/img_0114.webp",
+    "source": "img_0109_gpt.png",
+    "version": "529ff9c1553b",
+    "series": "stylized-masks",
+    "palette": [
+      50,
+      -1,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0115",
+    "file": "test/img_0115.webp",
+    "source": "img_0110.jpeg",
+    "version": "bfdc765860cb",
+    "series": "designed-landscapes",
+    "palette": [
+      56,
+      3,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0116",
+    "file": "test/img_0116.webp",
+    "source": "img_0111.png",
+    "version": "c7c601592c00",
+    "series": "webbed-structures",
+    "duplicateGroup": "variants-95",
+    "palette": [
+      46,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0117",
+    "file": "test/img_0117.webp",
+    "source": "img_0112.png",
+    "version": "11f106e3ea11",
+    "series": "webbed-structures",
+    "duplicateGroup": "variants-95",
+    "palette": [
+      46,
+      0,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0118",
+    "file": "test/img_0118.webp",
+    "source": "img_0113_gpt.png",
+    "version": "483afb8ea849",
+    "series": "designed-landscapes",
+    "palette": [
+      68,
+      -4,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0119",
+    "file": "test/img_0119.webp",
+    "source": "img_0115_gpt.png",
+    "version": "1734b2e628a0",
+    "series": "sculptural-objects",
+    "palette": [
+      58,
+      -1,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0120",
+    "file": "test/img_0120.webp",
+    "source": "img_0116_gpt.png",
+    "version": "2ce1951ecf3b",
+    "series": "icy-interiors",
+    "palette": [
+      70,
+      0,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0121",
+    "file": "test/img_0121.webp",
+    "source": "img_0117_gpt.png",
+    "version": "aa0011e8af94",
+    "series": "resting-portrait",
+    "palette": [
+      56,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0122",
+    "file": "test/img_0122.webp",
+    "source": "img_0118_gpt.png",
+    "version": "5b52a580c9a9",
+    "series": "pale-figures",
+    "palette": [
+      33,
+      -1,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0123",
+    "file": "test/img_0123.webp",
+    "source": "img_0119_gpt.png",
+    "version": "91d187216cbc",
+    "series": "cats-and-creatures",
+    "palette": [
+      73,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0124",
+    "file": "test/img_0124.webp",
+    "source": "img_0120_gpt.png",
+    "version": "faf0c9b946b5",
+    "series": "cats-and-creatures",
+    "palette": [
+      81,
+      -1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0125",
+    "file": "test/img_0125.webp",
+    "source": "img_0121_gpt_v2.png",
+    "version": "fab33ca55c37",
+    "series": "face-closeups",
+    "palette": [
+      34,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0126",
+    "file": "test/img_0126.webp",
+    "source": "img_0122.jpeg",
+    "version": "33f06e02c55e",
+    "series": "stylized-masks",
+    "palette": [
+      49,
+      1,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0127",
+    "file": "test/img_0127.webp",
+    "source": "img_0123_gpt_v2.png",
+    "version": "c0aa38bd7c75",
+    "series": "pale-figures",
+    "palette": [
+      80,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0128",
+    "file": "test/img_0128.webp",
+    "source": "img_0124_gpt_v2.png",
+    "version": "262f42639977",
+    "series": "pale-figures",
+    "palette": [
+      43,
+      -1,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0129",
+    "file": "test/img_0129.webp",
     "source": "img_0125.png",
-    "series": "bright-cats"
+    "version": "404af0c3ddd0",
+    "series": "cats-and-creatures",
+    "palette": [
+      77,
+      -1,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0130",
+    "file": "test/img_0130.webp",
+    "source": "img_0126.jpg",
+    "version": "4c28d25f9e30",
+    "series": "prismatic-figures",
+    "palette": [
+      86,
+      1,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0131",
+    "file": "test/img_0131.webp",
+    "source": "img_0127_gpt.png",
+    "version": "d524a46fc5bd",
+    "series": "stylized-masks",
+    "palette": [
+      41,
+      -2,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0132",
+    "file": "test/img_0132.webp",
+    "source": "img_0128_gpt.png",
+    "version": "e6ea0085dffa",
+    "series": "cats-and-creatures",
+    "palette": [
+      72,
+      0,
+      4
+    ]
+  },
+  {
+    "id": "test/img_0133",
+    "file": "test/img_0133.webp",
+    "source": "img_0129_gpt_v2.png",
+    "version": "468ee606f98c",
+    "series": "pale-figures",
+    "palette": [
+      55,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0134",
+    "file": "test/img_0134.webp",
+    "source": "img_0130.jpeg",
+    "version": "238db09f2d5c",
+    "series": "prismatic-figures",
+    "palette": [
+      65,
+      1,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0135",
+    "file": "test/img_0135.webp",
+    "source": "img_0131_gpt_v2.png",
+    "version": "80b05f99facc",
+    "series": "sculptural-objects",
+    "palette": [
+      39,
+      -2,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0136",
+    "file": "test/img_0136.webp",
+    "source": "img_0132_gpt_v2.png",
+    "version": "1b50e806152a",
+    "series": "cats-and-creatures",
+    "palette": [
+      80,
+      -2,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0137",
+    "file": "test/img_0137.webp",
+    "source": "img_0133_gpt.png",
+    "version": "4a46668e8aa6",
+    "series": "designed-landscapes",
+    "palette": [
+      49,
+      -1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0138",
+    "file": "test/img_0138.webp",
+    "source": "img_0134_gpt.png",
+    "version": "b6ac011a0c87",
+    "series": "prismatic-figures",
+    "palette": [
+      67,
+      -1,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0139",
+    "file": "test/img_0139.webp",
+    "source": "img_0135.jpeg",
+    "version": "a337b76fa7cc",
+    "series": "prismatic-figures",
+    "palette": [
+      69,
+      9,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0140",
+    "file": "test/img_0140.webp",
+    "source": "img_0137.jpeg",
+    "version": "95105364608f",
+    "series": "sculptural-objects",
+    "palette": [
+      75,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0141",
+    "file": "test/img_0141.webp",
+    "source": "img_0138_gpt.png",
+    "version": "9e62e817a885",
+    "series": "wintry-birds",
+    "palette": [
+      76,
+      1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0142",
+    "file": "test/img_0142.webp",
+    "source": "img_0139.jpeg",
+    "version": "f79ba2fc295b",
+    "series": "cats-and-creatures",
+    "palette": [
+      64,
+      0,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0143",
+    "file": "test/img_0143.webp",
+    "source": "img_0140_gpt.png",
+    "version": "6ab4d50b4f6b",
+    "series": "cats-and-creatures",
+    "palette": [
+      45,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0144",
+    "file": "test/img_0144.webp",
+    "source": "img_0141.jpg",
+    "version": "8b365bb3ac25",
+    "series": "iron-mechanisms",
+    "palette": [
+      62,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0145",
+    "file": "test/img_0145.webp",
+    "source": "img_0142_gpt.png",
+    "version": "63a61dac9a07",
+    "series": "sculptural-objects",
+    "palette": [
+      49,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0146",
+    "file": "test/img_0146.webp",
+    "source": "img_0143_gpt.png",
+    "version": "d0f0485d2a14",
+    "series": "icy-interiors",
+    "palette": [
+      53,
+      -1,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0147",
+    "file": "test/img_0147.webp",
+    "source": "img_0144_gpt.png",
+    "version": "546d0286edc2",
+    "series": "neon-devices",
+    "palette": [
+      48,
+      6,
+      -5
+    ]
+  },
+  {
+    "id": "test/img_0148",
+    "file": "test/img_0148.webp",
+    "source": "img_0145_gpt.png",
+    "version": "4f326a61e507",
+    "series": "mouths-and-lips",
+    "palette": [
+      49,
+      7,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0149",
+    "file": "test/img_0149.webp",
+    "source": "img_0146_gpt.png",
+    "version": "1f9a0fe12766",
+    "series": "prismatic-figures",
+    "palette": [
+      70,
+      3,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0150",
+    "file": "test/img_0150.webp",
+    "source": "img_0147_gpt.png",
+    "version": "0e7f3560890c",
+    "series": "surreal-feet",
+    "palette": [
+      62,
+      -2,
+      6
+    ]
+  },
+  {
+    "id": "test/img_0151",
+    "file": "test/img_0151.webp",
+    "source": "img_0148_gpt.png",
+    "version": "6aeb6e1dda91",
+    "series": "neon-devices",
+    "palette": [
+      51,
+      0,
+      -5
+    ]
+  },
+  {
+    "id": "test/img_0152",
+    "file": "test/img_0152.webp",
+    "source": "img_0149_gpt.png",
+    "version": "2b5b60842b55",
+    "series": "eyes-and-apertures",
+    "palette": [
+      59,
+      1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0153",
+    "file": "test/img_0153.webp",
+    "source": "img_0150.webp",
+    "version": "39b8107ec0b0",
+    "series": "cats-and-creatures",
+    "palette": [
+      86,
+      0,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0154",
+    "file": "test/img_0154.webp",
+    "source": "img_0151.webp",
+    "version": "9d2989db5917",
+    "series": "neon-devices",
+    "palette": [
+      74,
+      -1,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0155",
+    "file": "test/img_0155.webp",
+    "source": "img_0153.jpeg",
+    "version": "fb6e99741304",
+    "palette": [
+      79,
+      5,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0156",
+    "file": "test/img_0156.webp",
+    "source": "img_0154.png",
+    "version": "0872e582b1f3",
+    "series": "prismatic-figures",
+    "palette": [
+      72,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0157",
+    "file": "test/img_0157.webp",
+    "source": "img_0155.png",
+    "version": "814a0b0d3032",
+    "series": "sculptural-objects",
+    "palette": [
+      76,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0158",
+    "file": "test/img_0158.webp",
+    "source": "img_0156.png",
+    "version": "59f705a4ee00",
+    "series": "sculptural-objects",
+    "palette": [
+      87,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0159",
+    "file": "test/img_0159.webp",
+    "source": "img_0157_gpt.png",
+    "version": "9749b9dd112c",
+    "series": "prismatic-figures",
+    "palette": [
+      68,
+      -1,
+      -7
+    ]
+  },
+  {
+    "id": "test/img_0160",
+    "file": "test/img_0160.webp",
+    "source": "img_0158_gpt.png",
+    "version": "7538e7c29c6a",
+    "series": "prismatic-figures",
+    "palette": [
+      67,
+      3,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0161",
+    "file": "test/img_0161.webp",
+    "source": "img_0159.png",
+    "version": "fba2217fd904",
+    "series": "retro-collage",
+    "palette": [
+      61,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0162",
+    "file": "test/img_0162.webp",
+    "source": "img_0160.png",
+    "version": "774cd5605ab9",
+    "series": "retro-collage",
+    "palette": [
+      54,
+      -3,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0163",
+    "file": "test/img_0163.webp",
+    "source": "img_0161.png",
+    "version": "e4b4528bd066",
+    "series": "eyes-and-apertures",
+    "palette": [
+      57,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0164",
+    "file": "test/img_0164.webp",
+    "source": "img_0162.png",
+    "version": "b232c6901136",
+    "series": "retro-collage",
+    "palette": [
+      55,
+      0,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0165",
+    "file": "test/img_0165.webp",
+    "source": "img_0163.png",
+    "version": "a5c58e9910af",
+    "series": "neon-devices",
+    "palette": [
+      57,
+      -1,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0166",
+    "file": "test/img_0166.webp",
+    "source": "img_0164.png",
+    "version": "66517ca9477f",
+    "series": "retro-collage",
+    "palette": [
+      84,
+      -1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0167",
+    "file": "test/img_0167.webp",
+    "source": "img_0165.png",
+    "version": "e596ffdd065f",
+    "series": "retro-collage",
+    "palette": [
+      52,
+      -2,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0168",
+    "file": "test/img_0168.webp",
+    "source": "img_0166.png",
+    "version": "8bee5b1b5157",
+    "series": "cats-and-creatures",
+    "palette": [
+      56,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0169",
+    "file": "test/img_0169.webp",
+    "source": "img_0167.png",
+    "version": "ea115b5b3ad0",
+    "series": "neon-devices",
+    "palette": [
+      70,
+      -2,
+      3
+    ]
+  },
+  {
+    "id": "test/img_0170",
+    "file": "test/img_0170.webp",
+    "source": "img_0168.png",
+    "version": "90c668b89d98",
+    "series": "neon-devices",
+    "palette": [
+      69,
+      -2,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0171",
+    "file": "test/img_0171.webp",
+    "source": "img_0169.png",
+    "version": "d7ad47c92402",
+    "series": "neon-devices",
+    "palette": [
+      58,
+      -1,
+      -6
+    ]
+  },
+  {
+    "id": "test/img_0172",
+    "file": "test/img_0172.webp",
+    "source": "img_0171_gpt.png",
+    "version": "b6362701532b",
+    "palette": [
+      60,
+      4,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0173",
+    "file": "test/img_0173.webp",
+    "source": "img_0172_gpt.png",
+    "version": "697a995ef36c",
+    "series": "designed-landscapes",
+    "palette": [
+      64,
+      -3,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0174",
+    "file": "test/img_0174.webp",
+    "source": "img_0173_gpt.png",
+    "version": "291a82b9f878",
+    "series": "eyes-and-apertures",
+    "palette": [
+      58,
+      -6,
+      -10
+    ]
+  },
+  {
+    "id": "test/img_0175",
+    "file": "test/img_0175.webp",
+    "source": "img_0174_gpt.png",
+    "version": "173be0877176",
+    "series": "stone-ruins",
+    "palette": [
+      44,
+      3,
+      5
+    ]
+  },
+  {
+    "id": "test/img_0176",
+    "file": "test/img_0176.webp",
+    "source": "img_0175_gpt.png",
+    "version": "ab6b46ef233f",
+    "series": "sculptural-objects",
+    "palette": [
+      68,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0177",
+    "file": "test/img_0177.webp",
+    "source": "img_0176_gpt.png",
+    "version": "2048eeab47ac",
+    "series": "sculptural-objects",
+    "palette": [
+      62,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0178",
+    "file": "test/img_0178.webp",
+    "source": "img_0177_gpt.png",
+    "version": "2eccb01383f7",
+    "series": "designed-landscapes",
+    "palette": [
+      65,
+      -4,
+      3
+    ]
+  },
+  {
+    "id": "test/img_0179",
+    "file": "test/img_0179.webp",
+    "source": "img_0178_gpt.png",
+    "version": "ddd38916a7f2",
+    "series": "icy-interiors",
+    "palette": [
+      58,
+      -2,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0180",
+    "file": "test/img_0180.webp",
+    "source": "img_0180_gpt.png",
+    "version": "dc38bfba5840",
+    "series": "face-closeups",
+    "palette": [
+      63,
+      7,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0181",
+    "file": "test/img_0181.webp",
+    "source": "img_0181_gpt.png",
+    "version": "27c63df77184",
+    "series": "designed-landscapes",
+    "palette": [
+      62,
+      8,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0182",
+    "file": "test/img_0182.webp",
+    "source": "img_0182_gpt.png",
+    "version": "55aaba921f74",
+    "series": "prismatic-figures",
+    "palette": [
+      54,
+      2,
+      4
+    ]
+  },
+  {
+    "id": "test/img_0183",
+    "file": "test/img_0183.webp",
+    "source": "img_0183_gpt.png",
+    "version": "0466d62dfa17",
+    "series": "surreal-feet",
+    "palette": [
+      47,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0184",
+    "file": "test/img_0184.webp",
+    "source": "img_0184_gpt.png",
+    "version": "d8dc255d13ca",
+    "series": "neon-devices",
+    "palette": [
+      37,
+      3,
+      -7
+    ]
+  },
+  {
+    "id": "test/img_0185",
+    "file": "test/img_0185.webp",
+    "source": "img_0185_gpt.png",
+    "version": "55056a068f70",
+    "series": "pale-figures",
+    "palette": [
+      68,
+      -2,
+      -4
+    ]
+  },
+  {
+    "id": "test/img_0186",
+    "file": "test/img_0186.webp",
+    "source": "img_0186_gpt.png",
+    "version": "e2c71da03bb9",
+    "series": "eyes-and-apertures",
+    "palette": [
+      48,
+      -1,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0187",
+    "file": "test/img_0187.webp",
+    "source": "img_0187.jpeg",
+    "version": "f146c9d15f5a",
+    "series": "mouths-and-lips",
+    "palette": [
+      62,
+      5,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0188",
+    "file": "test/img_0188.webp",
+    "source": "img_0188_gpt.png",
+    "version": "9ee2e8887639",
+    "series": "neon-devices",
+    "palette": [
+      50,
+      2,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0189",
+    "file": "test/img_0189.webp",
+    "source": "img_0189_gpt.png",
+    "version": "eb56b039faa1",
+    "series": "stone-ruins",
+    "palette": [
+      61,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0190",
+    "file": "test/img_0190.webp",
+    "source": "img_0190_gpt_v3.png",
+    "version": "e00c83aa9931",
+    "series": "mouths-and-lips",
+    "palette": [
+      46,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0191",
+    "file": "test/img_0191.webp",
+    "source": "img_0191_gpt.png",
+    "version": "6e0ee82f3cc4",
+    "series": "designed-landscapes",
+    "palette": [
+      77,
+      3,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0192",
+    "file": "test/img_0192.webp",
+    "source": "img_0192.jpeg",
+    "version": "a1c75ac03473",
+    "series": "sculptural-objects",
+    "palette": [
+      48,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0193",
+    "file": "test/img_0193.webp",
+    "source": "img_0193_gpt.png",
+    "version": "e84086bbdcca",
+    "series": "red-flowers",
+    "palette": [
+      59,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0194",
+    "file": "test/img_0194.webp",
+    "source": "img_0194_gpt.png",
+    "version": "d147bb38b2c7",
+    "series": "designed-landscapes",
+    "palette": [
+      85,
+      2,
+      4
+    ]
+  },
+  {
+    "id": "test/img_0195",
+    "file": "test/img_0195.webp",
+    "source": "img_0195_gpt.png",
+    "version": "24776c23b4d5",
+    "series": "designed-landscapes",
+    "palette": [
+      76,
+      -1,
+      3
+    ]
+  },
+  {
+    "id": "test/img_0196",
+    "file": "test/img_0196.webp",
+    "source": "img_0196_gpt.png",
+    "version": "622bedde49e1",
+    "series": "mouths-and-lips",
+    "palette": [
+      78,
+      3,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0197",
+    "file": "test/img_0197.webp",
+    "source": "img_0197_gpt.png",
+    "version": "b745ae053310",
+    "series": "eyes-and-apertures",
+    "palette": [
+      66,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0198",
+    "file": "test/img_0198.webp",
+    "source": "img_0198_gpt.png",
+    "version": "368352dc3b7e",
+    "series": "light-arcades",
+    "palette": [
+      72,
+      -1,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0199",
+    "file": "test/img_0199.webp",
+    "source": "img_0199_gpt.png",
+    "version": "36de6e9fb0a4",
+    "series": "designed-landscapes",
+    "palette": [
+      66,
+      -3,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0200",
+    "file": "test/img_0200.webp",
+    "source": "img_0200_gpt.png",
+    "version": "272ba92b91d9",
+    "series": "stone-ruins",
+    "palette": [
+      59,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0201",
+    "file": "test/img_0201.webp",
+    "source": "img_0201_gpt.png",
+    "version": "74d2bff9ea40",
+    "series": "designed-landscapes",
+    "palette": [
+      43,
+      -3,
+      5
+    ]
+  },
+  {
+    "id": "test/img_0202",
+    "file": "test/img_0202.webp",
+    "source": "img_0202_gpt.png",
+    "version": "603ceb798c99",
+    "series": "pale-figures",
+    "palette": [
+      82,
+      0,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0203",
+    "file": "test/img_0203.webp",
+    "source": "img_0203_gpt.png",
+    "version": "a7b3e0b99974",
+    "series": "webbed-structures",
+    "palette": [
+      74,
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0204",
+    "file": "test/img_0204.webp",
+    "source": "img_0204_gpt.png",
+    "version": "c5692205557b",
+    "series": "cats-and-creatures",
+    "palette": [
+      35,
+      0,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0205",
+    "file": "test/img_0205.webp",
+    "source": "img_0205.jpeg",
+    "version": "3a751b6b7a65",
+    "series": "prismatic-figures",
+    "palette": [
+      53,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0206",
+    "file": "test/img_0206.webp",
+    "source": "img_0206_gpt.png",
+    "version": "4747d4bd41de",
+    "series": "designed-landscapes",
+    "palette": [
+      66,
+      -2,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0207",
+    "file": "test/img_0207.webp",
+    "source": "img_0207_gpt.png",
+    "version": "0fc12db5f39f",
+    "series": "light-arcades",
+    "palette": [
+      60,
+      -2,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0208",
+    "file": "test/img_0208.webp",
+    "source": "img_0208_gpt.png",
+    "version": "ce56575f3a59",
+    "series": "cats-and-creatures",
+    "palette": [
+      68,
+      0,
+      3
+    ]
+  },
+  {
+    "id": "test/img_0209",
+    "file": "test/img_0209.webp",
+    "source": "img_0209_gpt.png",
+    "version": "ce20a2c6b11f",
+    "series": "neon-devices",
+    "palette": [
+      61,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0210",
+    "file": "test/img_0210.webp",
+    "source": "img_0210_gpt.png",
+    "version": "9ee1a2f39216",
+    "series": "designed-landscapes",
+    "palette": [
+      66,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0211",
+    "file": "test/img_0211.webp",
+    "source": "img_0211_gpt.png",
+    "version": "f82af3b6523b",
+    "series": "neon-devices",
+    "palette": [
+      42,
+      1,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0212",
+    "file": "test/img_0212.webp",
+    "source": "img_0212_gpt.png",
+    "version": "358c3b987e91",
+    "series": "light-arcades",
+    "palette": [
+      61,
+      -2,
+      -4
+    ]
+  },
+  {
+    "id": "test/img_0213",
+    "file": "test/img_0213.webp",
+    "source": "img_0213_gpt.png",
+    "version": "640697289221",
+    "series": "neon-devices",
+    "palette": [
+      51,
+      1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0214",
+    "file": "test/img_0214.webp",
+    "source": "img_0214_gpt_v2.png",
+    "version": "db1ee6d355c5",
+    "series": "eyes-and-apertures",
+    "palette": [
+      51,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0215",
+    "file": "test/img_0215.webp",
+    "source": "img_0215_gpt.png",
+    "version": "94bffbd492e0",
+    "series": "stone-ruins",
+    "palette": [
+      67,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0216",
+    "file": "test/img_0216.webp",
+    "source": "img_0216_gpt.png",
+    "version": "65b0d0f5b4c5",
+    "series": "prismatic-figures",
+    "palette": [
+      59,
+      4,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0217",
+    "file": "test/img_0217.webp",
+    "source": "img_0217_gpt.png",
+    "version": "b8fbfe1d9c1e",
+    "series": "stone-ruins",
+    "palette": [
+      72,
+      0,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0218",
+    "file": "test/img_0218.webp",
+    "source": "img_0218_gpt.png",
+    "version": "1e0f35dae8e2",
+    "series": "designed-landscapes",
+    "palette": [
+      48,
+      -1,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0219",
+    "file": "test/img_0219.webp",
+    "source": "img_0219_gpt.png",
+    "version": "dd2ea63a12d0",
+    "series": "icy-interiors",
+    "palette": [
+      81,
+      -1,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0220",
+    "file": "test/img_0220.webp",
+    "source": "img_0220_gpt.png",
+    "version": "655ffeb147be",
+    "series": "face-closeups",
+    "palette": [
+      68,
+      6,
+      -6
+    ]
+  },
+  {
+    "id": "test/img_0221",
+    "file": "test/img_0221.webp",
+    "source": "img_0221_gpt.png",
+    "version": "69add3b4cc49",
+    "series": "designed-landscapes",
+    "palette": [
+      67,
+      -3,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0222",
+    "file": "test/img_0222.webp",
+    "source": "img_0222_gpt.png",
+    "version": "d5fa2774628d",
+    "series": "hanging-screens",
+    "palette": [
+      47,
+      0,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0223",
+    "file": "test/img_0223.webp",
+    "source": "img_0223_gpt.png",
+    "version": "ab783f56c31f",
+    "series": "retro-collage",
+    "palette": [
+      51,
+      -2,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0224",
+    "file": "test/img_0224.webp",
+    "source": "img_0224_gpt.png",
+    "version": "a1a0f00d2acf",
+    "series": "light-arcades",
+    "palette": [
+      73,
+      -2,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0225",
+    "file": "test/img_0225.webp",
+    "source": "img_0225_gpt.png",
+    "version": "ba6c9dccdb23",
+    "series": "neon-devices",
+    "palette": [
+      59,
+      -1,
+      -12
+    ]
+  },
+  {
+    "id": "test/img_0226",
+    "file": "test/img_0226.webp",
+    "source": "img_0226_gpt.png",
+    "version": "3ba1c3facc9b",
+    "series": "designed-landscapes",
+    "palette": [
+      61,
+      -1,
+      -6
+    ]
+  },
+  {
+    "id": "test/img_0227",
+    "file": "test/img_0227.webp",
+    "source": "img_0227_gpt.png",
+    "version": "53bb0cd1b3bf",
+    "series": "mouths-and-lips",
+    "palette": [
+      62,
+      8,
+      4
+    ]
+  },
+  {
+    "id": "test/img_0228",
+    "file": "test/img_0228.webp",
+    "source": "img_0228_gpt_v2.png",
+    "version": "37fe981c7209",
+    "series": "designed-landscapes",
+    "palette": [
+      48,
+      -1,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0229",
+    "file": "test/img_0229.webp",
+    "source": "img_0229_gpt.png",
+    "version": "049470c9f66d",
+    "series": "pale-figures",
+    "palette": [
+      71,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "test/img_0230",
+    "file": "test/img_0230.webp",
+    "source": "img_0230_gpt.png",
+    "version": "b99f1d407f9a",
+    "series": "sculptural-objects",
+    "palette": [
+      65,
+      -1,
+      -6
+    ]
+  },
+  {
+    "id": "test/img_0231",
+    "file": "test/img_0231.webp",
+    "source": "img_0231_gpt.png",
+    "version": "0eac64ac6a0a",
+    "series": "icy-interiors",
+    "palette": [
+      78,
+      -1,
+      0
+    ]
+  },
+  {
+    "id": "test/img_0232",
+    "file": "test/img_0232.webp",
+    "source": "img_0232_gpt.png",
+    "version": "0f279884c381",
+    "series": "prismatic-figures",
+    "palette": [
+      68,
+      0,
+      -9
+    ]
+  },
+  {
+    "id": "test/img_0233",
+    "file": "test/img_0233.webp",
+    "source": "img_0233_gpt.png",
+    "version": "049f243a9f51",
+    "series": "light-arcades",
+    "palette": [
+      82,
+      2,
+      -1
+    ]
+  },
+  {
+    "id": "test/img_0234",
+    "file": "test/img_0234.webp",
+    "source": "img_0234_gpt.png",
+    "version": "ba1b8aef6cdb",
+    "series": "surreal-feet",
+    "palette": [
+      78,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0235",
+    "file": "test/img_0235.webp",
+    "source": "img_0235_gpt.png",
+    "version": "19e13dde8755",
+    "series": "prismatic-figures",
+    "palette": [
+      58,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "test/img_0236",
+    "file": "test/img_0236.webp",
+    "source": "img_0236_gpt.png",
+    "version": "fe49bbd4277d",
+    "series": "neon-devices",
+    "palette": [
+      62,
+      3,
+      -3
+    ]
+  },
+  {
+    "id": "test/img_0237",
+    "file": "test/img_0237.webp",
+    "source": "img_0237.jpeg",
+    "version": "e5be46837c31",
+    "series": "retro-collage",
+    "palette": [
+      66,
+      1,
+      -2
+    ]
+  },
+  {
+    "id": "test/img_0238",
+    "file": "test/img_0238.webp",
+    "source": "img_0238.png",
+    "version": "33cd8a5fe9d7",
+    "series": "stylized-masks",
+    "palette": [
+      68,
+      1,
+      -6
+    ]
+  },
+  {
+    "id": "test/img_0239",
+    "file": "test/img_0239.webp",
+    "source": "img_0239.png",
+    "version": "84b1f3e40153",
+    "palette": [
+      50,
+      2,
+      6
+    ]
+  },
+  {
+    "id": "test/img_0240",
+    "file": "test/img_0240.webp",
+    "source": "img_0240.png",
+    "version": "59362ef67790",
+    "series": "prismatic-figures",
+    "palette": [
+      92,
+      -4,
+      1
+    ]
   }
 ]
