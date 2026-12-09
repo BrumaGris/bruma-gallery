@@ -4,6 +4,12 @@ import { ease } from './rift-timeline.js';
 
 const clamp = (p) => Math.max(0, Math.min(1, p));
 
+function scrambleProgress(config, progress) {
+  const start = config.scrambleStart / 100;
+  const length = Math.min(config.scrambleDuration / config.duration, 1 - start);
+  return clamp((progress - start) / length);
+}
+
 function box(element) {
   const { x, y, width, height } = element.getBoundingClientRect();
   return { x, y, width, height };
@@ -61,6 +67,7 @@ export function createCubeStage(stage, slides, { externalFirst = false, beforeMe
   let pair;
   let layout;
   let textTracks;
+  let eraCounterTrack;
 
   function resetFace(item) {
     item.slide.removeAttribute('data-first-face');
@@ -81,6 +88,8 @@ export function createCubeStage(stage, slides, { externalFirst = false, beforeMe
 
   function settle(index) {
     if (textTracks) for (const track of textTracks) track.render(1);
+    eraCounterTrack?.render(1);
+    eraCounterTrack = undefined;
     pair = undefined;
     layout = undefined;
     textTracks = undefined;
@@ -114,7 +123,10 @@ export function createCubeStage(stage, slides, { externalFirst = false, beforeMe
       });
     }
     layout = { shapes };
-    if (pair.scope === 'era') return;
+    if (pair.scope === 'era') {
+      eraCounterTrack?.measure();
+      return;
+    }
     layout.text = pair.items.map((item) => ({
       header: box(item.header), copy: box(item.copy), counter: box(item.counter),
     }));
@@ -122,7 +134,13 @@ export function createCubeStage(stage, slides, { externalFirst = false, beforeMe
   }
 
   function prepareText(duration) {
-    if (pair.scope !== 'exhibit') return;
+    if (pair.scope === 'era') {
+      const counter = pair.items[1].counter;
+      if (counter?.dataset.scramble === 'product-counter') {
+        eraCounterTrack = createEraTextTrack(counter, duration);
+      }
+      return;
+    }
     if (textTracks) for (const track of textTracks) track.render(1);
     textTracks = pair.items.map((item) => createEraTextTrack(item.copy, duration));
   }
@@ -148,9 +166,7 @@ export function createCubeStage(stage, slides, { externalFirst = false, beforeMe
 
   function renderText(config, progress, p, boxes) {
     const [a, b] = pair.items;
-    const begin = config.scrambleStart / 100;
-    const length = Math.min(config.scrambleDuration / config.duration, 1 - begin);
-    const text = clamp((progress - begin) / length);
+    const text = scrambleProgress(config, progress);
     const showing = text < 0.5 ? 0 : 1;
     const shown = pair.items[showing];
     const hidden = pair.items[1 - showing];
@@ -188,6 +204,7 @@ export function createCubeStage(stage, slides, { externalFirst = false, beforeMe
     });
 
     if (layout.text) renderText(config, progress, p, layout.text);
+    if (eraCounterTrack) eraCounterTrack.render(scrambleProgress(config, progress) || null);
     return projection;
   }
 

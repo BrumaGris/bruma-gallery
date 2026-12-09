@@ -1,5 +1,5 @@
 export const resolution = 256;
-export const textureLayers = 224;
+export const textureLayers = 256;
 
 const vertex = `#version 300 es
 layout(location=0) in vec2 vertexPosition;

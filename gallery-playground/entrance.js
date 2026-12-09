@@ -266,9 +266,10 @@ export function createEntrance(host, settings, schedule, sync, setPosition, redu
         pendingMeasure = false;
       }
       const amount = 1 - phase(time, 0, settings.phaseA);
-      if (amount !== lastText) {
-        text.render(amount || null);
-        lastText = amount;
+      const textProgress = amount === 0 ? null : reduced.matches ? 1 : amount;
+      if (textProgress !== lastText) {
+        text.render(textProgress);
+        lastText = textProgress;
       }
       const scaleProgress = phase(time, stages.mediaStart, settings.phaseB);
       const moveProgress = phase(time, stages.mediaStart + settings.phaseB * 0.24, settings.phaseB * 0.76);

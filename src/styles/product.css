@@ -10,25 +10,22 @@
 
 .era-slide--product .era-slide__information {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "era" "exhibit" "spacer";
+  grid-template-areas: "era" "exhibit" "counter";
 }
 
-/* Preserve the space reserved by the empty footer row in the Hero-Slide reference. */
-.era-slide--product .era-slide__information::after {
-  grid-area: spacer;
-  content: "\a0";
-  font-size: var(--type-text-1-size);
-  line-height: var(--type-leading-body);
-  text-box: trim-both cap alphabetic;
+.era-slide--product .era-slide__counter {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 600px) and (max-width: 1023px) and (orientation: portrait) {
   .era-slide--product .era-slide__information {
-    grid-template-areas: "era" "exhibit";
+    grid-template-rows: 1fr auto auto;
   }
 
-  .era-slide--product .era-slide__information::after {
-    display: none;
+  .era-slide--product .era-slide__counter {
+    justify-self: start;
+    text-align: start;
   }
 }
 

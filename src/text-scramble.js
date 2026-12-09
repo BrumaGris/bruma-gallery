@@ -18,7 +18,7 @@ function scrambleFrames(text, duration, symbols) {
   function render(elapsed, random, disappearing = false) {
     return letters.map((letter, index) => {
       const lockTime = lockTimes[index];
-      if (/\s/.test(letter)) return letter;
+      if (/\s/.test(letter) || letter === '↴') return letter;
       if (!disappearing) return elapsed >= lockTime ? letter : random[index];
       if (elapsed >= lockTime) return ' ';
       return elapsed >= lockTime - duration * 0.4 ? random[index] : letter;
