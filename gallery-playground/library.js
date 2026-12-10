@@ -93,7 +93,7 @@ export function createLibrary(onChange) {
   replace([]);
   const sheet = new Image();
   sheet.fetchPriority = 'high';
-  sheet.src = import.meta.env.BASE_URL + 'stills/field-preview.jpg?v=f5b5041d7f93';
+  sheet.src = import.meta.env.BASE_URL + 'stills/field-preview.jpg?v=907dc8cce665';
   sheet.decode().then(() => {
     renderer?.setPreview(sheet);
     preview = sheet;

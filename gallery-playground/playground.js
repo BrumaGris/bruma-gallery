@@ -693,6 +693,8 @@ document.addEventListener('pointermove', (event) => {
 
 gallery.addEventListener('pointerdown', (event) => {
   if (event.target === artistLink || !event.isPrimary || event.button !== 0) return;
+  // Clicking the already focused field can leave :focus-visible active in the iframe.
+  gallery.dataset.pointerFocus = '';
   forwardWheel = false;
   press = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, cell: cellAt(event), dragging: false,
     footerOrigin: footerRoute.pointerOrigin(event) };
@@ -759,8 +761,11 @@ gallery.addEventListener('pointerleave', () => {
   schedule();
 });
 
+gallery.addEventListener('blur', () => { delete gallery.dataset.pointerFocus; });
+
 gallery.addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.target !== gallery) return;
+  delete gallery.dataset.pointerFocus;
   forwardWheel = false;
   const inDirection = ['ArrowDown', 'ArrowRight', 'PageDown'].includes(event.key);
   const outDirection = ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key);
